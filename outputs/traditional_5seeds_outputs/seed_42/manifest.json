@@ -1,0 +1,44 @@
+{
+  "method": "Feature-based MaxEnt span NER + Linear SVM RE",
+  "seed": 42,
+  "data": "C:\\Users\\LENOVO\\Desktop\\plmaker\\PL-Marker\\scierc dataset",
+  "max_span_length": 13,
+  "max_span_rule": "maximum gold span length in TRAIN only",
+  "negative_ratio": 8,
+  "ner_C_grid": [
+    0.25,
+    1.0
+  ],
+  "ner_threshold_grid": [
+    0.2,
+    0.35,
+    0.5,
+    0.65,
+    0.8
+  ],
+  "re_C_grid": [
+    0.25,
+    1.0
+  ],
+  "re_nil_margin_grid": [
+    -0.5,
+    0.0,
+    0.5,
+    1.0
+  ],
+  "scorer": "micro exact span+type; symmetric COMPARE/CONJUNCTION canonicalized once",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "sklearn": "1.8.0",
+  "numpy": "2.4.3",
+  "scipy": "1.17.1",
+  "cpu": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "logical_cpus": 16,
+  "threads": 2,
+  "source_sha256": "a2456e927b4b4e57118635c48fa39e06f8caea7533cfb30ecbc72dde87c95fe3",
+  "split_sha256": {
+    "train": "7be239b0ff1192dab050337382c48f5cda5341216af39fc21c094e393fbd9ac3",
+    "dev": "61f21b224129e580a654b036ee6fffeeb1a0311f1009a38ea931c13612db040e",
+    "test": "7424da64e6214a90e39b09e47a74b3ded57dde86b4a7f848b3625d2c8ecdfbe1"
+  }
+}

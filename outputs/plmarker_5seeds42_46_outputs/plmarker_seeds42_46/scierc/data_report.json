@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "span_convention": "document-level inclusive word offsets",
+  "splits": {
+    "train": {
+      "documents": 350,
+      "sentences": 1861,
+      "tokens": 45412,
+      "entities": 5598,
+      "relations": 3219,
+      "duplicate_relation_rows": 4,
+      "relation_endpoints_without_entity": 0,
+      "source_sha256": "7be239b0ff1192dab050337382c48f5cda5341216af39fc21c094e393fbd9ac3",
+      "canonical_sha256": "7cbd1bdf8275138d7f566e26dd2d69d1d6ae7a8546a89f54dc0818f1142f0284",
+      "document_keys_sha256": "e385fcabcfc2d8456079e8e6292b43a8639d89c83bd659f4d61337ff29b31b49"
+    },
+    "dev": {
+      "documents": 50,
+      "sentences": 275,
+      "tokens": 6521,
+      "entities": 811,
+      "relations": 455,
+      "duplicate_relation_rows": 0,
+      "relation_endpoints_without_entity": 0,
+      "source_sha256": "61f21b224129e580a654b036ee6fffeeb1a0311f1009a38ea931c13612db040e",
+      "canonical_sha256": "61f21b224129e580a654b036ee6fffeeb1a0311f1009a38ea931c13612db040e",
+      "document_keys_sha256": "717aae314639b725987b9407b194eddeaeb63e52e73325bc2ed3e3a77af083ed"
+    },
+    "test": {
+      "documents": 100,
+      "sentences": 551,
+      "tokens": 13401,
+      "entities": 1685,
+      "relations": 974,
+      "duplicate_relation_rows": 0,
+      "relation_endpoints_without_entity": 0,
+      "source_sha256": "7424da64e6214a90e39b09e47a74b3ded57dde86b4a7f848b3625d2c8ecdfbe1",
+      "canonical_sha256": "f6f5f986cf58c2571c519ccf340828c291032379f17bdbfb60d789d75144dd47",
+      "document_keys_sha256": "8645a4cad5708ee7a067bf58386d33efb2c4a26a7de57fc2a31777a1dc31569a"
+    }
+  }
+}

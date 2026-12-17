@@ -1,0 +1,121 @@
+\chaptertitle{Thiết lập thực nghiệm và tái lập}
+\subsection{Độ đo và quy trình đánh giá}
+NER yêu cầu khớp chính xác biên và loại thực thể. Rel yêu cầu đúng hai biên, nhãn và hướng quan hệ; Rel+ yêu cầu thêm loại của cả hai đầu mút. COMPARE và CONJUNCTION được chuẩn hóa thứ tự đầu mút và chỉ đếm một lần. Với tập gold \(G\) và dự đoán \(P\), các độ đo micro được tính bởi
+\[
+\mathrm{Precision}=\frac{|P\cap G|}{|P|},\qquad
+\mathrm{Recall}=\frac{|P\cap G|}{|G|},\qquad
+F_1=\frac{2|P\cap G|}{|P|+|G|}.
+\]
+Quy trình thực nghiệm tách biệt dữ liệu huấn luyện, lựa chọn mô hình và đánh giá: train dùng để học tham số, dev dùng để chọn cấu hình và checkpoint, còn test chỉ dùng cho đánh giá cuối. Trước khi tổng hợp, nhóm kiểm tra 20 đầu ra test đều khớp cùng 100 tài liệu, 551 câu, token và vị trí chú giải. PURE sử dụng seed 0--4; ba hệ thống còn lại sử dụng seed 42--46. Với mỗi hệ thống, kết quả được báo cáo bằng trung bình và độ lệch chuẩn mẫu của 5 run. Việc so sánh không dựa vào ghép cặp các mô hình chỉ vì chúng có cùng số seed.
+
+\begin{reporttable}{Đầu vào huấn luyện và lựa chọn mô hình pha RE/joint}{tab:checkpoint}
+\begin{tabularx}{\linewidth}{@{}lYYY@{}}\toprule
+Hệ thống & Đầu vào train & Đầu vào dev & Tiêu chí chọn\\\midrule
+MaxEnt + SVM & Thực thể gold & Thực thể dự đoán & Rel+\\
+PURE & Thực thể gold & Thực thể dự đoán & Rel\\
+PL-Marker & Thực thể gold & Thực thể gold & \texttt{f1\_with\_ner}; Rel = Rel+ ở điều kiện này\\
+HGERE & Ứng viên pruner & Ứng viên pruner, loại thực thể do pha joint dự đoán & \texttt{f1\_with\_ner}\\
+\bottomrule\end{tabularx}
+\end{reporttable}
+Bảng~\ref{tab:checkpoint} cho thấy đầu vào dev và tiêu chí lựa chọn mô hình không hoàn toàn giống nhau giữa các phương pháp. Nhóm giữ quy trình của từng thiết lập để tái lập, rồi dùng scorer chung nhằm thống nhất cách đánh giá đầu ra cuối. Với HGERE, pruner seed 46 được chọn theo recall dev cao nhất và dùng chung cho 5 run joint. Độ lệch chuẩn của hệ thống này vì vậy phản ánh biến thiên của pha joint với pruner cố định, thay vì biến thiên của 5 pipeline được huấn luyện độc lập từ đầu.
+
+\subsection{Cấu hình và môi trường chạy}
+Các mô hình neural sử dụng SciBERT~\cite{scibert} làm encoder. Các run neural được thực hiện trên Kaggle với một NVIDIA RTX PRO 6000 Blackwell Server Edition. Baseline chạy CPU hai thread. PURE dùng PyTorch 2.11.0+cu130, Transformers 5.20.2 và FP32 mặc định; PL-Marker giữ fork Transformers 2.5.1 với native AMP FP16; HGERE chạy native AMP BF16 theo nhật ký. Phép đo bổ sung tốc độ RE trên NVIDIA T4 được trình bày riêng tại Mục~\ref{sec:re-speed}.
+
+\begin{reporttable}{Cấu hình thực chạy cho NER và pruner}{tab:ner-config}
+\begin{tabularx}{\linewidth}{@{}Ylll@{}}\toprule
+Tham số & PURE NER & PL-Marker NER & HGERE pruner\\\midrule
+Encoder & SciBERT & SciBERT & SciBERT\\
+Độ dài span tối đa (token gốc) & 8 & 8 & 12\\
+Context / khối text & 300 & 512 & 256\\
+Epoch & 100 & 50 & 5\\
+Batch train / đánh giá & 16 / 32 & 8 / 16 & 8 / 32\\
+Learning rate encoder & $10^{-5}$ & $2\times10^{-5}$ & $2\times10^{-5}$\\
+Learning rate head & $5\times10^{-4}$ & Cùng encoder & Cùng encoder\\
+Span tối đa/nhóm & --- & 256 & 64\\
+Thiết lập bổ sung & Width emb. 150 & onedropout; lminit & Attentive pooling\\
+Top-K pruner & --- & --- & Tỷ lệ 0,5; min 3; max 18\\
+\bottomrule\end{tabularx}
+\end{reporttable}
+Context PURE được tạo từ token gốc trước khi ánh xạ subword; khối text của PL-Marker và HGERE là giới hạn trong bộ nạp đầu vào encoder. Các giá trị này không đồng nhất với tổng chiều dài tensor sau khi thêm marker.
+
+Trong bước chuẩn bị ứng viên HGERE, bản mã tái lập gắn loại thực thể từ gold để lọc các span chồng lấn cùng loại. Danh sách span chuyển sang pha joint trên dev/test vì vậy được tạo với thông tin nhãn tham chiếu. Bước giải mã sử dụng K lớn nhất trong nhóm thay cho K riêng của từng câu. Các kết quả HGERE trong báo cáo được tính trên đầu vào sinh theo thiết lập này.
+
+\begin{reporttable}{Cấu hình thực chạy cho RE và mô hình joint}{tab:re-config}
+\begin{tabularx}{\linewidth}{@{}Ylll@{}}\toprule
+Tham số & PURE Full & PL-Marker RE & HGERE joint\\\midrule
+Context / khối text & 100; seq. tối đa 256 & 256 & 512\\
+Epoch & 10 & 10 & 30\\
+Batch train / đánh giá & 32 / 32 & 8 / 16 & 18 / 32\\
+Learning rate encoder & $2\times10^{-5}$ & $2\times10^{-5}$ & $2\times10^{-5}$\\
+Learning rate head & Cùng encoder & Cùng encoder & $10^{-4}$\\
+Warmup & 10\% & 10\% & 10\%\\
+Object tối đa/nhóm & Một cặp/đầu vào & 16 & 18\\
+Inverse và hợp nhất hai hướng & Không & Có & Có\\
+Chiều entity/relation/message & --- & --- & 400 / 400 / 400\\
+Loại cạnh; số vòng cập nhật & --- & --- & tersibcop; 3\\
+\bottomrule\end{tabularx}
+\end{reporttable}
+Baseline dùng giới hạn span 13, xác định từ thực thể dài nhất của train. NER lấy tối đa \(8\max(1,p)\) span âm mỗi câu có \(p\) span dương: từ 445.823 ứng viên train, mỗi run giữ 5.598 mẫu dương và 45.557 mẫu âm. RE giữ toàn bộ 8.436 cặp train, gồm 3.215 cặp dương và 5.221 cặp âm. Hai bộ vector hóa chỉ được fit trên train.
+
+NER thử \(C\in\{0,25;1\}\), ngưỡng \(\tau\in\{0,2;0,35;0,5;0,65;0,8\}\), chọn theo NER F1 dev. RE thử cùng hai giá trị \(C\) và margin NIL \(\delta\in\{-0,5;0;0,5;1\}\), chọn theo Rel+ dev trên thực thể dự đoán. NER chọn \(C=1\) ở seed 42, 44, 45 và \(C=0,25\) ở seed 43, 46; mọi run chọn \(\tau=0,65\), RE \(C=0,25\), \(\delta=-0,5\). NER dùng L-BFGS tối đa 250 vòng, tolerance \(10^{-3}\); RE dùng LinearSVC tối đa 10.000 vòng, tolerance \(10^{-4}\).
+
+\subsection{Đối chiếu với kết quả công bố}
+Bảng~\ref{tab:reproduction} dùng scorer nguyên bản của từng mã nguồn để đối chiếu đúng điều kiện công bố. Các hàng này không dùng để xếp hạng chéo phương pháp: PURE xử lý cặp có thứ tự, PL-Marker đếm hai hướng của quan hệ đối xứng, còn HGERE chuẩn hóa một sự kiện. Phần so sánh tiếp theo dùng scorer chung đã định nghĩa.
+
+\begin{reporttable}{F1 trên test SciERC theo scorer nguyên bản (\%)}{tab:reproduction}
+\begin{tabularx}{\linewidth}{@{}lYlll@{}}\toprule
+Phương pháp & Nguồn & NER & Rel & Rel+\\\midrule
+PURE & Công bố~\cite{pure}, Bảng 1 & 68,90 & 50,10 & 36,80\\
+ & Nhóm & $68,86\pm0,39$ & $49,76\pm0,75$ & $37,63\pm1,15$\\
+PL-Marker & Công bố~\cite{plmarker}, Bảng 3 & 69,90 & 53,20 & 41,60\\
+ & Nhóm & $70,04\pm0,61$ & $52,44\pm0,77$ & $41,13\pm0,99$\\
+HGERE & Công bố~\cite{hgere}, Bảng 1 & 74,90 & 55,70 & 43,60\\
+ & Nhóm & $73,59\pm0,21$ & $54,15\pm0,82$ & $41,03\pm1,02$\\
+\bottomrule\end{tabularx}
+\end{reporttable}
+
+PURE chênh $-0,04$ điểm NER, $-0,34$ điểm Rel và $+0,83$ điểm Rel+ so với công bố. PL-Marker chênh tương ứng $+0,14$, $-0,76$ và $-0,47$ điểm; HGERE chênh $-1,31$, $-1,55$ và $-2,57$ điểm. Những khác biệt đã xác nhận được tổng hợp trong Bảng~\ref{tab:implementation-differences}.
+
+\begin{reporttable}{Khác biệt triển khai và cấu hình đã kiểm chứng}{tab:implementation-differences}
+\begin{tabularx}{\linewidth}{@{}lYYY@{}}\toprule
+Hệ thống & Nội dung & Nguồn đối chiếu & Nhóm thực chạy\\\midrule
+PURE & Tiện ích span; optimizer; API & AllenNLP; AdamW của Transformers; API encoder cũ & Tiện ích cục bộ; AdamW của PyTorch; API Transformers 5.20.2\\
+PL-Marker & Mixed precision & Apex AMP FP16 trong mã cũ & Native AMP FP16; giữ fork, head, mask, marker và inverse\\
+HGERE & Pruner: epoch; eval batch & 8; 8 trong script SciERC & 5; 32\\
+ & Pruner: nhánh attentive & Paper mô tả; script SciERC không bật & Bật\\
+ & Pha joint và precision & Script: 30 epoch, batch 18, tersibcop, 3 vòng; paper: Apex FP16 & Giữ cấu hình joint; native AMP BF16\\
+\bottomrule\end{tabularx}
+\end{reporttable}
+Những cập nhật phần mềm được thực hiện để mã nguồn chạy với môi trường hiện tại. Ở PURE, nhóm thay tiện ích AllenNLP, cập nhật cách khởi tạo và truy cập đầu ra encoder, đồng thời bỏ đối số \texttt{correct\_bias} mà API PyTorch không nhận; riêng việc bỏ đối số này chưa đủ để kết luận hành vi optimizer đã đổi. Ở PL-Marker, nhóm giữ fork tùy biến vì head và attention mask gắn với cơ chế của mô hình, nhưng thay Apex bằng native AMP với autocast và gradient scaling. Với HGERE, các phép tính loss cần thiết được chuyển về FP32 trong quá trình tính toán mixed precision.
+
+Bảng đối chiếu phân biệt các bản vá tương thích với những thay đổi thực nghiệm, cụ thể là epoch, batch và nhánh biểu diễn của pruner HGERE. Script công khai xác nhận sự khác biệt với cấu hình nhóm đã chạy, nhưng không cung cấp hồ sơ đầy đủ cho từng run công bố. Do chưa có đối chứng cô lập từng thay đổi, nhóm chỉ xác định được các yếu tố khác nhau, chưa định lượng được phần chênh lệch F1 do mỗi yếu tố gây ra. Cũng không thể quy chênh lệch này cho scorer chung, vì Bảng~\ref{tab:reproduction} đã sử dụng scorer nguyên bản của từng phương pháp.
+
+\subsection{Tài nguyên và khả năng tái tạo}
+\begin{reporttable}{Thời gian các pha neural trên RTX PRO 6000, đơn vị phút}{tab:training-time}
+\begin{tabularx}{\linewidth}{@{}Ylll@{}}\toprule
+Hệ thống & NER / pruner & RE / joint & Tổng hai pha\\\midrule
+PURE & $15,78\pm0,07$ & $13,38\pm0,21$ & $29,16\pm0,21$\\
+PL-Marker & $32,01\pm0,14$ & $4,08\pm0,04$ & $36,09\pm0,15$\\
+HGERE & 3,77 (pruner 46) & $51,27\pm0,40$ & $55,04\pm0,40$\\
+\bottomrule\end{tabularx}
+\end{reporttable}
+Thời gian tổng được cộng theo từng run trước khi tính trung bình và SD. Với HGERE, thời gian pruner 46 cố định được cộng vào mỗi run joint để mô tả chi phí dựng một hệ thống; trên thực tế, pruner chỉ được huấn luyện một lần rồi dùng chung. Phạm vi ghi nhận cũng khác nhau: PURE NER gồm train, dev và đọc/ghi, còn PURE RE gồm thêm test; PL-Marker đo hàm train, bao gồm dev và lưu checkpoint; HGERE đo từ lúc bắt đầu train tới dòng tổng kết, bao gồm dev. Bởi vậy, bảng phản ánh chi phí ghi nhận trong các lần chạy, chưa phải phép so tốc độ huấn luyện với cùng phạm vi tính giờ.
+
+Với baseline chạy trên CPU, toàn bộ bước chuẩn bị, tìm cấu hình và huấn luyện cần $27,73\pm2,52$ giây. Trong đó, các lần fit NER và RE lần lượt chiếm $10,86\pm1,25$ và $3,31\pm0,26$ giây. Sự khác biệt về cả mô hình lẫn thiết bị được giữ rõ khi đối chiếu chi phí này với các hệ thống neural.
+
+\begin{reporttable}{Số tham số của các hệ thống}{tab:parameters}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+Hệ thống & Pha đầu & RE / joint & Tổng\\\midrule
+MaxEnt + SVM & 891.808,4 & 427.102 & 1.318.910,4\\
+PURE & 110.196.571 & 109.933.832 & 220.130.403\\
+PL-Marker & 109.939.975 & 109.969.185 & 219.909.160\\
+HGERE & 266.425.602 & 115.015.284 & 381.440.886\\
+\bottomrule\end{tabularx}
+\end{reporttable}
+Baseline đếm hệ số và intercept, lấy trung bình vì số chiều đặc trưng NER thay đổi theo run. Các hệ thống neural đếm tham số mô hình; tổng hai pha cộng tham số hai mô hình riêng, không biểu diễn bộ nhớ đồng thời khi suy luận.
+
+Số tham số pruner HGERE được kiểm tra từ các mô-đun của mô hình, không bao gồm buffer hay toàn bộ tệp checkpoint. Trong tổng 266.425.602 tham số, encoder SciBERT có 109.918.464, mô-đun \texttt{span\_encoder} có 155.718.400, \texttt{extra\_encoder} có 788.225 và bộ phân loại có 513 tham số. Phần biểu diễn span lớn hơn cả encoder giải thích vì sao pruner có nhiều tham số hơn pha joint, dù cùng sử dụng SciBERT.
+
+
+Nhóm tự viết baseline, scorer chung, script EDA, phân tích lỗi và demo. Với ba mô hình neural, nhóm dùng mã chính thức~\cite{pure,plmarker,hgere}, cập nhật tương thích và xây dựng notebook chạy Kaggle. Dự đoán, cấu hình và nhật ký được lưu để phân tích; bộ tệp PURE và HGERE hiện dùng không chứa đầy đủ checkpoint. Kết quả đối chứng thành phần trong nghiên cứu gốc được phân biệt với các run nhóm thực hiện.

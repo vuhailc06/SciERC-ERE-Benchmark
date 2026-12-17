@@ -1,0 +1,295 @@
+{
+  "PL-NER": [
+    {
+      "seed": 42,
+      "source": "finals\\outputs\\plmarker_5seeds42_46_outputs\\plmarker_seeds42_46\\ner_models\\seed_42\\arguments.json",
+      "values": {
+        "num_train_epochs": 50.0,
+        "per_gpu_train_batch_size": 8,
+        "per_gpu_eval_batch_size": 16,
+        "learning_rate": 2e-05,
+        "max_seq_length": 512,
+        "max_pair_length": 256,
+        "max_mention_ori_length": 8
+      }
+    },
+    {
+      "seed": 43,
+      "source": "finals\\outputs\\plmarker_5seeds42_46_outputs\\plmarker_seeds42_46\\ner_models\\seed_43\\arguments.json",
+      "values": {
+        "num_train_epochs": 50.0,
+        "per_gpu_train_batch_size": 8,
+        "per_gpu_eval_batch_size": 16,
+        "learning_rate": 2e-05,
+        "max_seq_length": 512,
+        "max_pair_length": 256,
+        "max_mention_ori_length": 8
+      }
+    },
+    {
+      "seed": 44,
+      "source": "finals\\outputs\\plmarker_5seeds42_46_outputs\\plmarker_seeds42_46\\ner_models\\seed_44\\arguments.json",
+      "values": {
+        "num_train_epochs": 50.0,
+        "per_gpu_train_batch_size": 8,
+        "per_gpu_eval_batch_size": 16,
+        "learning_rate": 2e-05,
+        "max_seq_length": 512,
+        "max_pair_length": 256,
+        "max_mention_ori_length": 8
+      }
+    },
+    {
+      "seed": 45,
+      "source": "finals\\outputs\\plmarker_5seeds42_46_outputs\\plmarker_seeds42_46\\ner_models\\seed_45\\arguments.json",
+      "values": {
+        "num_train_epochs": 50.0,
+        "per_gpu_train_batch_size": 8,
+        "per_gpu_eval_batch_size": 16,
+        "learning_rate": 2e-05,
+        "max_seq_length": 512,
+        "max_pair_length": 256,
+        "max_mention_ori_length": 8
+      }
+    },
+    {
+      "seed": 46,
+      "source": "finals\\outputs\\plmarker_5seeds42_46_outputs\\plmarker_seeds42_46\\ner_models\\seed_46\\arguments.json",
+      "values": {
+        "num_train_epochs": 50.0,
+        "per_gpu_train_batch_size": 8,
+        "per_gpu_eval_batch_size": 16,
+        "learning_rate": 2e-05,
+        "max_seq_length": 512,
+        "max_pair_length": 256,
+        "max_mention_ori_length": 8
+      }
+    }
+  ],
+  "PL-RE": [
+    {
+      "seed": 42,
+      "source": "finals\\outputs\\plmarker_5seeds42_46_outputs\\plmarker_seeds42_46\\re_models\\seed_42\\arguments.json",
+      "values": {
+        "num_train_epochs": 10.0,
+        "per_gpu_train_batch_size": 8,
+        "per_gpu_eval_batch_size": 16,
+        "learning_rate": 2e-05,
+        "max_seq_length": 256,
+        "max_pair_length": 16
+      }
+    },
+    {
+      "seed": 43,
+      "source": "finals\\outputs\\plmarker_5seeds42_46_outputs\\plmarker_seeds42_46\\re_models\\seed_43\\arguments.json",
+      "values": {
+        "num_train_epochs": 10.0,
+        "per_gpu_train_batch_size": 8,
+        "per_gpu_eval_batch_size": 16,
+        "learning_rate": 2e-05,
+        "max_seq_length": 256,
+        "max_pair_length": 16
+      }
+    },
+    {
+      "seed": 44,
+      "source": "finals\\outputs\\plmarker_5seeds42_46_outputs\\plmarker_seeds42_46\\re_models\\seed_44\\arguments.json",
+      "values": {
+        "num_train_epochs": 10.0,
+        "per_gpu_train_batch_size": 8,
+        "per_gpu_eval_batch_size": 16,
+        "learning_rate": 2e-05,
+        "max_seq_length": 256,
+        "max_pair_length": 16
+      }
+    },
+    {
+      "seed": 45,
+      "source": "finals\\outputs\\plmarker_5seeds42_46_outputs\\plmarker_seeds42_46\\re_models\\seed_45\\arguments.json",
+      "values": {
+        "num_train_epochs": 10.0,
+        "per_gpu_train_batch_size": 8,
+        "per_gpu_eval_batch_size": 16,
+        "learning_rate": 2e-05,
+        "max_seq_length": 256,
+        "max_pair_length": 16
+      }
+    },
+    {
+      "seed": 46,
+      "source": "finals\\outputs\\plmarker_5seeds42_46_outputs\\plmarker_seeds42_46\\re_models\\seed_46\\arguments.json",
+      "values": {
+        "num_train_epochs": 10.0,
+        "per_gpu_train_batch_size": 8,
+        "per_gpu_eval_batch_size": 16,
+        "learning_rate": 2e-05,
+        "max_seq_length": 256,
+        "max_pair_length": 16
+      }
+    }
+  ],
+  "HG-pruner": [
+    {
+      "seed": 42,
+      "source": "finals\\outputs\\hgere_5seeds_outputs\\pruner\\scierc\\seed_42\\training_args.txt",
+      "values": {
+        "num_train_epochs": 5.0,
+        "per_gpu_train_batch_size": 8,
+        "per_gpu_eval_batch_size": 32,
+        "learning_rate": 2e-05,
+        "max_seq_length": 256,
+        "max_pair_length": 64,
+        "max_mention_ori_length": 12,
+        "extra_repr": "attn",
+        "topk_ratio": 0.5,
+        "min_mentions_num": 3,
+        "max_mentions_num": 18
+      }
+    },
+    {
+      "seed": 43,
+      "source": "finals\\outputs\\hgere_5seeds_outputs\\pruner\\scierc\\seed_43\\training_args.txt",
+      "values": {
+        "num_train_epochs": 5.0,
+        "per_gpu_train_batch_size": 8,
+        "per_gpu_eval_batch_size": 32,
+        "learning_rate": 2e-05,
+        "max_seq_length": 256,
+        "max_pair_length": 64,
+        "max_mention_ori_length": 12,
+        "extra_repr": "attn",
+        "topk_ratio": 0.5,
+        "min_mentions_num": 3,
+        "max_mentions_num": 18
+      }
+    },
+    {
+      "seed": 44,
+      "source": "finals\\outputs\\hgere_5seeds_outputs\\pruner\\scierc\\seed_44\\training_args.txt",
+      "values": {
+        "num_train_epochs": 5.0,
+        "per_gpu_train_batch_size": 8,
+        "per_gpu_eval_batch_size": 32,
+        "learning_rate": 2e-05,
+        "max_seq_length": 256,
+        "max_pair_length": 64,
+        "max_mention_ori_length": 12,
+        "extra_repr": "attn",
+        "topk_ratio": 0.5,
+        "min_mentions_num": 3,
+        "max_mentions_num": 18
+      }
+    },
+    {
+      "seed": 45,
+      "source": "finals\\outputs\\hgere_5seeds_outputs\\pruner\\scierc\\seed_45\\training_args.txt",
+      "values": {
+        "num_train_epochs": 5.0,
+        "per_gpu_train_batch_size": 8,
+        "per_gpu_eval_batch_size": 32,
+        "learning_rate": 2e-05,
+        "max_seq_length": 256,
+        "max_pair_length": 64,
+        "max_mention_ori_length": 12,
+        "extra_repr": "attn",
+        "topk_ratio": 0.5,
+        "min_mentions_num": 3,
+        "max_mentions_num": 18
+      }
+    },
+    {
+      "seed": 46,
+      "source": "finals\\outputs\\hgere_5seeds_outputs\\pruner\\scierc\\seed_46\\training_args.txt",
+      "values": {
+        "num_train_epochs": 5.0,
+        "per_gpu_train_batch_size": 8,
+        "per_gpu_eval_batch_size": 32,
+        "learning_rate": 2e-05,
+        "max_seq_length": 256,
+        "max_pair_length": 64,
+        "max_mention_ori_length": 12,
+        "extra_repr": "attn",
+        "topk_ratio": 0.5,
+        "min_mentions_num": 3,
+        "max_mentions_num": 18
+      }
+    }
+  ],
+  "HG-joint": [
+    {
+      "seed": 42,
+      "source": "finals\\outputs\\hgere_5seeds_outputs\\scierc_scibert\\seed_42\\training_args.txt",
+      "values": {
+        "num_train_epochs": 30.0,
+        "per_gpu_train_batch_size": 18,
+        "per_gpu_eval_batch_size": 32,
+        "learning_rate": 2e-05,
+        "max_seq_length": 512,
+        "max_pair_length": 18,
+        "learning_rate_cls": 0.0001,
+        "factor_type": "tersibcop",
+        "iter": 3
+      }
+    },
+    {
+      "seed": 43,
+      "source": "finals\\outputs\\hgere_5seeds_outputs\\scierc_scibert\\seed_43\\training_args.txt",
+      "values": {
+        "num_train_epochs": 30.0,
+        "per_gpu_train_batch_size": 18,
+        "per_gpu_eval_batch_size": 32,
+        "learning_rate": 2e-05,
+        "max_seq_length": 512,
+        "max_pair_length": 18,
+        "learning_rate_cls": 0.0001,
+        "factor_type": "tersibcop",
+        "iter": 3
+      }
+    },
+    {
+      "seed": 44,
+      "source": "finals\\outputs\\hgere_5seeds_outputs\\scierc_scibert\\seed_44\\training_args.txt",
+      "values": {
+        "num_train_epochs": 30.0,
+        "per_gpu_train_batch_size": 18,
+        "per_gpu_eval_batch_size": 32,
+        "learning_rate": 2e-05,
+        "max_seq_length": 512,
+        "max_pair_length": 18,
+        "learning_rate_cls": 0.0001,
+        "factor_type": "tersibcop",
+        "iter": 3
+      }
+    },
+    {
+      "seed": 45,
+      "source": "finals\\outputs\\hgere_5seeds_outputs\\scierc_scibert\\seed_45\\training_args.txt",
+      "values": {
+        "num_train_epochs": 30.0,
+        "per_gpu_train_batch_size": 18,
+        "per_gpu_eval_batch_size": 32,
+        "learning_rate": 2e-05,
+        "max_seq_length": 512,
+        "max_pair_length": 18,
+        "learning_rate_cls": 0.0001,
+        "factor_type": "tersibcop",
+        "iter": 3
+      }
+    },
+    {
+      "seed": 46,
+      "source": "finals\\outputs\\hgere_5seeds_outputs\\scierc_scibert\\seed_46\\training_args.txt",
+      "values": {
+        "num_train_epochs": 30.0,
+        "per_gpu_train_batch_size": 18,
+        "per_gpu_eval_batch_size": 32,
+        "learning_rate": 2e-05,
+        "max_seq_length": 512,
+        "max_pair_length": 18,
+        "learning_rate_cls": 0.0001,
+        "factor_type": "tersibcop",
+        "iter": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+model,seed,activity,seconds,scope
+PURE,0,training_scoped,1736.6802082061768,sum existing NER and RE timers
+PURE,1,training_scoped,1748.050077199936,sum existing NER and RE timers
+PURE,2,training_scoped,1741.7876303195953,sum existing NER and RE timers
+PURE,3,training_scoped,1770.1063170433044,sum existing NER and RE timers
+PURE,4,training_scoped,1749.9253544807434,sum existing NER and RE timers
+PL-Marker,42,training_scoped,2177.6464326479995,sum existing NER and RE timers
+PL-Marker,43,training_scoped,2154.7799255079995,sum existing NER and RE timers
+PL-Marker,44,training_scoped,2159.8128069740005,sum existing NER and RE timers
+PL-Marker,45,training_scoped,2168.9993974920008,sum existing NER and RE timers
+PL-Marker,46,training_scoped,2164.498406101,sum existing NER and RE timers
+HGERE,42,training_scoped,3294.06,selected pruner46 timer + joint timer; pruner is shared
+HGERE,43,training_scoped,3307.688,selected pruner46 timer + joint timer; pruner is shared
+HGERE,44,training_scoped,3318.935,selected pruner46 timer + joint timer; pruner is shared
+HGERE,45,training_scoped,3265.102,selected pruner46 timer + joint timer; pruner is shared
+HGERE,46,training_scoped,3326.1279999999997,selected pruner46 timer + joint timer; pruner is shared
+Traditional,42,test_scoped,8.939344899999924,sum separate test timers; not end-to-end wall time
+Traditional,43,test_scoped,8.464590199997474,sum separate test timers; not end-to-end wall time
+Traditional,44,test_scoped,9.161829899996519,sum separate test timers; not end-to-end wall time
+Traditional,45,test_scoped,8.054776600001787,sum separate test timers; not end-to-end wall time
+Traditional,46,test_scoped,7.18160319999879,sum separate test timers; not end-to-end wall time
+PL-Marker,42,test_scoped,7.167165796999598,sum separate test timers; not end-to-end wall time
+PL-Marker,43,test_scoped,7.076775708999776,sum separate test timers; not end-to-end wall time
+PL-Marker,44,test_scoped,7.134583779999957,sum separate test timers; not end-to-end wall time
+PL-Marker,45,test_scoped,7.0878082299987,sum separate test timers; not end-to-end wall time
+PL-Marker,46,test_scoped,7.087124900999697,sum separate test timers; not end-to-end wall time
+HGERE,42,test_scoped,13.655154,sum separate test timers; not end-to-end wall time
+HGERE,43,test_scoped,12.391598,sum separate test timers; not end-to-end wall time
+HGERE,44,test_scoped,12.364799999999999,sum separate test timers; not end-to-end wall time
+HGERE,45,test_scoped,12.363657,sum separate test timers; not end-to-end wall time
+HGERE,46,test_scoped,12.255740999999999,sum separate test timers; not end-to-end wall time

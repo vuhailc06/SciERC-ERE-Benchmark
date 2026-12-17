@@ -1,0 +1,70 @@
+\chaptertitle{Bộ dữ liệu và phân tích khám phá}
+\subsection{SciERC và phân chia thực nghiệm}
+SciERC gồm 500 bản tóm tắt bài báo về trí tuệ nhân tạo, được chú giải thực thể dạng span, quan hệ trong câu và cụm đồng tham chiếu~\cite{scierc}. Báo cáo sử dụng phần chú giải thực thể và quan hệ để đánh giá NER và RE, như minh họa trong Hình~\ref{fig:scierc-example}. Hệ thống nhãn thực thể gồm Task, Method, Material, Metric, OtherScientificTerm và Generic; hệ thống nhãn quan hệ gồm USED-FOR, FEATURE-OF, PART-OF, HYPONYM-OF, EVALUATE-FOR, COMPARE và CONJUNCTION. Trong đó, COMPARE và CONJUNCTION là hai quan hệ đối xứng, còn năm loại còn lại có hướng.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.70\linewidth]{figures/scierc_original_figure1.pdf}
+\caption{Ví dụ chú giải trong SciERC, trích Hình 1 của Luan và cộng sự~\cite{scierc}. Báo cáo sử dụng phần thực thể và quan hệ.}\label{fig:scierc-example}
+\end{figure}
+
+\begin{reporttable}{Quy mô bản dữ liệu thực nghiệm}{tab:dataset}
+\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}\toprule
+Tập & Tài liệu & Câu & Token & Thực thể & Quan hệ\\\midrule
+Train & 350 & 1.861 & 45.412 & 5.598 & 3.215\\
+Dev & 50 & 275 & 6.521 & 811 & 455\\
+Test & 100 & 551 & 13.401 & 1.685 & 974\\
+\bottomrule\end{tabularx}
+\end{reporttable}
+Bảng~\ref{tab:dataset} trình bày quy mô ba tập, với quan hệ được đếm theo sự kiện duy nhất. Trong các thống kê độ dài, token được hiểu là một phần tử của trường \texttt{sentences}, bao gồm cả dấu câu, trước khi được tách thành subword của encoder. Phần phân tích khám phá sử dụng train và dev; các thống kê chi tiết từ nhãn test được dành cho phần đánh giá và phân tích lỗi.
+
+\subsection{Độ dài và mật độ chú giải}
+Bảng~\ref{tab:eda-lengths} tổng hợp độ dài và mật độ chú giải. P95 là phân vị 95 tính bằng nội suy tuyến tính. Khoảng cách giữa thực thể là số token nằm giữa hai span của một quan hệ gold; hai span liền kề hoặc chồng lấn có khoảng cách bằng 0. Số cặp ứng viên từ \(k\) thực thể gold trong một câu là \(k(k-1)\).
+
+\begin{reporttable}{Thống kê train/dev theo token gốc}{tab:eda-lengths}
+\begin{tabularx}{\linewidth}{@{}lYrrrrr@{}}\toprule
+Tập & Đại lượng & TB & Median & P95 & Min & Max\\\midrule
+Train & Token/tài liệu & 129,75 & 124 & 209,55 & 26 & 334\\
+ & Câu/tài liệu & 5,32 & 5 & 9 & 1 & 12\\
+ & Token/câu & 24,40 & 23 & 42 & 1 & 101\\
+ & Token/thực thể & 2,35 & 2 & 5 & 1 & 13\\
+ & Thực thể/câu & 3,01 & 3 & 6 & 0 & 13\\
+ & Quan hệ/câu & 1,73 & 1 & 5 & 0 & 17\\
+ & Token giữa hai thực thể & 5,17 & 3 & 15 & 0 & 51\\
+ & Cặp ứng viên gold/câu & 9,07 & 6 & 30 & 0 & 156\\\midrule
+Dev & Token/tài liệu & 130,42 & 126,50 & 203,30 & 46 & 226\\
+ & Câu/tài liệu & 5,50 & 5 & 9 & 2 & 10\\
+ & Token/câu & 23,71 & 23 & 40,30 & 8 & 68\\
+ & Token/thực thể & 2,42 & 2 & 6 & 1 & 12\\
+ & Thực thể/câu & 2,95 & 3 & 6 & 0 & 11\\
+ & Quan hệ/câu & 1,65 & 1 & 5,30 & 0 & 12\\
+ & Token giữa hai thực thể & 5,17 & 3 & 16,30 & 0 & 27\\
+ & Cặp ứng viên gold/câu & 9,05 & 6 & 30 & 0 & 110\\
+\bottomrule\end{tabularx}
+\end{reporttable}
+
+Hai tập có độ dài câu điển hình tương đồng, nhưng khác nhau ở những câu dài: câu dài nhất trên train có 101 token, so với 68 trên dev. Trái lại, thực thể chủ yếu là các cụm ngắn, với trung vị 2 token và P95 lần lượt là 5 và 6. Độ dài ngắn không đồng nghĩa với nội dung đã quen thuộc: trong dev, 564/811 thực thể có toàn bộ chuỗi token sau chuyển chữ thường chưa từng xuất hiện trong thực thể gold của train. Thống kê này phản ánh mức độ mới của cả cụm, không hàm ý các token thành phần đều chưa gặp.
+
+\subsection{Phân bố nhãn và cấu trúc quan hệ}
+\begin{reporttable}{Số lượng và tỷ lệ nhãn trên train/dev}{tab:label-distribution}
+\begin{tabularx}{\linewidth}{@{}lYrr@{}}\toprule
+Nhóm & Nhãn & Train: số lượng (\%) & Dev: số lượng (\%)\\\midrule
+Thực thể & OtherScientificTerm & 1.536 (27,44) & 212 (26,14)\\
+ & Method & 1.445 (25,81) & 216 (26,63)\\
+ & Generic & 950 (16,97) & 147 (18,13)\\
+ & Task & 894 (15,97) & 127 (15,66)\\
+ & Material & 542 (9,68) & 71 (8,75)\\
+ & Metric & 231 (4,13) & 38 (4,69)\\\midrule
+Quan hệ & USED-FOR & 1.687 (52,47) & 214 (47,03)\\
+ & CONJUNCTION & 400 (12,44) & 59 (12,97)\\
+ & EVALUATE-FOR & 312 (9,70) & 50 (10,99)\\
+ & HYPONYM-OF & 298 (9,27) & 44 (9,67)\\
+ & PART-OF & 179 (5,57) & 27 (5,93)\\
+ & FEATURE-OF & 173 (5,38) & 32 (7,03)\\
+ & COMPARE & 166 (5,16) & 29 (6,37)\\
+\bottomrule\end{tabularx}
+\end{reporttable}
+Phân bố nhãn không cân bằng: USED-FOR chiếm hơn một nửa quan hệ train; OtherScientificTerm và Method là hai loại thực thể phổ biến nhất. Do đó, micro-F1 được bổ sung bằng đánh giá theo nhãn trong phần so sánh.
+
+Cấu trúc chú giải còn thể hiện ở sự lồng nhau giữa các span và việc nhiều quan hệ cùng gắn với một thực thể. Train có 61 cặp span lồng nhau với 114 thực thể tham gia; dev có 7 cặp với 14 thực thể. Một span có thể lồng với nhiều span khác nên số thực thể không nhất thiết bằng hai lần số cặp. Về quan hệ, train/dev lần lượt có 2.397/353 sự kiện chia sẻ ít nhất một đầu mút; trong các nhãn có hướng, số quan hệ chung nguồn là 506/79 và chung đích là 932/139. Mỗi sự kiện được tính một lần trong từng nhóm, nhưng các nhóm có thể giao nhau.
+
+Không phải câu nào cũng chứa thông tin cần trích xuất. Train/dev lần lượt có 495/88 câu không có quan hệ và 99/15 câu không có thực thể. Vì vậy, chất lượng hệ thống phụ thuộc cả khả năng tìm đúng chú giải dương lẫn khả năng không tạo thêm thực thể hoặc quan hệ trên những trường hợp âm. Đặc điểm này được xem xét cùng các cấu trúc chung đầu mút trong phần so sánh và phân tích lỗi.

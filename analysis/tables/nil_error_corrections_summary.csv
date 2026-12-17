@@ -1,0 +1,55 @@
+source,target,task,category,mean_count,pairings,unit
+PL-Marker,HGERE,NER,false_positive_pair_remains_positive,143.6,25,exact span
+PL-Marker,HGERE,NER,false_positive_pair_suppressed_to_NIL,180,25,exact span
+PL-Marker,HGERE,NER,missing_positive_restored,123.72,25,exact span
+PL-Marker,HGERE,NER,new_false_positive_pair_from_NIL,81.4,25,exact span
+PL-Marker,HGERE,NER,new_missing_positive,54.96,25,exact span
+PL-Marker,HGERE,NER,new_wrong_positive,55.36,25,exact span
+PL-Marker,HGERE,NER,suppressed_FP_missing_candidate_boundary,18,25,exact span
+PL-Marker,HGERE,NER,suppressed_FP_with_candidate_boundaries,162,25,exact span
+PL-Marker,HGERE,NER,wrong_positive_fixed,43.2,25,exact span
+PL-Marker,HGERE,Rel,false_positive_pair_remains_positive,181.24,25,boundary pair; exact predicted label set
+PL-Marker,HGERE,Rel,false_positive_pair_suppressed_to_NIL,236.36,25,boundary pair; exact predicted label set
+PL-Marker,HGERE,Rel,missing_positive_restored,78.28,25,boundary pair; exact predicted label set
+PL-Marker,HGERE,Rel,new_false_positive_pair_from_NIL,108.36,25,boundary pair; exact predicted label set
+PL-Marker,HGERE,Rel,new_missing_positive,73.48,25,boundary pair; exact predicted label set
+PL-Marker,HGERE,Rel,new_wrong_positive,12.6,25,boundary pair; exact predicted label set
+PL-Marker,HGERE,Rel,suppressed_FP_missing_candidate_boundary,19.4,25,boundary pair; exact predicted label set
+PL-Marker,HGERE,Rel,suppressed_FP_with_candidate_boundaries,216.96,25,boundary pair; exact predicted label set
+PL-Marker,HGERE,Rel,wrong_positive_fixed,9.4,25,boundary pair; exact predicted label set
+PL-Marker,HGERE,Rel+,false_positive_pair_remains_positive,181.24,25,boundary pair; exact predicted label set
+PL-Marker,HGERE,Rel+,false_positive_pair_suppressed_to_NIL,236.36,25,boundary pair; exact predicted label set
+PL-Marker,HGERE,Rel+,missing_positive_restored,58.36,25,boundary pair; exact predicted label set
+PL-Marker,HGERE,Rel+,new_false_positive_pair_from_NIL,108.36,25,boundary pair; exact predicted label set
+PL-Marker,HGERE,Rel+,new_missing_positive,53.96,25,boundary pair; exact predicted label set
+PL-Marker,HGERE,Rel+,new_wrong_positive,39.44,25,boundary pair; exact predicted label set
+PL-Marker,HGERE,Rel+,suppressed_FP_missing_candidate_boundary,19.4,25,boundary pair; exact predicted label set
+PL-Marker,HGERE,Rel+,suppressed_FP_with_candidate_boundaries,216.96,25,boundary pair; exact predicted label set
+PL-Marker,HGERE,Rel+,wrong_positive_fixed,29.04,25,boundary pair; exact predicted label set
+PURE,HGERE,NER,false_positive_pair_remains_positive,141.2,25,exact span
+PURE,HGERE,NER,false_positive_pair_suppressed_to_NIL,180.8,25,exact span
+PURE,HGERE,NER,missing_positive_restored,141,25,exact span
+PURE,HGERE,NER,new_false_positive_pair_from_NIL,83.8,25,exact span
+PURE,HGERE,NER,new_missing_positive,59.32,25,exact span
+PURE,HGERE,NER,new_wrong_positive,56.52,25,exact span
+PURE,HGERE,NER,suppressed_FP_missing_candidate_boundary,23.8,25,exact span
+PURE,HGERE,NER,suppressed_FP_with_candidate_boundaries,157,25,exact span
+PURE,HGERE,NER,wrong_positive_fixed,55.44,25,exact span
+PURE,HGERE,Rel,false_positive_pair_remains_positive,165.8,25,boundary pair; exact predicted label set
+PURE,HGERE,Rel,false_positive_pair_suppressed_to_NIL,219.6,25,boundary pair; exact predicted label set
+PURE,HGERE,Rel,missing_positive_restored,102.08,25,boundary pair; exact predicted label set
+PURE,HGERE,Rel,new_false_positive_pair_from_NIL,123.8,25,boundary pair; exact predicted label set
+PURE,HGERE,Rel,new_missing_positive,78.52,25,boundary pair; exact predicted label set
+PURE,HGERE,Rel,new_wrong_positive,12.84,25,boundary pair; exact predicted label set
+PURE,HGERE,Rel,suppressed_FP_missing_candidate_boundary,25.2,25,boundary pair; exact predicted label set
+PURE,HGERE,Rel,suppressed_FP_with_candidate_boundaries,194.4,25,boundary pair; exact predicted label set
+PURE,HGERE,Rel,wrong_positive_fixed,11.08,25,boundary pair; exact predicted label set
+PURE,HGERE,Rel+,false_positive_pair_remains_positive,165.8,25,boundary pair; exact predicted label set
+PURE,HGERE,Rel+,false_positive_pair_suppressed_to_NIL,219.6,25,boundary pair; exact predicted label set
+PURE,HGERE,Rel+,missing_positive_restored,78.04,25,boundary pair; exact predicted label set
+PURE,HGERE,Rel+,new_false_positive_pair_from_NIL,123.8,25,boundary pair; exact predicted label set
+PURE,HGERE,Rel+,new_missing_positive,58.16,25,boundary pair; exact predicted label set
+PURE,HGERE,Rel+,new_wrong_positive,38.92,25,boundary pair; exact predicted label set
+PURE,HGERE,Rel+,suppressed_FP_missing_candidate_boundary,25.2,25,boundary pair; exact predicted label set
+PURE,HGERE,Rel+,suppressed_FP_with_candidate_boundaries,194.4,25,boundary pair; exact predicted label set
+PURE,HGERE,Rel+,wrong_positive_fixed,36.04,25,boundary pair; exact predicted label set

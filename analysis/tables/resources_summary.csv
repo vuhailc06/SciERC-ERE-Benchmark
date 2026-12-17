@@ -1,0 +1,17 @@
+model,stage,activity,n,scope,seconds_mean,seconds_sd,sentences_per_sec_mean,sentences_per_sec_sd,parameters_mean,parameters_sd
+PURE,NER,training,5,process incl. dev and I/O,946.645855808258,4.221315696406057,,,110196571,0.0
+PURE,RE,training,5,"process incl. dev, test and I/O",802.6640616416931,12.416260285476476,,,109933832,0.0
+PURE,NER,test,5,separate NER process incl. startup and I/O,10.66870937347412,0.05482553464362494,51.64744645814838,0.26438994113490855,,
+PL-Marker,NER,training,5,train() incl. dev and checkpointing,1920.4362424445999,8.633096963088294,,,109939975,0.0
+PL-Marker,NER,test,5,test evaluate() incl. evaluation and postprocessing,5.46416319639975,0.03630152364228447,100.84240590952007,0.6667513754384726,,
+PL-Marker,RE,training,5,train() incl. dev and checkpointing,244.71115130000007,2.364332660672899,,,109969185,0.0
+PL-Marker,RE,test,5,test evaluate() incl. evaluation and postprocessing,1.6465284869997958,0.01860728527730671,334.67769671121175,3.7865421639099606,,
+HGERE,pruner,training,5,start to training summary incl. dev,225.4138,0.948642556498492,,,266425602,0.0
+HGERE,pruner,test,5,"logged test evaluation loop, excludes input preparation",3.217059,0.03271082058738366,171.28849664806614,1.7272913252591284,,
+HGERE,joint,training,5,start to training summary incl. dev,3076.4256,24.109552272906253,,,115015284,0.0
+HGERE,joint,test,5,"logged test evaluation loop, excludes input preparation",9.40652,0.588702193292585,58.74650291588582,3.3979271967377884,,
+Traditional,grid,training,5,"total development, preprocessing, fitting and dev selection",27.734489599998778,2.5241419211437086,,,1318910.4,575.1385050576948
+Traditional,NER,fit,5,solver fits across grid,10.859675160000188,1.2531499276530877,,,891808.4,575.1385050576948
+Traditional,NER,test,5,saved pipeline stage timer,8.194150879999507,0.7609877075718071,67.73473165834947,6.632471396447591,,
+Traditional,RE,fit,5,solver fits across grid,3.3127933000003393,0.26390241545244486,,,427102,0.0
+Traditional,RE,test,5,saved pipeline stage timer,0.1662780799993925,0.05682411740436203,3711.1983897536143,1466.1642663539665,,

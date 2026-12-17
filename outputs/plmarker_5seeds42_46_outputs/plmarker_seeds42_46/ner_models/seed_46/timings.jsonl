@@ -1,0 +1,9 @@
+{"function": "evaluate", "seconds": 3.06374075200074, "status": "passed", "do_test": false, "prefix": ""}
+{"function": "evaluate", "seconds": 2.7587513419985044, "status": "passed", "do_test": false, "prefix": ""}
+{"function": "evaluate", "seconds": 2.7708695019991865, "status": "passed", "do_test": false, "prefix": ""}
+{"function": "evaluate", "seconds": 2.787523961000261, "status": "passed", "do_test": false, "prefix": ""}
+{"function": "evaluate", "seconds": 2.7551135840003553, "status": "passed", "do_test": false, "prefix": ""}
+{"function": "evaluate", "seconds": 2.7555333340005745, "status": "passed", "do_test": false, "prefix": ""}
+{"function": "train", "seconds": 1916.1543819220005, "status": "passed", "do_test": false, "prefix": ""}
+{"function": "evaluate", "seconds": 2.784776062999299, "status": "passed", "do_test": false, "prefix": ""}
+{"function": "evaluate", "seconds": 5.467343898999388, "status": "passed", "do_test": true, "prefix": ""}

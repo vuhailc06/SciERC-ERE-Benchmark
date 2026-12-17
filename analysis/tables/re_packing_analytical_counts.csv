@@ -1,0 +1,6 @@
+seed,sentences,entities,max_entities_per_sentence,directed_nonself_pairs,group_size,groups_excluding_self,groups_including_self,encoder_input_ratio_excluding_self,encoder_input_ratio_including_self,scope
+0,551,1620,8,4652,16,1541,1620,3.018818948734588,2.871604938271605,analytical counts before tokenizer/truncation filtering; not measured forward calls
+1,551,1649,10,4788,16,1572,1649,3.045801526717557,2.903577926015767,analytical counts before tokenizer/truncation filtering; not measured forward calls
+2,551,1629,10,4730,16,1545,1629,3.0614886731391584,2.903621853898097,analytical counts before tokenizer/truncation filtering; not measured forward calls
+3,551,1718,10,5258,16,1651,1718,3.1847365233192004,3.060535506402794,analytical counts before tokenizer/truncation filtering; not measured forward calls
+4,551,1689,11,5112,16,1621,1689,3.1536088834053055,3.0266429840142095,analytical counts before tokenizer/truncation filtering; not measured forward calls

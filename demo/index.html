@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#163d36"><title>SciERC · Khám phá dự đoán</title>
+<link rel="stylesheet" href="style.css"><script defer src="data.js"></script><script defer src="app.js"></script></head>
+<body><header><a class="brand" href="#workspace"><i aria-hidden="true"><b></b><b></b><b></b></i>SciERC</a><span class="topline">Phòng thực nghiệm NLP</span><span class="local">Tập test · ngoại tuyến</span></header>
+<div class="layout">
+<aside aria-label="Chọn câu để phân tích"><h2>Kho ngữ liệu</h2><p id="inventory"></p>
+<label for="search">Tìm câu hoặc mã tài liệu</label>
+<input id="search" type="search" placeholder="Ví dụ: Japanese text" autocomplete="off">
+<label for="document">Tài liệu</label><select id="document"></select>
+<div class="listHeading"><span>Danh sách câu</span><span id="found"></span></div>
+<div id="sentences" class="sentenceList" aria-label="Các câu khớp bộ lọc"></div></aside>
+<main id="workspace"><div class="caseTop"><div><div class="kicker" id="location"></div><h1>Khám phá dự đoán</h1></div><div class="pager"><button id="prev" aria-label="Câu trước">‹</button><button id="next" aria-label="Câu sau">›</button></div></div>
+<article class="quote"><div class="kicker">Văn bản gốc</div><p id="quotation" lang="en"></p><details><summary>Xem ngữ cảnh của tài liệu</summary><div id="context"></div></details></article>
+<div class="tools"><div class="field"><label for="model">Phương pháp</label><select id="model"></select></div><div class="field"><label for="seed">Seed</label><select id="seed"></select></div>
+<span class="toolsNote" id="sourceNote">Dự đoán đã lưu trên SciERC</span></div>
+<nav class="tabs" aria-label="Chế độ phân tích"><button data-view="pred">Đối chiếu nhãn</button><button data-view="mechanism">Bên trong mô hình</button><button data-view="compare">So sánh bốn phương pháp</button></nav>
+<section id="panel"></section>
+<footer>SciERC · Trích xuất thực thể và quan hệ trong văn bản khoa học</footer></main></div>
+<noscript>Cần bật JavaScript để đọc bộ dự đoán đi kèm.</noscript>
+</body></html>

@@ -1,0 +1,62 @@
+[
+  {
+    "doc_key": "ICCV_2003_158_abs",
+    "sent_idx": 0,
+    "sentence": "This paper presents an algorithm for computing optical flow , shape , motion , lighting , and albedo from an image sequence of a rigidly-moving Lambertian object under distant illumination .",
+    "missed_relations": [
+      {
+        "rel": "(algorithm, USED-FOR, computing optical flow , shape , motion , lighting , and albedo)",
+        "ent1_found": true,
+        "ent2_found": false
+      }
+    ]
+  },
+  {
+    "doc_key": "ICCV_2003_158_abs",
+    "sent_idx": 1,
+    "sentence": "The problem is formulated in a manner that subsumes structure from motion , multi-view stereo , and photo-metric stereo as special cases .",
+    "missed_relations": [
+      {
+        "rel": "(motion, CONJUNCTION, multi-view stereo)",
+        "ent1_found": false,
+        "ent2_found": true
+      }
+    ]
+  },
+  {
+    "doc_key": "ICCV_2003_158_abs",
+    "sent_idx": 2,
+    "sentence": "The algorithm utilizes both spatial and temporal intensity variation as cues : the former constrains flow and the latter constrains surface orientation ; combining both cues enables dense reconstruction of both textured and texture-less surfaces .",
+    "missed_relations": [
+      {
+        "rel": "(former, HYPONYM-OF, cues)",
+        "ent1_found": true,
+        "ent2_found": false
+      }
+    ]
+  },
+  {
+    "doc_key": "ICCV_2003_158_abs",
+    "sent_idx": 3,
+    "sentence": "The algorithm works by iteratively estimating affine camera parameters , illumination , shape , and albedo in an alternating fashion .",
+    "missed_relations": [
+      {
+        "rel": "(estimating affine camera parameters , illumination , shape , and albedo, USED-FOR, algorithm)",
+        "ent1_found": false,
+        "ent2_found": true
+      }
+    ]
+  },
+  {
+    "doc_key": "C88-1066",
+    "sent_idx": 4,
+    "sentence": "Special attention is given to the part of the parser that checks the fulfillment of logical well-formedness conditions on trees .",
+    "missed_relations": [
+      {
+        "rel": "(logical well-formedness conditions, FEATURE-OF, trees)",
+        "ent1_found": true,
+        "ent2_found": false
+      }
+    ]
+  }
+]

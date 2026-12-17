@@ -1,0 +1,19 @@
+{
+  "BertForSpanMarkerNER": {
+    "initial_weights_exact": true,
+    "outputs_exact": true,
+    "gradients_exact": true
+  },
+  "BertForACEBothOneDropoutSub": {
+    "initial_weights_exact": true,
+    "outputs_exact": true,
+    "gradients_exact": true
+  },
+  "ACEDatasetNER": {
+    "author_dataset_algorithm_ast_exact": true
+  },
+  "ACEDataset": {
+    "author_dataset_algorithm_ast_exact": true
+  },
+  "status": "passed"
+}

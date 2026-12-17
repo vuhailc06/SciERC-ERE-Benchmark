@@ -1,0 +1,6 @@
+{"function": "evaluate", "seconds": 0.715796753000177, "status": "passed", "do_test": false, "prefix": ""}
+{"function": "evaluate", "seconds": 0.7461843819983187, "status": "passed", "do_test": false, "prefix": ""}
+{"function": "evaluate", "seconds": 0.7222143229992071, "status": "passed", "do_test": false, "prefix": ""}
+{"function": "train", "seconds": 248.34402417899946, "status": "passed", "do_test": false, "prefix": ""}
+{"function": "evaluate", "seconds": 0.7177139729992632, "status": "passed", "do_test": false, "prefix": ""}
+{"function": "evaluate", "seconds": 0.7581502019984327, "status": "passed", "do_test": false, "prefix": ""}

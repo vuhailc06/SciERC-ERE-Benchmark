@@ -1,0 +1,70 @@
+% !TeX program = xelatex
+\makeatletter
+\@namedef{ver@stix.sty}{2026/12/16 Unicode math compatibility}
+\@namedef{opt@stix.sty}{notext}
+\makeatother
+\documentclass[a4paper,fleqn]{cas-sc}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmathfont{Cambria Math}
+\usepackage{graphicx,booktabs,tabularx,array,amsmath,capt-of,tikz}
+\geometry{a4paper,left=24mm,right=22mm,top=23mm,bottom=23mm,headheight=14pt,headsep=7mm,footskip=10mm}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,
+ pdftitle={Nhận diện thực thể có tên và Trích xuất quan hệ},
+ pdfauthor={Trần Quang Thanh; Vũ Nam Hải; Nguyễn Duy Trường; Nguyễn Khả Đạt}}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\setcounter{tocdepth}{1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\chaptertitle}[1]{\section{#1}}
+\newcommand{\tabletitle}[1]{\par\smallskip\captionof{table}{#1}\nobreak}
+\newenvironment{reporttable}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}\tabletitle{#1}\label{#2}\small}{\end{minipage}\par\medskip}
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{11pt}{14pt}}
+\def\sectionfont{\rmfamily\fontsize{14pt}{17pt}\bfseries\selectfont}
+\def\ssectionfont{\rmfamily\fontsize{12pt}{15pt}\bfseries\selectfont}
+\def\sssectionfont{\rmfamily\fontsize{11pt}{14pt}\bfseries\selectfont}
+\def\ps@report{\let\@mkboth\@gobbletwo
+ \def\@oddhead{\small\itshape Nhận diện thực thể có tên và trích xuất quan hệ\hfil}
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{\hfil\small\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\begin{document}
+\normalsize
+\def\bibfont{\fontsize{10}{13}\selectfont}
+\hypersetup{pageanchor=false}
+\input{cover}
+\pagestyle{report}
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\tableofcontents
+\vspace{12mm}
+{\large\bfseries Thuật ngữ và ký hiệu chính}\par\medskip
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+NER & Nhận diện thực thể có tên.\\
+RE & Trích xuất quan hệ giữa các thực thể.\\
+Span & Đoạn token liên tiếp, xác định bởi vị trí bắt đầu và kết thúc.\\
+Gold & Chú giải tham chiếu dùng để huấn luyện hoặc đánh giá.\\
+NIL & Nhãn âm: không phải thực thể hoặc không có quan hệ.\\
+Pipeline / joint & Dự đoán NER rồi RE / dự đoán hai nhiệm vụ trong cùng pha học.\\
+Marker / packing & Token đánh dấu span / ghép nhiều ứng viên trong một đầu vào.\\
+Pruner & Mô hình lọc span ứng viên trước pha dự đoán tiếp theo.\\
+\end{tabularx}
+\clearpage\pagenumbering{arabic}
+\input{overview}
+\input{data}
+\input{methods}
+\input{experiments}
+\input{comparison}
+\input{errors}
+\input{conclusion}
+\input{references}
+\end{document}

@@ -1,0 +1,6 @@
+dataset,run_id,dev_recall,dev_r_overlap,dev_precision,test_recall,test_r_overlap,test_precision
+SciERC,seed_42,98.767,99.0136,39.3805,98.7537,98.9318,40.1254
+SciERC,seed_43,98.767,99.0136,37.9981,98.8724,99.0504,38.6185
+SciERC,seed_44,98.8903,99.1369,39.9005,98.7537,98.9318,40.2224
+SciERC,seed_45,99.0136,99.2602,37.5058,99.2285,99.4065,37.9914
+SciERC,seed_46,99.2602,99.5068,37.2513,98.6944,98.8724,37.8643

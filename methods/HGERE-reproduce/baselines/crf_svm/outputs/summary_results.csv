@@ -1,0 +1,5 @@
+setting,metric,P,R,F1
+CRF NER (Test),Ent,56.91±0.00,48.37±0.00,52.29±0.00
+Gold Entity SVM (Test),Rel (=Rel+),59.12±0.00,59.24±0.00,59.18±0.00
+Predicted Entity CRF+SVM (Test),Rel,39.69±1.68,14.25±0.63,20.97±0.89
+Predicted Entity CRF+SVM (Test),Rel+,25.33±1.29,9.10±0.47,13.39±0.67

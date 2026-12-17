@@ -1,0 +1,98 @@
+{
+  "summary": [
+    {
+      "experiment": "scierc_scibert",
+      "dataset": "SciERC",
+      "backbone": "SciBERT",
+      "completed_runs": "5/5",
+      "Ent_F1_mean": 73.45,
+      "Ent_F1_std": 0.65,
+      "Rel_F1_mean": 53.94,
+      "Rel_F1_std": 1.14,
+      "RelPlus_F1_mean": 41.7,
+      "RelPlus_F1_std": 0.98
+    }
+  ],
+  "per_run": [
+    {
+      "experiment": "scierc_scibert",
+      "dataset": "SciERC",
+      "backbone": "SciBERT",
+      "run_id": "seed_42",
+      "dev_f1_with_ner": 46.7933,
+      "ner_p": 73.4513,
+      "ner_r": 73.8872,
+      "ner_f1": 73.6686,
+      "rel_p": 60.0733,
+      "rel_r": 50.5133,
+      "rel_f1": 54.8801,
+      "rel_p_plus": 47.0085,
+      "rel_r_plus": 39.5277,
+      "rel_f1_plus": 42.9448
+    },
+    {
+      "experiment": "scierc_scibert",
+      "dataset": "SciERC",
+      "backbone": "SciBERT",
+      "run_id": "seed_43",
+      "dev_f1_with_ner": 49.4253,
+      "ner_p": 74.3621,
+      "ner_r": 72.6409,
+      "ner_f1": 73.4914,
+      "rel_p": 57.9832,
+      "rel_r": 49.5893,
+      "rel_f1": 53.4588,
+      "rel_p_plus": 44.5378,
+      "rel_r_plus": 38.0903,
+      "rel_f1_plus": 41.0625
+    },
+    {
+      "experiment": "scierc_scibert",
+      "dataset": "SciERC",
+      "backbone": "SciBERT",
+      "run_id": "seed_44",
+      "dev_f1_with_ner": 47.0862,
+      "ner_p": 74.8197,
+      "ner_r": 73.8872,
+      "ner_f1": 74.3506,
+      "rel_p": 60.0719,
+      "rel_r": 51.4374,
+      "rel_f1": 55.4204,
+      "rel_p_plus": 45.6835,
+      "rel_r_plus": 39.117,
+      "rel_f1_plus": 42.146
+    },
+    {
+      "experiment": "scierc_scibert",
+      "dataset": "SciERC",
+      "backbone": "SciBERT",
+      "run_id": "seed_45",
+      "dev_f1_with_ner": 47.0735,
+      "ner_p": 74.1796,
+      "ner_r": 71.0979,
+      "ner_f1": 72.6061,
+      "rel_p": 62.0879,
+      "rel_r": 46.4066,
+      "rel_f1": 53.114,
+      "rel_p_plus": 47.2527,
+      "rel_r_plus": 35.3183,
+      "rel_f1_plus": 40.423
+    },
+    {
+      "experiment": "scierc_scibert",
+      "dataset": "SciERC",
+      "backbone": "SciBERT",
+      "run_id": "seed_46",
+      "dev_f1_with_ner": 47.3684,
+      "ner_p": 72.7807,
+      "ner_r": 73.4718,
+      "ner_f1": 73.1246,
+      "rel_p": 57.0918,
+      "rel_r": 49.1786,
+      "rel_f1": 52.8406,
+      "rel_p_plus": 45.292,
+      "rel_r_plus": 39.0144,
+      "rel_f1_plus": 41.9195
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Keep the Kaggle CUDA torch, numpy, tokenizers and huggingface-hub installations.
+# Do NOT pip-install transformers: run scripts import the bundled author fork.
+boto3==1.45.0
+sacremoses==0.2.0
+sentencepiece==0.2.3
+tensorboardX==2.6.5
+six==1.17.0
+requests>=2.32,<3
+regex>=2024.11
+filelock>=3.16
+tqdm>=4.67,<5

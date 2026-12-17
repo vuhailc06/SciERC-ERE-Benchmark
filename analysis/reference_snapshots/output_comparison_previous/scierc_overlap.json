@@ -1,0 +1,251 @@
+{
+  "train": {
+    "documents": 350,
+    "sentences": 1861,
+    "entities": 5598,
+    "overlap_pairs": 61,
+    "nested_pairs": 61,
+    "crossing_pairs": 0,
+    "same_boundary_pairs": 0,
+    "affected_sentences": 51,
+    "affected_entities": 114,
+    "relations_touching_overlap": 57,
+    "max_span_length": 13,
+    "examples": [
+      {
+        "doc_key": "CVPR_2003_18_abs",
+        "sentence": 2,
+        "kind": "nested",
+        "a": [
+          59,
+          64,
+          "Task"
+        ],
+        "a_text": "unsupervised learning of object intrinsic representation",
+        "b": [
+          62,
+          64,
+          "Method"
+        ],
+        "b_text": "object intrinsic representation"
+      },
+      {
+        "doc_key": "CVPR_2003_18_abs",
+        "sentence": 6,
+        "kind": "nested",
+        "a": [
+          151,
+          155,
+          "Task"
+        ],
+        "a_text": "tracking of complex non-rigid motions",
+        "b": [
+          153,
+          155,
+          "OtherScientificTerm"
+        ],
+        "b_text": "complex non-rigid motions"
+      },
+      {
+        "doc_key": "INTERSPEECH_2013_31_abs",
+        "sentence": 3,
+        "kind": "nested",
+        "a": [
+          85,
+          85,
+          "Material"
+        ],
+        "a_text": "NAM",
+        "b": [
+          85,
+          88,
+          "Material"
+        ],
+        "b_text": "NAM and electrolaryngeal speech"
+      },
+      {
+        "doc_key": "C92-2068",
+        "sentence": 1,
+        "kind": "nested",
+        "a": [
+          27,
+          30,
+          "OtherScientificTerm"
+        ],
+        "a_text": "copying of unmodified subgraphs",
+        "b": [
+          29,
+          30,
+          "OtherScientificTerm"
+        ],
+        "b_text": "unmodified subgraphs"
+      }
+    ]
+  },
+  "dev": {
+    "documents": 50,
+    "sentences": 275,
+    "entities": 811,
+    "overlap_pairs": 7,
+    "nested_pairs": 7,
+    "crossing_pairs": 0,
+    "same_boundary_pairs": 0,
+    "affected_sentences": 7,
+    "affected_entities": 14,
+    "relations_touching_overlap": 11,
+    "max_span_length": 12,
+    "examples": [
+      {
+        "doc_key": "C88-1066",
+        "sentence": 0,
+        "kind": "nested",
+        "a": [
+          4,
+          11,
+          "Task"
+        ],
+        "a_text": "formalism of Category Cooccurrence Restrictions -LRB- CCRs -RRB-",
+        "b": [
+          6,
+          11,
+          "OtherScientificTerm"
+        ],
+        "b_text": "Category Cooccurrence Restrictions -LRB- CCRs -RRB-"
+      },
+      {
+        "doc_key": "NIPS_2014_10_abs",
+        "sentence": 0,
+        "kind": "nested",
+        "a": [
+          3,
+          8,
+          "Method"
+        ],
+        "a_text": "reweighted version of the Kikuchi approximation",
+        "b": [
+          7,
+          8,
+          "Method"
+        ],
+        "b_text": "Kikuchi approximation"
+      },
+      {
+        "doc_key": "H01-1041",
+        "sentence": 2,
+        "kind": "nested",
+        "a": [
+          66,
+          68,
+          "Task"
+        ],
+        "a_text": "parsing of Korean",
+        "b": [
+          68,
+          68,
+          "Material"
+        ],
+        "b_text": "Korean"
+      },
+      {
+        "doc_key": "P06-3008",
+        "sentence": 1,
+        "kind": "nested",
+        "a": [
+          23,
+          29,
+          "Task"
+        ],
+        "a_text": "discursive usage of 6 Chinese punctuation marks",
+        "b": [
+          27,
+          29,
+          "OtherScientificTerm"
+        ],
+        "b_text": "Chinese punctuation marks"
+      }
+    ]
+  },
+  "test": {
+    "documents": 100,
+    "sentences": 551,
+    "entities": 1685,
+    "overlap_pairs": 20,
+    "nested_pairs": 20,
+    "crossing_pairs": 0,
+    "same_boundary_pairs": 0,
+    "affected_sentences": 17,
+    "affected_entities": 37,
+    "relations_touching_overlap": 20,
+    "max_span_length": 13,
+    "examples": [
+      {
+        "doc_key": "X96-1059",
+        "sentence": 0,
+        "kind": "nested",
+        "a": [
+          0,
+          3,
+          "Task"
+        ],
+        "a_text": "Recognition of proper nouns",
+        "b": [
+          2,
+          3,
+          "OtherScientificTerm"
+        ],
+        "b_text": "proper nouns"
+      },
+      {
+        "doc_key": "X96-1059",
+        "sentence": 3,
+        "kind": "nested",
+        "a": [
+          93,
+          103,
+          "Task"
+        ],
+        "a_text": "recognition and classification of proper names , numerical and temporal expressions",
+        "b": [
+          97,
+          103,
+          "OtherScientificTerm"
+        ],
+        "b_text": "proper names , numerical and temporal expressions"
+      },
+      {
+        "doc_key": "INTERSPEECH_2013_21_abs",
+        "sentence": 0,
+        "kind": "nested",
+        "a": [
+          10,
+          12,
+          "OtherScientificTerm"
+        ],
+        "a_text": "lack of structures",
+        "b": [
+          10,
+          16,
+          "Task"
+        ],
+        "b_text": "lack of structures in traditional n-gram models"
+      },
+      {
+        "doc_key": "INTERSPEECH_2013_21_abs",
+        "sentence": 0,
+        "kind": "nested",
+        "a": [
+          10,
+          16,
+          "Task"
+        ],
+        "a_text": "lack of structures in traditional n-gram models",
+        "b": [
+          15,
+          16,
+          "Method"
+        ],
+        "b_text": "n-gram models"
+      }
+    ]
+  }
+}

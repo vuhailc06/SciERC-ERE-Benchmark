@@ -1,0 +1,8039 @@
+[
+  {
+    "document": "CVPR_2003_30_abs",
+    "sentence_index": 3,
+    "sentence": "Preliminary modeling and recognition results are presented .",
+    "task": "NER",
+    "event": [
+      [
+        88,
+        88
+      ],
+      "Task"
+    ],
+    "mentions": [
+      {
+        "surface": "recognition",
+        "boundary": [
+          88,
+          88
+        ],
+        "gold_type": "Task",
+        "train_mentions_same_lower_surface_and_type": 7,
+        "retained_by_pruner_46": true
+      }
+    ],
+    "decisions": {
+      "PURE": {
+        "0": "unmatched_gold",
+        "1": "wrong_boundary",
+        "2": "wrong_boundary",
+        "3": "unmatched_gold",
+        "4": "correct"
+      },
+      "PL-Marker": {
+        "42": "unmatched_gold",
+        "43": "unmatched_gold",
+        "44": "unmatched_gold",
+        "45": "unmatched_gold",
+        "46": "unmatched_gold"
+      },
+      "HGERE": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      },
+      "Traditional": {
+        "42": "correct",
+        "43": "unmatched_gold",
+        "44": "unmatched_gold",
+        "45": "correct",
+        "46": "unmatched_gold"
+      }
+    },
+    "overlapping_entities": {
+      "PURE": {
+        "0": [],
+        "1": [
+          {
+            "surface": "modeling and recognition",
+            "boundary": [
+              86,
+              88
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "2": [
+          {
+            "surface": "modeling and recognition",
+            "boundary": [
+              86,
+              88
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "3": [],
+        "4": [
+          {
+            "surface": "recognition",
+            "boundary": [
+              88,
+              88
+            ],
+            "predicted_type": "Task"
+          }
+        ]
+      },
+      "PL-Marker": {
+        "42": [],
+        "43": [],
+        "44": [],
+        "45": [],
+        "46": []
+      },
+      "HGERE": {
+        "42": [
+          {
+            "surface": "recognition",
+            "boundary": [
+              88,
+              88
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "43": [
+          {
+            "surface": "recognition",
+            "boundary": [
+              88,
+              88
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "44": [
+          {
+            "surface": "recognition",
+            "boundary": [
+              88,
+              88
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "45": [
+          {
+            "surface": "recognition",
+            "boundary": [
+              88,
+              88
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "46": [
+          {
+            "surface": "recognition",
+            "boundary": [
+              88,
+              88
+            ],
+            "predicted_type": "Task"
+          }
+        ]
+      },
+      "Traditional": {
+        "42": [
+          {
+            "surface": "recognition",
+            "boundary": [
+              88,
+              88
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "43": [],
+        "44": [],
+        "45": [
+          {
+            "surface": "recognition",
+            "boundary": [
+              88,
+              88
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "46": []
+      }
+    }
+  },
+  {
+    "document": "ECCV_2006_13_abs",
+    "sentence_index": 3,
+    "sentence": "We describe a fully automatic recognition system based on the proposed method and an extensive evaluation on 171 individuals and over 1300 video sequences with extreme illumination , pose and head motion variation .",
+    "task": "NER",
+    "event": [
+      [
+        197,
+        197
+      ],
+      "OtherScientificTerm"
+    ],
+    "mentions": [
+      {
+        "surface": "pose",
+        "boundary": [
+          197,
+          197
+        ],
+        "gold_type": "OtherScientificTerm",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      }
+    ],
+    "decisions": {
+      "PURE": {
+        "0": "unmatched_gold",
+        "1": "unmatched_gold",
+        "2": "unmatched_gold",
+        "3": "unmatched_gold",
+        "4": "unmatched_gold"
+      },
+      "PL-Marker": {
+        "42": "unmatched_gold",
+        "43": "unmatched_gold",
+        "44": "unmatched_gold",
+        "45": "unmatched_gold",
+        "46": "unmatched_gold"
+      },
+      "HGERE": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      },
+      "Traditional": {
+        "42": "unmatched_gold",
+        "43": "unmatched_gold",
+        "44": "unmatched_gold",
+        "45": "unmatched_gold",
+        "46": "unmatched_gold"
+      }
+    },
+    "overlapping_entities": {
+      "PURE": {
+        "0": [],
+        "1": [
+          {
+            "surface": "extreme illumination , pose and head motion variation",
+            "boundary": [
+              194,
+              201
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "2": [
+          {
+            "surface": "extreme illumination , pose and head motion variation",
+            "boundary": [
+              194,
+              201
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "3": [
+          {
+            "surface": "extreme illumination , pose and head motion variation",
+            "boundary": [
+              194,
+              201
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "pose and head motion variation",
+            "boundary": [
+              197,
+              201
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "4": [
+          {
+            "surface": "extreme illumination , pose and head motion variation",
+            "boundary": [
+              194,
+              201
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "PL-Marker": {
+        "42": [
+          {
+            "surface": "extreme illumination , pose and head motion variation",
+            "boundary": [
+              194,
+              201
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [],
+        "44": [
+          {
+            "surface": "extreme illumination , pose and head motion variation",
+            "boundary": [
+              194,
+              201
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [],
+        "46": [
+          {
+            "surface": "pose and head motion variation",
+            "boundary": [
+              197,
+              201
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "HGERE": {
+        "42": [
+          {
+            "surface": "extreme illumination , pose and head motion variation",
+            "boundary": [
+              194,
+              201
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "pose",
+            "boundary": [
+              197,
+              197
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "pose",
+            "boundary": [
+              197,
+              197
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "pose",
+            "boundary": [
+              197,
+              197
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [
+          {
+            "surface": "pose",
+            "boundary": [
+              197,
+              197
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "46": [
+          {
+            "surface": "pose",
+            "boundary": [
+              197,
+              197
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "Traditional": {
+        "42": [],
+        "43": [],
+        "44": [],
+        "45": [],
+        "46": []
+      }
+    }
+  },
+  {
+    "document": "ICCV_2013_25_abs",
+    "sentence_index": 2,
+    "sentence": "We use gray-level band-pass white noise patterns that increase robustness to indirect lighting and scene discontinuities .",
+    "task": "NER",
+    "event": [
+      [
+        51,
+        51
+      ],
+      "Metric"
+    ],
+    "mentions": [
+      {
+        "surface": "robustness",
+        "boundary": [
+          51,
+          51
+        ],
+        "gold_type": "Metric",
+        "train_mentions_same_lower_surface_and_type": 7,
+        "retained_by_pruner_46": true
+      }
+    ],
+    "decisions": {
+      "PURE": {
+        "0": "correct",
+        "1": "correct",
+        "2": "correct",
+        "3": "correct",
+        "4": "correct"
+      },
+      "PL-Marker": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      },
+      "HGERE": {
+        "42": "unmatched_gold",
+        "43": "unmatched_gold",
+        "44": "unmatched_gold",
+        "45": "unmatched_gold",
+        "46": "unmatched_gold"
+      },
+      "Traditional": {
+        "42": "unmatched_gold",
+        "43": "correct",
+        "44": "correct",
+        "45": "unmatched_gold",
+        "46": "correct"
+      }
+    },
+    "overlapping_entities": {
+      "PURE": {
+        "0": [
+          {
+            "surface": "robustness",
+            "boundary": [
+              51,
+              51
+            ],
+            "predicted_type": "Metric"
+          }
+        ],
+        "1": [
+          {
+            "surface": "robustness",
+            "boundary": [
+              51,
+              51
+            ],
+            "predicted_type": "Metric"
+          }
+        ],
+        "2": [
+          {
+            "surface": "robustness",
+            "boundary": [
+              51,
+              51
+            ],
+            "predicted_type": "Metric"
+          }
+        ],
+        "3": [
+          {
+            "surface": "robustness",
+            "boundary": [
+              51,
+              51
+            ],
+            "predicted_type": "Metric"
+          }
+        ],
+        "4": [
+          {
+            "surface": "robustness",
+            "boundary": [
+              51,
+              51
+            ],
+            "predicted_type": "Metric"
+          }
+        ]
+      },
+      "PL-Marker": {
+        "42": [
+          {
+            "surface": "robustness",
+            "boundary": [
+              51,
+              51
+            ],
+            "predicted_type": "Metric"
+          }
+        ],
+        "43": [
+          {
+            "surface": "robustness",
+            "boundary": [
+              51,
+              51
+            ],
+            "predicted_type": "Metric"
+          }
+        ],
+        "44": [
+          {
+            "surface": "robustness",
+            "boundary": [
+              51,
+              51
+            ],
+            "predicted_type": "Metric"
+          }
+        ],
+        "45": [
+          {
+            "surface": "robustness",
+            "boundary": [
+              51,
+              51
+            ],
+            "predicted_type": "Metric"
+          }
+        ],
+        "46": [
+          {
+            "surface": "robustness",
+            "boundary": [
+              51,
+              51
+            ],
+            "predicted_type": "Metric"
+          }
+        ]
+      },
+      "HGERE": {
+        "42": [],
+        "43": [],
+        "44": [],
+        "45": [],
+        "46": []
+      },
+      "Traditional": {
+        "42": [],
+        "43": [
+          {
+            "surface": "robustness",
+            "boundary": [
+              51,
+              51
+            ],
+            "predicted_type": "Metric"
+          }
+        ],
+        "44": [
+          {
+            "surface": "robustness",
+            "boundary": [
+              51,
+              51
+            ],
+            "predicted_type": "Metric"
+          }
+        ],
+        "45": [],
+        "46": [
+          {
+            "surface": "robustness",
+            "boundary": [
+              51,
+              51
+            ],
+            "predicted_type": "Metric"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "document": "P06-3007",
+    "sentence_index": 3,
+    "sentence": "With relevant approach , we identify important contents by PageRank algorithm on the event map constructed from documents .",
+    "task": "NER",
+    "event": [
+      [
+        40,
+        41
+      ],
+      "Method"
+    ],
+    "mentions": [
+      {
+        "surface": "relevant approach",
+        "boundary": [
+          40,
+          41
+        ],
+        "gold_type": "Method",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      }
+    ],
+    "decisions": {
+      "PURE": {
+        "0": "correct",
+        "1": "correct",
+        "2": "correct",
+        "3": "correct",
+        "4": "correct"
+      },
+      "PL-Marker": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      },
+      "HGERE": {
+        "42": "wrong_type",
+        "43": "wrong_boundary_and_type",
+        "44": "wrong_type",
+        "45": "wrong_type",
+        "46": "unmatched_gold"
+      },
+      "Traditional": {
+        "42": "wrong_boundary_and_type",
+        "43": "wrong_boundary_and_type",
+        "44": "wrong_boundary_and_type",
+        "45": "unmatched_gold",
+        "46": "wrong_boundary_and_type"
+      }
+    },
+    "overlapping_entities": {
+      "PURE": {
+        "0": [
+          {
+            "surface": "relevant approach",
+            "boundary": [
+              40,
+              41
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "1": [
+          {
+            "surface": "relevant approach",
+            "boundary": [
+              40,
+              41
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "2": [
+          {
+            "surface": "relevant approach",
+            "boundary": [
+              40,
+              41
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "3": [
+          {
+            "surface": "relevant approach",
+            "boundary": [
+              40,
+              41
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "4": [
+          {
+            "surface": "relevant approach",
+            "boundary": [
+              40,
+              41
+            ],
+            "predicted_type": "Method"
+          }
+        ]
+      },
+      "PL-Marker": {
+        "42": [
+          {
+            "surface": "relevant approach",
+            "boundary": [
+              40,
+              41
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "43": [
+          {
+            "surface": "relevant approach",
+            "boundary": [
+              40,
+              41
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "44": [
+          {
+            "surface": "relevant approach",
+            "boundary": [
+              40,
+              41
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "45": [
+          {
+            "surface": "relevant approach",
+            "boundary": [
+              40,
+              41
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "46": [
+          {
+            "surface": "relevant approach",
+            "boundary": [
+              40,
+              41
+            ],
+            "predicted_type": "Method"
+          }
+        ]
+      },
+      "HGERE": {
+        "42": [
+          {
+            "surface": "relevant approach",
+            "boundary": [
+              40,
+              41
+            ],
+            "predicted_type": "Generic"
+          }
+        ],
+        "43": [
+          {
+            "surface": "approach",
+            "boundary": [
+              41,
+              41
+            ],
+            "predicted_type": "Generic"
+          }
+        ],
+        "44": [
+          {
+            "surface": "relevant approach",
+            "boundary": [
+              40,
+              41
+            ],
+            "predicted_type": "Generic"
+          }
+        ],
+        "45": [
+          {
+            "surface": "relevant approach",
+            "boundary": [
+              40,
+              41
+            ],
+            "predicted_type": "Generic"
+          }
+        ],
+        "46": []
+      },
+      "Traditional": {
+        "42": [
+          {
+            "surface": "approach",
+            "boundary": [
+              41,
+              41
+            ],
+            "predicted_type": "Generic"
+          }
+        ],
+        "43": [
+          {
+            "surface": "approach",
+            "boundary": [
+              41,
+              41
+            ],
+            "predicted_type": "Generic"
+          }
+        ],
+        "44": [
+          {
+            "surface": "approach",
+            "boundary": [
+              41,
+              41
+            ],
+            "predicted_type": "Generic"
+          }
+        ],
+        "45": [],
+        "46": [
+          {
+            "surface": "approach",
+            "boundary": [
+              41,
+              41
+            ],
+            "predicted_type": "Generic"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "document": "CVPR_2010_30_abs",
+    "sentence_index": 3,
+    "sentence": "This allows us to use our method to act not only as a faster procedure for cascade evaluation , but also as a tool to perform efficient branch-and-bound object detection with nonlinear quality functions , in particular kernel-ized support vector machines .",
+    "task": "Rel+",
+    "event": [
+      [
+        93,
+        93
+      ],
+      [
+        103,
+        104
+      ],
+      "USED-FOR"
+    ],
+    "mentions": [
+      {
+        "surface": "method",
+        "boundary": [
+          93,
+          93
+        ],
+        "gold_type": "Generic",
+        "train_mentions_same_lower_surface_and_type": 112,
+        "retained_by_pruner_46": true
+      },
+      {
+        "surface": "cascade evaluation",
+        "boundary": [
+          103,
+          104
+        ],
+        "gold_type": "Task",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      }
+    ],
+    "decisions": {
+      "PURE": {
+        "0": "pair_without_positive",
+        "1": "pair_without_positive",
+        "2": "correct",
+        "3": "pair_without_positive",
+        "4": "pair_without_positive"
+      },
+      "PL-Marker": {
+        "42": "pair_without_positive",
+        "43": "pair_without_positive",
+        "44": "pair_without_positive",
+        "45": "pair_without_positive",
+        "46": "pair_without_positive"
+      },
+      "HGERE": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      },
+      "Traditional": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "missing_final_boundary",
+        "46": "correct"
+      }
+    },
+    "overlapping_entities": {
+      "PURE": {
+        "0": [
+          {
+            "surface": "method",
+            "boundary": [
+              93,
+              93
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "cascade evaluation",
+            "boundary": [
+              103,
+              104
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "1": [
+          {
+            "surface": "method",
+            "boundary": [
+              93,
+              93
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "cascade evaluation",
+            "boundary": [
+              103,
+              104
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "2": [
+          {
+            "surface": "method",
+            "boundary": [
+              93,
+              93
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "cascade evaluation",
+            "boundary": [
+              103,
+              104
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "3": [
+          {
+            "surface": "method",
+            "boundary": [
+              93,
+              93
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "cascade evaluation",
+            "boundary": [
+              103,
+              104
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "4": [
+          {
+            "surface": "method",
+            "boundary": [
+              93,
+              93
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "cascade evaluation",
+            "boundary": [
+              103,
+              104
+            ],
+            "predicted_type": "Task"
+          }
+        ]
+      },
+      "PL-Marker": {
+        "42": [
+          {
+            "surface": "method",
+            "boundary": [
+              93,
+              93
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "cascade evaluation",
+            "boundary": [
+              103,
+              104
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "43": [
+          {
+            "surface": "method",
+            "boundary": [
+              93,
+              93
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "cascade evaluation",
+            "boundary": [
+              103,
+              104
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "44": [
+          {
+            "surface": "method",
+            "boundary": [
+              93,
+              93
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "cascade evaluation",
+            "boundary": [
+              103,
+              104
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "45": [
+          {
+            "surface": "method",
+            "boundary": [
+              93,
+              93
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "cascade evaluation",
+            "boundary": [
+              103,
+              104
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "46": [
+          {
+            "surface": "method",
+            "boundary": [
+              93,
+              93
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "cascade evaluation",
+            "boundary": [
+              103,
+              104
+            ],
+            "predicted_type": "Task"
+          }
+        ]
+      },
+      "HGERE": {
+        "42": [
+          {
+            "surface": "method",
+            "boundary": [
+              93,
+              93
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "cascade evaluation",
+            "boundary": [
+              103,
+              104
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "43": [
+          {
+            "surface": "method",
+            "boundary": [
+              93,
+              93
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "cascade evaluation",
+            "boundary": [
+              103,
+              104
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "44": [
+          {
+            "surface": "method",
+            "boundary": [
+              93,
+              93
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "cascade evaluation",
+            "boundary": [
+              103,
+              104
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "45": [
+          {
+            "surface": "method",
+            "boundary": [
+              93,
+              93
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "cascade evaluation",
+            "boundary": [
+              103,
+              104
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "46": [
+          {
+            "surface": "method",
+            "boundary": [
+              93,
+              93
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "cascade evaluation",
+            "boundary": [
+              103,
+              104
+            ],
+            "predicted_type": "Task"
+          }
+        ]
+      },
+      "Traditional": {
+        "42": [
+          {
+            "surface": "method",
+            "boundary": [
+              93,
+              93
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "cascade evaluation",
+            "boundary": [
+              103,
+              104
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "43": [
+          {
+            "surface": "method",
+            "boundary": [
+              93,
+              93
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "cascade evaluation",
+            "boundary": [
+              103,
+              104
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "44": [
+          {
+            "surface": "method",
+            "boundary": [
+              93,
+              93
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "cascade evaluation",
+            "boundary": [
+              103,
+              104
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "45": [
+          {
+            "surface": "method",
+            "boundary": [
+              93,
+              93
+            ],
+            "predicted_type": "Generic"
+          }
+        ],
+        "46": [
+          {
+            "surface": "method",
+            "boundary": [
+              93,
+              93
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "cascade evaluation",
+            "boundary": [
+              103,
+              104
+            ],
+            "predicted_type": "Task"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "document": "ECCV_2006_13_abs",
+    "sentence_index": 3,
+    "sentence": "We describe a fully automatic recognition system based on the proposed method and an extensive evaluation on 171 individuals and over 1300 video sequences with extreme illumination , pose and head motion variation .",
+    "task": "Rel+",
+    "event": [
+      [
+        197,
+        197
+      ],
+      [
+        199,
+        201
+      ],
+      "CONJUNCTION"
+    ],
+    "mentions": [
+      {
+        "surface": "pose",
+        "boundary": [
+          197,
+          197
+        ],
+        "gold_type": "OtherScientificTerm",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      },
+      {
+        "surface": "head motion variation",
+        "boundary": [
+          199,
+          201
+        ],
+        "gold_type": "OtherScientificTerm",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      }
+    ],
+    "decisions": {
+      "PURE": {
+        "0": "missing_final_boundary",
+        "1": "missing_final_boundary",
+        "2": "missing_final_boundary",
+        "3": "missing_final_boundary",
+        "4": "missing_final_boundary"
+      },
+      "PL-Marker": {
+        "42": "missing_final_boundary",
+        "43": "missing_final_boundary",
+        "44": "missing_final_boundary",
+        "45": "missing_final_boundary",
+        "46": "missing_final_boundary"
+      },
+      "HGERE": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      },
+      "Traditional": {
+        "42": "missing_final_boundary",
+        "43": "missing_final_boundary",
+        "44": "missing_final_boundary",
+        "45": "missing_final_boundary",
+        "46": "missing_final_boundary"
+      }
+    },
+    "overlapping_entities": {
+      "PURE": {
+        "0": [],
+        "1": [
+          {
+            "surface": "extreme illumination , pose and head motion variation",
+            "boundary": [
+              194,
+              201
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "head motion variation",
+            "boundary": [
+              199,
+              201
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "2": [
+          {
+            "surface": "extreme illumination , pose and head motion variation",
+            "boundary": [
+              194,
+              201
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "3": [
+          {
+            "surface": "extreme illumination , pose and head motion variation",
+            "boundary": [
+              194,
+              201
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "pose and head motion variation",
+            "boundary": [
+              197,
+              201
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "4": [
+          {
+            "surface": "extreme illumination , pose and head motion variation",
+            "boundary": [
+              194,
+              201
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "head motion variation",
+            "boundary": [
+              199,
+              201
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "PL-Marker": {
+        "42": [
+          {
+            "surface": "extreme illumination , pose and head motion variation",
+            "boundary": [
+              194,
+              201
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "head motion variation",
+            "boundary": [
+              199,
+              201
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "extreme illumination , pose and head motion variation",
+            "boundary": [
+              194,
+              201
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [],
+        "46": [
+          {
+            "surface": "pose and head motion variation",
+            "boundary": [
+              197,
+              201
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "HGERE": {
+        "42": [
+          {
+            "surface": "extreme illumination , pose and head motion variation",
+            "boundary": [
+              194,
+              201
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "pose",
+            "boundary": [
+              197,
+              197
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "head motion variation",
+            "boundary": [
+              199,
+              201
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "pose",
+            "boundary": [
+              197,
+              197
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "head motion variation",
+            "boundary": [
+              199,
+              201
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "pose",
+            "boundary": [
+              197,
+              197
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "head motion variation",
+            "boundary": [
+              199,
+              201
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [
+          {
+            "surface": "pose",
+            "boundary": [
+              197,
+              197
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "head motion variation",
+            "boundary": [
+              199,
+              201
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "46": [
+          {
+            "surface": "pose",
+            "boundary": [
+              197,
+              197
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "head motion variation",
+            "boundary": [
+              199,
+              201
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "Traditional": {
+        "42": [
+          {
+            "surface": "head motion variation",
+            "boundary": [
+              199,
+              201
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "motion variation",
+            "boundary": [
+              200,
+              201
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [],
+        "44": [],
+        "45": [],
+        "46": []
+      }
+    }
+  },
+  {
+    "document": "INTERSPEECH_2013_21_abs",
+    "sentence_index": 3,
+    "sentence": "Bayesian inference then samples the rules , disambiguating and combining them to create complex tree structures that maximize a discriminative model 's posterior on a target unlabeled corpus .",
+    "task": "Rel+",
+    "event": [
+      [
+        55,
+        56
+      ],
+      [
+        60,
+        60
+      ],
+      "USED-FOR"
+    ],
+    "mentions": [
+      {
+        "surface": "Bayesian inference",
+        "boundary": [
+          55,
+          56
+        ],
+        "gold_type": "Method",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      },
+      {
+        "surface": "rules",
+        "boundary": [
+          60,
+          60
+        ],
+        "gold_type": "OtherScientificTerm",
+        "train_mentions_same_lower_surface_and_type": 6,
+        "retained_by_pruner_46": true
+      }
+    ],
+    "decisions": {
+      "PURE": {
+        "0": "correct",
+        "1": "correct",
+        "2": "correct",
+        "3": "correct",
+        "4": "correct"
+      },
+      "PL-Marker": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      },
+      "HGERE": {
+        "42": "pair_without_positive",
+        "43": "pair_without_positive",
+        "44": "missing_final_boundary",
+        "45": "missing_final_boundary",
+        "46": "missing_final_boundary"
+      },
+      "Traditional": {
+        "42": "missing_final_boundary",
+        "43": "missing_final_boundary",
+        "44": "missing_final_boundary",
+        "45": "missing_final_boundary",
+        "46": "missing_final_boundary"
+      }
+    },
+    "overlapping_entities": {
+      "PURE": {
+        "0": [
+          {
+            "surface": "Bayesian inference",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "rules",
+            "boundary": [
+              60,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "1": [
+          {
+            "surface": "Bayesian inference",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "rules",
+            "boundary": [
+              60,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "2": [
+          {
+            "surface": "Bayesian inference",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "rules",
+            "boundary": [
+              60,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "3": [
+          {
+            "surface": "Bayesian inference",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "rules",
+            "boundary": [
+              60,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "4": [
+          {
+            "surface": "Bayesian inference",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "rules",
+            "boundary": [
+              60,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "PL-Marker": {
+        "42": [
+          {
+            "surface": "Bayesian inference",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "rules",
+            "boundary": [
+              60,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "Bayesian inference",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "rules",
+            "boundary": [
+              60,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "Bayesian inference",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "rules",
+            "boundary": [
+              60,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [
+          {
+            "surface": "Bayesian inference",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "rules",
+            "boundary": [
+              60,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "46": [
+          {
+            "surface": "Bayesian inference",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "rules",
+            "boundary": [
+              60,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "HGERE": {
+        "42": [
+          {
+            "surface": "Bayesian inference",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "rules",
+            "boundary": [
+              60,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "Bayesian inference",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "rules",
+            "boundary": [
+              60,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "Bayesian inference",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "45": [
+          {
+            "surface": "Bayesian inference",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "46": [
+          {
+            "surface": "Bayesian inference",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "Method"
+          }
+        ]
+      },
+      "Traditional": {
+        "42": [
+          {
+            "surface": "rules",
+            "boundary": [
+              60,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "rules",
+            "boundary": [
+              60,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "rules",
+            "boundary": [
+              60,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [
+          {
+            "surface": "rules",
+            "boundary": [
+              60,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "46": [
+          {
+            "surface": "rules",
+            "boundary": [
+              60,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "document": "ICML_2016_11_abs",
+    "sentence_index": 2,
+    "sentence": "Thus , in this paper , we study the problem of robust PCA with side information , where both prior structure and features of entities are exploited for recovery .",
+    "task": "Rel+",
+    "event": [
+      [
+        106,
+        108
+      ],
+      [
+        112,
+        112
+      ],
+      "USED-FOR"
+    ],
+    "mentions": [
+      {
+        "surface": "features of entities",
+        "boundary": [
+          106,
+          108
+        ],
+        "gold_type": "OtherScientificTerm",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      },
+      {
+        "surface": "recovery",
+        "boundary": [
+          112,
+          112
+        ],
+        "gold_type": "Task",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      }
+    ],
+    "decisions": {
+      "PURE": {
+        "0": "correct",
+        "1": "correct",
+        "2": "correct",
+        "3": "correct",
+        "4": "correct"
+      },
+      "PL-Marker": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      },
+      "HGERE": {
+        "42": "missing_final_boundary",
+        "43": "missing_final_boundary",
+        "44": "missing_final_boundary",
+        "45": "pair_without_positive",
+        "46": "missing_final_boundary"
+      },
+      "Traditional": {
+        "42": "missing_final_boundary",
+        "43": "missing_final_boundary",
+        "44": "missing_final_boundary",
+        "45": "missing_final_boundary",
+        "46": "missing_final_boundary"
+      }
+    },
+    "overlapping_entities": {
+      "PURE": {
+        "0": [
+          {
+            "surface": "features of entities",
+            "boundary": [
+              106,
+              108
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "recovery",
+            "boundary": [
+              112,
+              112
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "1": [
+          {
+            "surface": "features of entities",
+            "boundary": [
+              106,
+              108
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "recovery",
+            "boundary": [
+              112,
+              112
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "2": [
+          {
+            "surface": "features of entities",
+            "boundary": [
+              106,
+              108
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "recovery",
+            "boundary": [
+              112,
+              112
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "3": [
+          {
+            "surface": "features of entities",
+            "boundary": [
+              106,
+              108
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "recovery",
+            "boundary": [
+              112,
+              112
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "4": [
+          {
+            "surface": "features of entities",
+            "boundary": [
+              106,
+              108
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "recovery",
+            "boundary": [
+              112,
+              112
+            ],
+            "predicted_type": "Task"
+          }
+        ]
+      },
+      "PL-Marker": {
+        "42": [
+          {
+            "surface": "features of entities",
+            "boundary": [
+              106,
+              108
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "recovery",
+            "boundary": [
+              112,
+              112
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "43": [
+          {
+            "surface": "features of entities",
+            "boundary": [
+              106,
+              108
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "recovery",
+            "boundary": [
+              112,
+              112
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "44": [
+          {
+            "surface": "features of entities",
+            "boundary": [
+              106,
+              108
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "recovery",
+            "boundary": [
+              112,
+              112
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "45": [
+          {
+            "surface": "features of entities",
+            "boundary": [
+              106,
+              108
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "recovery",
+            "boundary": [
+              112,
+              112
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "46": [
+          {
+            "surface": "features of entities",
+            "boundary": [
+              106,
+              108
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "recovery",
+            "boundary": [
+              112,
+              112
+            ],
+            "predicted_type": "Task"
+          }
+        ]
+      },
+      "HGERE": {
+        "42": [
+          {
+            "surface": "features",
+            "boundary": [
+              106,
+              106
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "features of entities",
+            "boundary": [
+              106,
+              108
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "features of entities",
+            "boundary": [
+              106,
+              108
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [
+          {
+            "surface": "features of entities",
+            "boundary": [
+              106,
+              108
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "recovery",
+            "boundary": [
+              112,
+              112
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "46": [
+          {
+            "surface": "features of entities",
+            "boundary": [
+              106,
+              108
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "Traditional": {
+        "42": [
+          {
+            "surface": "prior structure and features of entities",
+            "boundary": [
+              103,
+              108
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "features",
+            "boundary": [
+              106,
+              106
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "features of entities",
+            "boundary": [
+              106,
+              108
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "features of entities",
+            "boundary": [
+              106,
+              108
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "prior structure and features",
+            "boundary": [
+              103,
+              106
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "prior structure and features of entities",
+            "boundary": [
+              103,
+              108
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "features",
+            "boundary": [
+              106,
+              106
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "features of entities",
+            "boundary": [
+              106,
+              108
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "entities",
+            "boundary": [
+              108,
+              108
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [
+          {
+            "surface": "features",
+            "boundary": [
+              106,
+              106
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "features of entities",
+            "boundary": [
+              106,
+              108
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "46": [
+          {
+            "surface": "features",
+            "boundary": [
+              106,
+              106
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "features of entities",
+            "boundary": [
+              106,
+              108
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "document": "ICML_2006_119_abs",
+    "sentence_index": 2,
+    "sentence": "This distribution has numerous applications in computer Go , including serving as an efficient stand-alone Go player .",
+    "task": "NER",
+    "event": [
+      [
+        55,
+        57
+      ],
+      "OtherScientificTerm"
+    ],
+    "mentions": [
+      {
+        "surface": "stand-alone Go player",
+        "boundary": [
+          55,
+          57
+        ],
+        "gold_type": "OtherScientificTerm",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      }
+    ],
+    "decisions": {
+      "PURE": {
+        "0": "unmatched_gold",
+        "1": "unmatched_gold",
+        "2": "wrong_type",
+        "3": "unmatched_gold",
+        "4": "unmatched_gold"
+      },
+      "PL-Marker": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      },
+      "HGERE": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      },
+      "Traditional": {
+        "42": "wrong_type",
+        "43": "unmatched_gold",
+        "44": "wrong_type",
+        "45": "wrong_type",
+        "46": "unmatched_gold"
+      }
+    },
+    "overlapping_entities": {
+      "PURE": {
+        "0": [],
+        "1": [],
+        "2": [
+          {
+            "surface": "stand-alone Go player",
+            "boundary": [
+              55,
+              57
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "3": [],
+        "4": []
+      },
+      "PL-Marker": {
+        "42": [
+          {
+            "surface": "stand-alone Go player",
+            "boundary": [
+              55,
+              57
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "stand-alone Go player",
+            "boundary": [
+              55,
+              57
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "stand-alone Go player",
+            "boundary": [
+              55,
+              57
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [
+          {
+            "surface": "stand-alone Go player",
+            "boundary": [
+              55,
+              57
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "46": [
+          {
+            "surface": "stand-alone Go player",
+            "boundary": [
+              55,
+              57
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "HGERE": {
+        "42": [
+          {
+            "surface": "stand-alone Go player",
+            "boundary": [
+              55,
+              57
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "stand-alone Go player",
+            "boundary": [
+              55,
+              57
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "stand-alone Go player",
+            "boundary": [
+              55,
+              57
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [
+          {
+            "surface": "stand-alone Go player",
+            "boundary": [
+              55,
+              57
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "46": [
+          {
+            "surface": "stand-alone Go player",
+            "boundary": [
+              55,
+              57
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "Traditional": {
+        "42": [
+          {
+            "surface": "stand-alone Go player",
+            "boundary": [
+              55,
+              57
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "43": [],
+        "44": [
+          {
+            "surface": "stand-alone Go player",
+            "boundary": [
+              55,
+              57
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "45": [
+          {
+            "surface": "stand-alone Go player",
+            "boundary": [
+              55,
+              57
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "46": []
+      }
+    }
+  },
+  {
+    "document": "J86-3001",
+    "sentence_index": 9,
+    "sentence": "This theory provides a framework for describing the processing of utterances in a discourse .",
+    "task": "NER",
+    "event": [
+      [
+        244,
+        244
+      ],
+      "OtherScientificTerm"
+    ],
+    "mentions": [
+      {
+        "surface": "discourse",
+        "boundary": [
+          244,
+          244
+        ],
+        "gold_type": "OtherScientificTerm",
+        "train_mentions_same_lower_surface_and_type": 4,
+        "retained_by_pruner_46": true
+      }
+    ],
+    "decisions": {
+      "PURE": {
+        "0": "wrong_type",
+        "1": "wrong_type",
+        "2": "wrong_type",
+        "3": "wrong_type",
+        "4": "unmatched_gold"
+      },
+      "PL-Marker": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      },
+      "HGERE": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      },
+      "Traditional": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      }
+    },
+    "overlapping_entities": {
+      "PURE": {
+        "0": [
+          {
+            "surface": "discourse",
+            "boundary": [
+              244,
+              244
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "1": [
+          {
+            "surface": "discourse",
+            "boundary": [
+              244,
+              244
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "2": [
+          {
+            "surface": "discourse",
+            "boundary": [
+              244,
+              244
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "3": [
+          {
+            "surface": "discourse",
+            "boundary": [
+              244,
+              244
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "4": []
+      },
+      "PL-Marker": {
+        "42": [
+          {
+            "surface": "discourse",
+            "boundary": [
+              244,
+              244
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "discourse",
+            "boundary": [
+              244,
+              244
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "discourse",
+            "boundary": [
+              244,
+              244
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [
+          {
+            "surface": "discourse",
+            "boundary": [
+              244,
+              244
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "46": [
+          {
+            "surface": "discourse",
+            "boundary": [
+              244,
+              244
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "HGERE": {
+        "42": [
+          {
+            "surface": "discourse",
+            "boundary": [
+              244,
+              244
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "discourse",
+            "boundary": [
+              244,
+              244
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "discourse",
+            "boundary": [
+              244,
+              244
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [
+          {
+            "surface": "discourse",
+            "boundary": [
+              244,
+              244
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "46": [
+          {
+            "surface": "discourse",
+            "boundary": [
+              244,
+              244
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "Traditional": {
+        "42": [
+          {
+            "surface": "discourse",
+            "boundary": [
+              244,
+              244
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "discourse",
+            "boundary": [
+              244,
+              244
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "discourse",
+            "boundary": [
+              244,
+              244
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [
+          {
+            "surface": "discourse",
+            "boundary": [
+              244,
+              244
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "46": [
+          {
+            "surface": "discourse",
+            "boundary": [
+              244,
+              244
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "document": "J05-4003",
+    "sentence_index": 0,
+    "sentence": "We present a novel method for discovering parallel sentences in comparable , non-parallel corpora .",
+    "task": "NER",
+    "event": [
+      [
+        10,
+        13
+      ],
+      "Material"
+    ],
+    "mentions": [
+      {
+        "surface": "comparable , non-parallel corpora",
+        "boundary": [
+          10,
+          13
+        ],
+        "gold_type": "Material",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      }
+    ],
+    "decisions": {
+      "PURE": {
+        "0": "correct",
+        "1": "correct",
+        "2": "correct",
+        "3": "correct",
+        "4": "correct"
+      },
+      "PL-Marker": {
+        "42": "wrong_boundary",
+        "43": "wrong_boundary",
+        "44": "wrong_boundary",
+        "45": "wrong_boundary",
+        "46": "wrong_boundary"
+      },
+      "HGERE": {
+        "42": "wrong_boundary",
+        "43": "correct",
+        "44": "wrong_boundary",
+        "45": "wrong_boundary",
+        "46": "wrong_boundary"
+      },
+      "Traditional": {
+        "42": "wrong_boundary",
+        "43": "wrong_boundary",
+        "44": "wrong_boundary",
+        "45": "wrong_boundary",
+        "46": "wrong_boundary"
+      }
+    },
+    "overlapping_entities": {
+      "PURE": {
+        "0": [
+          {
+            "surface": "comparable , non-parallel corpora",
+            "boundary": [
+              10,
+              13
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "1": [
+          {
+            "surface": "comparable , non-parallel corpora",
+            "boundary": [
+              10,
+              13
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "2": [
+          {
+            "surface": "comparable , non-parallel corpora",
+            "boundary": [
+              10,
+              13
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "3": [
+          {
+            "surface": "comparable , non-parallel corpora",
+            "boundary": [
+              10,
+              13
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "4": [
+          {
+            "surface": "comparable , non-parallel corpora",
+            "boundary": [
+              10,
+              13
+            ],
+            "predicted_type": "Material"
+          },
+          {
+            "surface": "non-parallel corpora",
+            "boundary": [
+              12,
+              13
+            ],
+            "predicted_type": "Material"
+          }
+        ]
+      },
+      "PL-Marker": {
+        "42": [
+          {
+            "surface": "non-parallel corpora",
+            "boundary": [
+              12,
+              13
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "43": [
+          {
+            "surface": "non-parallel corpora",
+            "boundary": [
+              12,
+              13
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "44": [
+          {
+            "surface": "non-parallel corpora",
+            "boundary": [
+              12,
+              13
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "45": [
+          {
+            "surface": "non-parallel corpora",
+            "boundary": [
+              12,
+              13
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "46": [
+          {
+            "surface": "non-parallel corpora",
+            "boundary": [
+              12,
+              13
+            ],
+            "predicted_type": "Material"
+          }
+        ]
+      },
+      "HGERE": {
+        "42": [
+          {
+            "surface": "comparable",
+            "boundary": [
+              10,
+              10
+            ],
+            "predicted_type": "Material"
+          },
+          {
+            "surface": "non-parallel corpora",
+            "boundary": [
+              12,
+              13
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "43": [
+          {
+            "surface": "comparable , non-parallel corpora",
+            "boundary": [
+              10,
+              13
+            ],
+            "predicted_type": "Material"
+          },
+          {
+            "surface": "non-parallel corpora",
+            "boundary": [
+              12,
+              13
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "44": [
+          {
+            "surface": "non-parallel corpora",
+            "boundary": [
+              12,
+              13
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "45": [
+          {
+            "surface": "comparable",
+            "boundary": [
+              10,
+              10
+            ],
+            "predicted_type": "Material"
+          },
+          {
+            "surface": "non-parallel corpora",
+            "boundary": [
+              12,
+              13
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "46": [
+          {
+            "surface": "non-parallel corpora",
+            "boundary": [
+              12,
+              13
+            ],
+            "predicted_type": "Material"
+          }
+        ]
+      },
+      "Traditional": {
+        "42": [
+          {
+            "surface": "non-parallel corpora",
+            "boundary": [
+              12,
+              13
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "43": [
+          {
+            "surface": "non-parallel corpora",
+            "boundary": [
+              12,
+              13
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "44": [
+          {
+            "surface": "non-parallel corpora",
+            "boundary": [
+              12,
+              13
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "45": [
+          {
+            "surface": "non-parallel corpora",
+            "boundary": [
+              12,
+              13
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "46": [
+          {
+            "surface": "non-parallel corpora",
+            "boundary": [
+              12,
+              13
+            ],
+            "predicted_type": "Material"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "document": "ECCV_2012_30_abs",
+    "sentence_index": 4,
+    "sentence": "Inspired by recent work which reconstructs general trajectories using compact high-pass filters , we develop a dynamic programming approach which scales linearly in the number of frames , leveraging the intrinsically local nature of filter interactions .",
+    "task": "NER",
+    "event": [
+      [
+        91,
+        93
+      ],
+      "Method"
+    ],
+    "mentions": [
+      {
+        "surface": "compact high-pass filters",
+        "boundary": [
+          91,
+          93
+        ],
+        "gold_type": "Method",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      }
+    ],
+    "decisions": {
+      "PURE": {
+        "0": "correct",
+        "1": "correct",
+        "2": "correct",
+        "3": "correct",
+        "4": "correct"
+      },
+      "PL-Marker": {
+        "42": "wrong_boundary",
+        "43": "wrong_boundary",
+        "44": "wrong_boundary",
+        "45": "unmatched_gold",
+        "46": "wrong_boundary"
+      },
+      "HGERE": {
+        "42": "wrong_boundary",
+        "43": "wrong_boundary",
+        "44": "wrong_boundary",
+        "45": "wrong_boundary",
+        "46": "wrong_boundary"
+      },
+      "Traditional": {
+        "42": "unmatched_gold",
+        "43": "wrong_boundary_and_type",
+        "44": "wrong_boundary_and_type",
+        "45": "wrong_boundary_and_type",
+        "46": "unmatched_gold"
+      }
+    },
+    "overlapping_entities": {
+      "PURE": {
+        "0": [
+          {
+            "surface": "compact high-pass filters",
+            "boundary": [
+              91,
+              93
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "1": [
+          {
+            "surface": "compact high-pass filters",
+            "boundary": [
+              91,
+              93
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "high-pass filters",
+            "boundary": [
+              92,
+              93
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "2": [
+          {
+            "surface": "compact high-pass filters",
+            "boundary": [
+              91,
+              93
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "high-pass filters",
+            "boundary": [
+              92,
+              93
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "3": [
+          {
+            "surface": "compact high-pass filters",
+            "boundary": [
+              91,
+              93
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "high-pass filters",
+            "boundary": [
+              92,
+              93
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "4": [
+          {
+            "surface": "compact high-pass filters",
+            "boundary": [
+              91,
+              93
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "high-pass filters",
+            "boundary": [
+              92,
+              93
+            ],
+            "predicted_type": "Method"
+          }
+        ]
+      },
+      "PL-Marker": {
+        "42": [
+          {
+            "surface": "high-pass filters",
+            "boundary": [
+              92,
+              93
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "43": [
+          {
+            "surface": "high-pass filters",
+            "boundary": [
+              92,
+              93
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "44": [
+          {
+            "surface": "high-pass filters",
+            "boundary": [
+              92,
+              93
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "45": [],
+        "46": [
+          {
+            "surface": "high-pass filters",
+            "boundary": [
+              92,
+              93
+            ],
+            "predicted_type": "Method"
+          }
+        ]
+      },
+      "HGERE": {
+        "42": [
+          {
+            "surface": "high-pass filters",
+            "boundary": [
+              92,
+              93
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "43": [
+          {
+            "surface": "high-pass filters",
+            "boundary": [
+              92,
+              93
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "44": [
+          {
+            "surface": "high-pass filters",
+            "boundary": [
+              92,
+              93
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "45": [
+          {
+            "surface": "high-pass filters",
+            "boundary": [
+              92,
+              93
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "46": [
+          {
+            "surface": "high-pass filters",
+            "boundary": [
+              92,
+              93
+            ],
+            "predicted_type": "Method"
+          }
+        ]
+      },
+      "Traditional": {
+        "42": [],
+        "43": [
+          {
+            "surface": "high-pass filters",
+            "boundary": [
+              92,
+              93
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "high-pass filters",
+            "boundary": [
+              92,
+              93
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [
+          {
+            "surface": "high-pass filters",
+            "boundary": [
+              92,
+              93
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "46": []
+      }
+    }
+  },
+  {
+    "document": "P08-1105",
+    "sentence_index": 1,
+    "sentence": "To improve topical blog post retrieval we incorporate textual credibility indicators in the retrieval process .",
+    "task": "Rel+",
+    "event": [
+      [
+        29,
+        31
+      ],
+      [
+        23,
+        26
+      ],
+      "USED-FOR"
+    ],
+    "mentions": [
+      {
+        "surface": "textual credibility indicators",
+        "boundary": [
+          29,
+          31
+        ],
+        "gold_type": "OtherScientificTerm",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      },
+      {
+        "surface": "topical blog post retrieval",
+        "boundary": [
+          23,
+          26
+        ],
+        "gold_type": "Task",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      }
+    ],
+    "decisions": {
+      "PURE": {
+        "0": "pair_without_positive",
+        "1": "pair_without_positive",
+        "2": "pair_without_positive",
+        "3": "pair_without_positive",
+        "4": "pair_without_positive"
+      },
+      "PL-Marker": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      },
+      "HGERE": {
+        "42": "one_endpoint_type",
+        "43": "correct",
+        "44": "correct",
+        "45": "pair_without_positive",
+        "46": "correct"
+      },
+      "Traditional": {
+        "42": "missing_final_boundary",
+        "43": "missing_final_boundary",
+        "44": "missing_final_boundary",
+        "45": "missing_final_boundary",
+        "46": "missing_final_boundary"
+      }
+    },
+    "overlapping_entities": {
+      "PURE": {
+        "0": [
+          {
+            "surface": "topical blog post retrieval",
+            "boundary": [
+              23,
+              26
+            ],
+            "predicted_type": "Task"
+          },
+          {
+            "surface": "textual credibility indicators",
+            "boundary": [
+              29,
+              31
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "1": [
+          {
+            "surface": "topical blog post retrieval",
+            "boundary": [
+              23,
+              26
+            ],
+            "predicted_type": "Task"
+          },
+          {
+            "surface": "textual credibility indicators",
+            "boundary": [
+              29,
+              31
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "2": [
+          {
+            "surface": "topical blog post retrieval",
+            "boundary": [
+              23,
+              26
+            ],
+            "predicted_type": "Task"
+          },
+          {
+            "surface": "textual credibility indicators",
+            "boundary": [
+              29,
+              31
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "3": [
+          {
+            "surface": "topical blog post retrieval",
+            "boundary": [
+              23,
+              26
+            ],
+            "predicted_type": "Task"
+          },
+          {
+            "surface": "textual credibility indicators",
+            "boundary": [
+              29,
+              31
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "4": [
+          {
+            "surface": "topical blog post retrieval",
+            "boundary": [
+              23,
+              26
+            ],
+            "predicted_type": "Task"
+          },
+          {
+            "surface": "textual credibility indicators",
+            "boundary": [
+              29,
+              31
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "PL-Marker": {
+        "42": [
+          {
+            "surface": "topical blog post retrieval",
+            "boundary": [
+              23,
+              26
+            ],
+            "predicted_type": "Task"
+          },
+          {
+            "surface": "textual credibility indicators",
+            "boundary": [
+              29,
+              31
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "topical blog post retrieval",
+            "boundary": [
+              23,
+              26
+            ],
+            "predicted_type": "Task"
+          },
+          {
+            "surface": "textual credibility indicators",
+            "boundary": [
+              29,
+              31
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "topical blog post retrieval",
+            "boundary": [
+              23,
+              26
+            ],
+            "predicted_type": "Task"
+          },
+          {
+            "surface": "textual credibility indicators",
+            "boundary": [
+              29,
+              31
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [
+          {
+            "surface": "topical blog post retrieval",
+            "boundary": [
+              23,
+              26
+            ],
+            "predicted_type": "Task"
+          },
+          {
+            "surface": "textual credibility indicators",
+            "boundary": [
+              29,
+              31
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "46": [
+          {
+            "surface": "topical blog post retrieval",
+            "boundary": [
+              23,
+              26
+            ],
+            "predicted_type": "Task"
+          },
+          {
+            "surface": "textual credibility indicators",
+            "boundary": [
+              29,
+              31
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "HGERE": {
+        "42": [
+          {
+            "surface": "topical blog post retrieval",
+            "boundary": [
+              23,
+              26
+            ],
+            "predicted_type": "Task"
+          },
+          {
+            "surface": "textual credibility indicators",
+            "boundary": [
+              29,
+              31
+            ],
+            "predicted_type": "Metric"
+          }
+        ],
+        "43": [
+          {
+            "surface": "topical blog post retrieval",
+            "boundary": [
+              23,
+              26
+            ],
+            "predicted_type": "Task"
+          },
+          {
+            "surface": "textual credibility indicators",
+            "boundary": [
+              29,
+              31
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "topical blog post retrieval",
+            "boundary": [
+              23,
+              26
+            ],
+            "predicted_type": "Task"
+          },
+          {
+            "surface": "textual credibility indicators",
+            "boundary": [
+              29,
+              31
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [
+          {
+            "surface": "topical blog post retrieval",
+            "boundary": [
+              23,
+              26
+            ],
+            "predicted_type": "Task"
+          },
+          {
+            "surface": "textual credibility indicators",
+            "boundary": [
+              29,
+              31
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "46": [
+          {
+            "surface": "topical blog post retrieval",
+            "boundary": [
+              23,
+              26
+            ],
+            "predicted_type": "Task"
+          },
+          {
+            "surface": "textual credibility indicators",
+            "boundary": [
+              29,
+              31
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "Traditional": {
+        "42": [],
+        "43": [],
+        "44": [
+          {
+            "surface": "indicators",
+            "boundary": [
+              31,
+              31
+            ],
+            "predicted_type": "Generic"
+          }
+        ],
+        "45": [],
+        "46": []
+      }
+    }
+  },
+  {
+    "document": "E06-1022",
+    "sentence_index": 3,
+    "sentence": "Both classifiers perform the best when conversational context and utterance features are combined with speaker 's gaze information .",
+    "task": "Rel+",
+    "event": [
+      [
+        67,
+        68
+      ],
+      [
+        72,
+        75
+      ],
+      "CONJUNCTION"
+    ],
+    "mentions": [
+      {
+        "surface": "utterance features",
+        "boundary": [
+          67,
+          68
+        ],
+        "gold_type": "OtherScientificTerm",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      },
+      {
+        "surface": "speaker 's gaze information",
+        "boundary": [
+          72,
+          75
+        ],
+        "gold_type": "OtherScientificTerm",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      }
+    ],
+    "decisions": {
+      "PURE": {
+        "0": "pair_without_positive",
+        "1": "missing_final_boundary",
+        "2": "missing_final_boundary",
+        "3": "pair_without_positive",
+        "4": "missing_final_boundary"
+      },
+      "PL-Marker": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      },
+      "HGERE": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      },
+      "Traditional": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      }
+    },
+    "overlapping_entities": {
+      "PURE": {
+        "0": [
+          {
+            "surface": "utterance features",
+            "boundary": [
+              67,
+              68
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "speaker 's gaze information",
+            "boundary": [
+              72,
+              75
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "1": [
+          {
+            "surface": "speaker 's gaze information",
+            "boundary": [
+              72,
+              75
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "2": [
+          {
+            "surface": "speaker 's gaze information",
+            "boundary": [
+              72,
+              75
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "3": [
+          {
+            "surface": "utterance features",
+            "boundary": [
+              67,
+              68
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "speaker 's gaze information",
+            "boundary": [
+              72,
+              75
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "4": [
+          {
+            "surface": "conversational context and utterance features",
+            "boundary": [
+              64,
+              68
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "speaker 's gaze information",
+            "boundary": [
+              72,
+              75
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "PL-Marker": {
+        "42": [
+          {
+            "surface": "utterance features",
+            "boundary": [
+              67,
+              68
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "speaker 's gaze information",
+            "boundary": [
+              72,
+              75
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "utterance features",
+            "boundary": [
+              67,
+              68
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "speaker 's gaze information",
+            "boundary": [
+              72,
+              75
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "utterance features",
+            "boundary": [
+              67,
+              68
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "speaker 's gaze information",
+            "boundary": [
+              72,
+              75
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [
+          {
+            "surface": "utterance features",
+            "boundary": [
+              67,
+              68
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "speaker 's gaze information",
+            "boundary": [
+              72,
+              75
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "46": [
+          {
+            "surface": "utterance features",
+            "boundary": [
+              67,
+              68
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "speaker 's gaze information",
+            "boundary": [
+              72,
+              75
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "HGERE": {
+        "42": [
+          {
+            "surface": "utterance features",
+            "boundary": [
+              67,
+              68
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "speaker 's gaze information",
+            "boundary": [
+              72,
+              75
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "utterance features",
+            "boundary": [
+              67,
+              68
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "speaker 's gaze information",
+            "boundary": [
+              72,
+              75
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "utterance features",
+            "boundary": [
+              67,
+              68
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "speaker 's gaze information",
+            "boundary": [
+              72,
+              75
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [
+          {
+            "surface": "utterance features",
+            "boundary": [
+              67,
+              68
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "speaker 's gaze information",
+            "boundary": [
+              72,
+              75
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "46": [
+          {
+            "surface": "utterance features",
+            "boundary": [
+              67,
+              68
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "speaker 's gaze information",
+            "boundary": [
+              72,
+              75
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "Traditional": {
+        "42": [
+          {
+            "surface": "conversational context and utterance features",
+            "boundary": [
+              64,
+              68
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "utterance features",
+            "boundary": [
+              67,
+              68
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "features",
+            "boundary": [
+              68,
+              68
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "speaker 's gaze information",
+            "boundary": [
+              72,
+              75
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "utterance features",
+            "boundary": [
+              67,
+              68
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "speaker 's gaze information",
+            "boundary": [
+              72,
+              75
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "conversational context and utterance features",
+            "boundary": [
+              64,
+              68
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "utterance features",
+            "boundary": [
+              67,
+              68
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "features",
+            "boundary": [
+              68,
+              68
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "speaker 's gaze information",
+            "boundary": [
+              72,
+              75
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [
+          {
+            "surface": "conversational context and utterance features",
+            "boundary": [
+              64,
+              68
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "utterance features",
+            "boundary": [
+              67,
+              68
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "features",
+            "boundary": [
+              68,
+              68
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "speaker 's gaze information",
+            "boundary": [
+              72,
+              75
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "46": [
+          {
+            "surface": "conversational context and utterance features",
+            "boundary": [
+              64,
+              68
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "utterance features",
+            "boundary": [
+              67,
+              68
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "features",
+            "boundary": [
+              68,
+              68
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "speaker 's gaze information",
+            "boundary": [
+              72,
+              75
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "document": "CVPR_2009_18_abs",
+    "sentence_index": 2,
+    "sentence": "The proposed detectors are able to capture large-scale structures and distinctive textured patterns , and exhibit strong invariance to rotation , illumination variation , and blur .",
+    "task": "Rel+",
+    "event": [
+      [
+        55,
+        56
+      ],
+      [
+        58,
+        60
+      ],
+      "CONJUNCTION"
+    ],
+    "mentions": [
+      {
+        "surface": "large-scale structures",
+        "boundary": [
+          55,
+          56
+        ],
+        "gold_type": "OtherScientificTerm",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      },
+      {
+        "surface": "distinctive textured patterns",
+        "boundary": [
+          58,
+          60
+        ],
+        "gold_type": "OtherScientificTerm",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      }
+    ],
+    "decisions": {
+      "PURE": {
+        "0": "correct",
+        "1": "correct",
+        "2": "correct",
+        "3": "correct",
+        "4": "correct"
+      },
+      "PL-Marker": {
+        "42": "missing_final_boundary",
+        "43": "missing_final_boundary",
+        "44": "missing_final_boundary",
+        "45": "missing_final_boundary",
+        "46": "missing_final_boundary"
+      },
+      "HGERE": {
+        "42": "missing_final_boundary",
+        "43": "correct",
+        "44": "missing_final_boundary",
+        "45": "missing_final_boundary",
+        "46": "one_endpoint_type"
+      },
+      "Traditional": {
+        "42": "missing_final_boundary",
+        "43": "missing_final_boundary",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      }
+    },
+    "overlapping_entities": {
+      "PURE": {
+        "0": [
+          {
+            "surface": "large-scale structures",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "distinctive textured patterns",
+            "boundary": [
+              58,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "1": [
+          {
+            "surface": "large-scale structures",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "distinctive textured patterns",
+            "boundary": [
+              58,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "2": [
+          {
+            "surface": "large-scale structures",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "distinctive textured patterns",
+            "boundary": [
+              58,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "3": [
+          {
+            "surface": "large-scale structures",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "distinctive textured patterns",
+            "boundary": [
+              58,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "textured patterns",
+            "boundary": [
+              59,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "4": [
+          {
+            "surface": "large-scale structures",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "distinctive textured patterns",
+            "boundary": [
+              58,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "PL-Marker": {
+        "42": [
+          {
+            "surface": "large-scale structures",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "textured patterns",
+            "boundary": [
+              59,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "large-scale structures",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "textured patterns",
+            "boundary": [
+              59,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "large-scale structures",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "textured patterns",
+            "boundary": [
+              59,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [
+          {
+            "surface": "large-scale structures",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "textured patterns",
+            "boundary": [
+              59,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "46": [
+          {
+            "surface": "large-scale structures",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "textured patterns",
+            "boundary": [
+              59,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "HGERE": {
+        "42": [
+          {
+            "surface": "large-scale structures",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "textured patterns",
+            "boundary": [
+              59,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "large-scale structures",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "distinctive textured patterns",
+            "boundary": [
+              58,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "large-scale structures",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "textured patterns",
+            "boundary": [
+              59,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [
+          {
+            "surface": "large-scale structures",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "textured patterns",
+            "boundary": [
+              59,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "46": [
+          {
+            "surface": "large-scale structures",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "Traditional": {
+        "42": [
+          {
+            "surface": "structures",
+            "boundary": [
+              56,
+              56
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "distinctive textured patterns",
+            "boundary": [
+              58,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "large-scale structures",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "textured patterns",
+            "boundary": [
+              59,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "large-scale structures",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "large-scale structures and distinctive textured patterns",
+            "boundary": [
+              55,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "distinctive textured patterns",
+            "boundary": [
+              58,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "textured patterns",
+            "boundary": [
+              59,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "patterns",
+            "boundary": [
+              60,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [
+          {
+            "surface": "large-scale structures",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "distinctive textured patterns",
+            "boundary": [
+              58,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "textured patterns",
+            "boundary": [
+              59,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "46": [
+          {
+            "surface": "large-scale structures",
+            "boundary": [
+              55,
+              56
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "distinctive textured patterns",
+            "boundary": [
+              58,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "textured patterns",
+            "boundary": [
+              59,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "patterns",
+            "boundary": [
+              60,
+              60
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "document": "CVPR_2008_256_abs",
+    "sentence_index": 7,
+    "sentence": "Our approach outperforms state-of-the-art trackers on the VIVID benchmark datasets .",
+    "task": "Rel+",
+    "event": [
+      [
+        220,
+        222
+      ],
+      [
+        216,
+        217
+      ],
+      "EVALUATE-FOR"
+    ],
+    "mentions": [
+      {
+        "surface": "VIVID benchmark datasets",
+        "boundary": [
+          220,
+          222
+        ],
+        "gold_type": "Material",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      },
+      {
+        "surface": "state-of-the-art trackers",
+        "boundary": [
+          216,
+          217
+        ],
+        "gold_type": "Generic",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      }
+    ],
+    "decisions": {
+      "PURE": {
+        "0": "correct",
+        "1": "correct",
+        "2": "correct",
+        "3": "correct",
+        "4": "correct"
+      },
+      "PL-Marker": {
+        "42": "missing_final_boundary",
+        "43": "missing_final_boundary",
+        "44": "missing_final_boundary",
+        "45": "missing_final_boundary",
+        "46": "missing_final_boundary"
+      },
+      "HGERE": {
+        "42": "pair_without_positive",
+        "43": "missing_final_boundary",
+        "44": "missing_final_boundary",
+        "45": "missing_final_boundary",
+        "46": "missing_final_boundary"
+      },
+      "Traditional": {
+        "42": "missing_final_boundary",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "missing_final_boundary"
+      }
+    },
+    "overlapping_entities": {
+      "PURE": {
+        "0": [
+          {
+            "surface": "state-of-the-art trackers",
+            "boundary": [
+              216,
+              217
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "trackers",
+            "boundary": [
+              217,
+              217
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "VIVID benchmark datasets",
+            "boundary": [
+              220,
+              222
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "1": [
+          {
+            "surface": "state-of-the-art trackers",
+            "boundary": [
+              216,
+              217
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "trackers",
+            "boundary": [
+              217,
+              217
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "VIVID benchmark datasets",
+            "boundary": [
+              220,
+              222
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "2": [
+          {
+            "surface": "state-of-the-art trackers",
+            "boundary": [
+              216,
+              217
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "trackers",
+            "boundary": [
+              217,
+              217
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "VIVID benchmark datasets",
+            "boundary": [
+              220,
+              222
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "3": [
+          {
+            "surface": "state-of-the-art trackers",
+            "boundary": [
+              216,
+              217
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "trackers",
+            "boundary": [
+              217,
+              217
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "VIVID benchmark datasets",
+            "boundary": [
+              220,
+              222
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "4": [
+          {
+            "surface": "state-of-the-art trackers",
+            "boundary": [
+              216,
+              217
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "trackers",
+            "boundary": [
+              217,
+              217
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "VIVID benchmark datasets",
+            "boundary": [
+              220,
+              222
+            ],
+            "predicted_type": "Material"
+          }
+        ]
+      },
+      "PL-Marker": {
+        "42": [
+          {
+            "surface": "trackers",
+            "boundary": [
+              217,
+              217
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "VIVID benchmark datasets",
+            "boundary": [
+              220,
+              222
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "43": [
+          {
+            "surface": "trackers",
+            "boundary": [
+              217,
+              217
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "VIVID benchmark datasets",
+            "boundary": [
+              220,
+              222
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "44": [
+          {
+            "surface": "trackers",
+            "boundary": [
+              217,
+              217
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "VIVID benchmark datasets",
+            "boundary": [
+              220,
+              222
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "45": [
+          {
+            "surface": "trackers",
+            "boundary": [
+              217,
+              217
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "VIVID benchmark datasets",
+            "boundary": [
+              220,
+              222
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "46": [
+          {
+            "surface": "trackers",
+            "boundary": [
+              217,
+              217
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "VIVID benchmark datasets",
+            "boundary": [
+              220,
+              222
+            ],
+            "predicted_type": "Material"
+          }
+        ]
+      },
+      "HGERE": {
+        "42": [
+          {
+            "surface": "state-of-the-art trackers",
+            "boundary": [
+              216,
+              217
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "VIVID benchmark datasets",
+            "boundary": [
+              220,
+              222
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "43": [
+          {
+            "surface": "trackers",
+            "boundary": [
+              217,
+              217
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "VIVID benchmark datasets",
+            "boundary": [
+              220,
+              222
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "44": [
+          {
+            "surface": "trackers",
+            "boundary": [
+              217,
+              217
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "VIVID benchmark datasets",
+            "boundary": [
+              220,
+              222
+            ],
+            "predicted_type": "Generic"
+          }
+        ],
+        "45": [
+          {
+            "surface": "trackers",
+            "boundary": [
+              217,
+              217
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "VIVID benchmark datasets",
+            "boundary": [
+              220,
+              222
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "46": [
+          {
+            "surface": "trackers",
+            "boundary": [
+              217,
+              217
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "VIVID benchmark datasets",
+            "boundary": [
+              220,
+              222
+            ],
+            "predicted_type": "Material"
+          }
+        ]
+      },
+      "Traditional": {
+        "42": [
+          {
+            "surface": "VIVID benchmark datasets",
+            "boundary": [
+              220,
+              222
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "43": [
+          {
+            "surface": "state-of-the-art trackers",
+            "boundary": [
+              216,
+              217
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "VIVID benchmark datasets",
+            "boundary": [
+              220,
+              222
+            ],
+            "predicted_type": "Material"
+          }
+        ],
+        "44": [
+          {
+            "surface": "state-of-the-art trackers",
+            "boundary": [
+              216,
+              217
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "VIVID benchmark datasets",
+            "boundary": [
+              220,
+              222
+            ],
+            "predicted_type": "Material"
+          },
+          {
+            "surface": "benchmark datasets",
+            "boundary": [
+              221,
+              222
+            ],
+            "predicted_type": "Generic"
+          }
+        ],
+        "45": [
+          {
+            "surface": "state-of-the-art trackers",
+            "boundary": [
+              216,
+              217
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "VIVID benchmark datasets",
+            "boundary": [
+              220,
+              222
+            ],
+            "predicted_type": "Material"
+          },
+          {
+            "surface": "benchmark datasets",
+            "boundary": [
+              221,
+              222
+            ],
+            "predicted_type": "Generic"
+          }
+        ],
+        "46": [
+          {
+            "surface": "VIVID benchmark datasets",
+            "boundary": [
+              220,
+              222
+            ],
+            "predicted_type": "Material"
+          },
+          {
+            "surface": "datasets",
+            "boundary": [
+              222,
+              222
+            ],
+            "predicted_type": "Generic"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "document": "C00-2123",
+    "sentence_index": 1,
+    "sentence": "Starting from a DP-based solution to the traveling salesman problem , we present a novel technique to restrict the possible word reordering between source and target language in order to achieve an efficient search algorithm .",
+    "task": "NER",
+    "event": [
+      [
+        44,
+        45
+      ],
+      "OtherScientificTerm"
+    ],
+    "mentions": [
+      {
+        "surface": "word reordering",
+        "boundary": [
+          44,
+          45
+        ],
+        "gold_type": "OtherScientificTerm",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      }
+    ],
+    "decisions": {
+      "PURE": {
+        "0": "correct",
+        "1": "correct",
+        "2": "correct",
+        "3": "correct",
+        "4": "correct"
+      },
+      "PL-Marker": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      },
+      "HGERE": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      },
+      "Traditional": {
+        "42": "unmatched_gold",
+        "43": "unmatched_gold",
+        "44": "unmatched_gold",
+        "45": "unmatched_gold",
+        "46": "unmatched_gold"
+      }
+    },
+    "overlapping_entities": {
+      "PURE": {
+        "0": [
+          {
+            "surface": "word reordering",
+            "boundary": [
+              44,
+              45
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "1": [
+          {
+            "surface": "word reordering",
+            "boundary": [
+              44,
+              45
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "2": [
+          {
+            "surface": "word reordering",
+            "boundary": [
+              44,
+              45
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "3": [
+          {
+            "surface": "word reordering",
+            "boundary": [
+              44,
+              45
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "4": [
+          {
+            "surface": "word reordering",
+            "boundary": [
+              44,
+              45
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "PL-Marker": {
+        "42": [
+          {
+            "surface": "word reordering",
+            "boundary": [
+              44,
+              45
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "word reordering",
+            "boundary": [
+              44,
+              45
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "word reordering",
+            "boundary": [
+              44,
+              45
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [
+          {
+            "surface": "word reordering",
+            "boundary": [
+              44,
+              45
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "46": [
+          {
+            "surface": "word reordering",
+            "boundary": [
+              44,
+              45
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "HGERE": {
+        "42": [
+          {
+            "surface": "word reordering",
+            "boundary": [
+              44,
+              45
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "word reordering",
+            "boundary": [
+              44,
+              45
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "word reordering",
+            "boundary": [
+              44,
+              45
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [
+          {
+            "surface": "word reordering",
+            "boundary": [
+              44,
+              45
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "46": [
+          {
+            "surface": "word reordering",
+            "boundary": [
+              44,
+              45
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "Traditional": {
+        "42": [],
+        "43": [],
+        "44": [],
+        "45": [],
+        "46": []
+      }
+    }
+  },
+  {
+    "document": "CVPR_2008_256_abs",
+    "sentence_index": 2,
+    "sentence": "However , when the object becomes partially or totally occluded , such local tracking is prone to failure , especially when common prediction techniques like the Kalman filter do not provide a good estimate of object parameters in future frames .",
+    "task": "NER",
+    "event": [
+      [
+        88,
+        89
+      ],
+      "Method"
+    ],
+    "mentions": [
+      {
+        "surface": "prediction techniques",
+        "boundary": [
+          88,
+          89
+        ],
+        "gold_type": "Method",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      }
+    ],
+    "decisions": {
+      "PURE": {
+        "0": "correct",
+        "1": "correct",
+        "2": "correct",
+        "3": "correct",
+        "4": "correct"
+      },
+      "PL-Marker": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      },
+      "HGERE": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      },
+      "Traditional": {
+        "42": "wrong_boundary",
+        "43": "unmatched_gold",
+        "44": "wrong_boundary",
+        "45": "wrong_boundary",
+        "46": "unmatched_gold"
+      }
+    },
+    "overlapping_entities": {
+      "PURE": {
+        "0": [
+          {
+            "surface": "prediction techniques",
+            "boundary": [
+              88,
+              89
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "1": [
+          {
+            "surface": "common prediction techniques",
+            "boundary": [
+              87,
+              89
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "prediction techniques",
+            "boundary": [
+              88,
+              89
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "2": [
+          {
+            "surface": "prediction techniques",
+            "boundary": [
+              88,
+              89
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "3": [
+          {
+            "surface": "common prediction techniques",
+            "boundary": [
+              87,
+              89
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "prediction techniques",
+            "boundary": [
+              88,
+              89
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "4": [
+          {
+            "surface": "prediction techniques",
+            "boundary": [
+              88,
+              89
+            ],
+            "predicted_type": "Method"
+          }
+        ]
+      },
+      "PL-Marker": {
+        "42": [
+          {
+            "surface": "prediction techniques",
+            "boundary": [
+              88,
+              89
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "43": [
+          {
+            "surface": "prediction techniques",
+            "boundary": [
+              88,
+              89
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "44": [
+          {
+            "surface": "prediction techniques",
+            "boundary": [
+              88,
+              89
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "45": [
+          {
+            "surface": "prediction techniques",
+            "boundary": [
+              88,
+              89
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "46": [
+          {
+            "surface": "prediction techniques",
+            "boundary": [
+              88,
+              89
+            ],
+            "predicted_type": "Method"
+          }
+        ]
+      },
+      "HGERE": {
+        "42": [
+          {
+            "surface": "prediction techniques",
+            "boundary": [
+              88,
+              89
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "43": [
+          {
+            "surface": "prediction techniques",
+            "boundary": [
+              88,
+              89
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "44": [
+          {
+            "surface": "prediction techniques",
+            "boundary": [
+              88,
+              89
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "45": [
+          {
+            "surface": "prediction techniques",
+            "boundary": [
+              88,
+              89
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "46": [
+          {
+            "surface": "prediction techniques",
+            "boundary": [
+              88,
+              89
+            ],
+            "predicted_type": "Method"
+          }
+        ]
+      },
+      "Traditional": {
+        "42": [
+          {
+            "surface": "common prediction techniques",
+            "boundary": [
+              87,
+              89
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "43": [],
+        "44": [
+          {
+            "surface": "common prediction techniques",
+            "boundary": [
+              87,
+              89
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "45": [
+          {
+            "surface": "common prediction techniques",
+            "boundary": [
+              87,
+              89
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "46": []
+      }
+    }
+  },
+  {
+    "document": "CVPR_2011_11_abs",
+    "sentence_index": 2,
+    "sentence": "In our approach , the slave camera only passively follows the target -LRB- by loose registration with the master -RRB- and bootstraps itself from its own incoming imagery , thus effectively circumventing the problems faced by previous approaches and avoiding the need to perform any model transfer .",
+    "task": "NER",
+    "event": [
+      [
+        97,
+        97
+      ],
+      "Generic"
+    ],
+    "mentions": [
+      {
+        "surface": "approaches",
+        "boundary": [
+          97,
+          97
+        ],
+        "gold_type": "Generic",
+        "train_mentions_same_lower_surface_and_type": 13,
+        "retained_by_pruner_46": true
+      }
+    ],
+    "decisions": {
+      "PURE": {
+        "0": "unmatched_gold",
+        "1": "unmatched_gold",
+        "2": "unmatched_gold",
+        "3": "unmatched_gold",
+        "4": "unmatched_gold"
+      },
+      "PL-Marker": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      },
+      "HGERE": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      },
+      "Traditional": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      }
+    },
+    "overlapping_entities": {
+      "PURE": {
+        "0": [],
+        "1": [],
+        "2": [],
+        "3": [],
+        "4": []
+      },
+      "PL-Marker": {
+        "42": [
+          {
+            "surface": "approaches",
+            "boundary": [
+              97,
+              97
+            ],
+            "predicted_type": "Generic"
+          }
+        ],
+        "43": [
+          {
+            "surface": "approaches",
+            "boundary": [
+              97,
+              97
+            ],
+            "predicted_type": "Generic"
+          }
+        ],
+        "44": [
+          {
+            "surface": "approaches",
+            "boundary": [
+              97,
+              97
+            ],
+            "predicted_type": "Generic"
+          }
+        ],
+        "45": [
+          {
+            "surface": "approaches",
+            "boundary": [
+              97,
+              97
+            ],
+            "predicted_type": "Generic"
+          }
+        ],
+        "46": [
+          {
+            "surface": "approaches",
+            "boundary": [
+              97,
+              97
+            ],
+            "predicted_type": "Generic"
+          }
+        ]
+      },
+      "HGERE": {
+        "42": [
+          {
+            "surface": "approaches",
+            "boundary": [
+              97,
+              97
+            ],
+            "predicted_type": "Generic"
+          }
+        ],
+        "43": [
+          {
+            "surface": "approaches",
+            "boundary": [
+              97,
+              97
+            ],
+            "predicted_type": "Generic"
+          }
+        ],
+        "44": [
+          {
+            "surface": "approaches",
+            "boundary": [
+              97,
+              97
+            ],
+            "predicted_type": "Generic"
+          }
+        ],
+        "45": [
+          {
+            "surface": "approaches",
+            "boundary": [
+              97,
+              97
+            ],
+            "predicted_type": "Generic"
+          }
+        ],
+        "46": [
+          {
+            "surface": "approaches",
+            "boundary": [
+              97,
+              97
+            ],
+            "predicted_type": "Generic"
+          }
+        ]
+      },
+      "Traditional": {
+        "42": [
+          {
+            "surface": "approaches",
+            "boundary": [
+              97,
+              97
+            ],
+            "predicted_type": "Generic"
+          }
+        ],
+        "43": [
+          {
+            "surface": "approaches",
+            "boundary": [
+              97,
+              97
+            ],
+            "predicted_type": "Generic"
+          }
+        ],
+        "44": [
+          {
+            "surface": "approaches",
+            "boundary": [
+              97,
+              97
+            ],
+            "predicted_type": "Generic"
+          }
+        ],
+        "45": [
+          {
+            "surface": "approaches",
+            "boundary": [
+              97,
+              97
+            ],
+            "predicted_type": "Generic"
+          }
+        ],
+        "46": [
+          {
+            "surface": "approaches",
+            "boundary": [
+              97,
+              97
+            ],
+            "predicted_type": "Generic"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "document": "ICCV_2003_161_abs",
+    "sentence_index": 5,
+    "sentence": "The objects can be complex in that they may be composed of multiple layers with different refractive indices .",
+    "task": "NER",
+    "event": [
+      [
+        111,
+        112
+      ],
+      "OtherScientificTerm"
+    ],
+    "mentions": [
+      {
+        "surface": "multiple layers",
+        "boundary": [
+          111,
+          112
+        ],
+        "gold_type": "OtherScientificTerm",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      }
+    ],
+    "decisions": {
+      "PURE": {
+        "0": "unmatched_gold",
+        "1": "unmatched_gold",
+        "2": "unmatched_gold",
+        "3": "unmatched_gold",
+        "4": "unmatched_gold"
+      },
+      "PL-Marker": {
+        "42": "unmatched_gold",
+        "43": "unmatched_gold",
+        "44": "unmatched_gold",
+        "45": "unmatched_gold",
+        "46": "unmatched_gold"
+      },
+      "HGERE": {
+        "42": "wrong_boundary_and_type",
+        "43": "wrong_boundary",
+        "44": "wrong_boundary",
+        "45": "unmatched_gold",
+        "46": "wrong_boundary"
+      },
+      "Traditional": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      }
+    },
+    "overlapping_entities": {
+      "PURE": {
+        "0": [],
+        "1": [],
+        "2": [],
+        "3": [],
+        "4": []
+      },
+      "PL-Marker": {
+        "42": [],
+        "43": [],
+        "44": [],
+        "45": [],
+        "46": []
+      },
+      "HGERE": {
+        "42": [
+          {
+            "surface": "layers",
+            "boundary": [
+              112,
+              112
+            ],
+            "predicted_type": "Generic"
+          }
+        ],
+        "43": [
+          {
+            "surface": "layers",
+            "boundary": [
+              112,
+              112
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "layers",
+            "boundary": [
+              112,
+              112
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [],
+        "46": [
+          {
+            "surface": "layers",
+            "boundary": [
+              112,
+              112
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "Traditional": {
+        "42": [
+          {
+            "surface": "composed of multiple layers",
+            "boundary": [
+              109,
+              112
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "multiple layers",
+            "boundary": [
+              111,
+              112
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "layers",
+            "boundary": [
+              112,
+              112
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "multiple layers",
+            "boundary": [
+              111,
+              112
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "layers",
+            "boundary": [
+              112,
+              112
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "multiple layers",
+            "boundary": [
+              111,
+              112
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "layers",
+            "boundary": [
+              112,
+              112
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [
+          {
+            "surface": "multiple layers",
+            "boundary": [
+              111,
+              112
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "46": [
+          {
+            "surface": "multiple layers",
+            "boundary": [
+              111,
+              112
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "layers",
+            "boundary": [
+              112,
+              112
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "document": "CVPR_2009_18_abs",
+    "sentence_index": 3,
+    "sentence": "The experimental results show that the proposed histogram-based interest point detectors perform particularly well for the tasks of matching textured scenes under blur and illumination changes , in terms of repeatability and distinctiveness .",
+    "task": "Rel+",
+    "event": [
+      [
+        107,
+        107
+      ],
+      [
+        82,
+        85
+      ],
+      "EVALUATE-FOR"
+    ],
+    "mentions": [
+      {
+        "surface": "distinctiveness",
+        "boundary": [
+          107,
+          107
+        ],
+        "gold_type": "Metric",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      },
+      {
+        "surface": "histogram-based interest point detectors",
+        "boundary": [
+          82,
+          85
+        ],
+        "gold_type": "Method",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      }
+    ],
+    "decisions": {
+      "PURE": {
+        "0": "correct",
+        "1": "correct",
+        "2": "correct",
+        "3": "correct",
+        "4": "correct"
+      },
+      "PL-Marker": {
+        "42": "pair_without_positive",
+        "43": "pair_without_positive",
+        "44": "correct",
+        "45": "pair_without_positive",
+        "46": "pair_without_positive"
+      },
+      "HGERE": {
+        "42": "pair_without_positive",
+        "43": "pair_without_positive",
+        "44": "pair_without_positive",
+        "45": "correct",
+        "46": "pair_without_positive"
+      },
+      "Traditional": {
+        "42": "missing_final_boundary",
+        "43": "missing_final_boundary",
+        "44": "missing_final_boundary",
+        "45": "missing_final_boundary",
+        "46": "missing_final_boundary"
+      }
+    },
+    "overlapping_entities": {
+      "PURE": {
+        "0": [
+          {
+            "surface": "histogram-based interest point detectors",
+            "boundary": [
+              82,
+              85
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "distinctiveness",
+            "boundary": [
+              107,
+              107
+            ],
+            "predicted_type": "Metric"
+          }
+        ],
+        "1": [
+          {
+            "surface": "histogram-based interest point detectors",
+            "boundary": [
+              82,
+              85
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "distinctiveness",
+            "boundary": [
+              107,
+              107
+            ],
+            "predicted_type": "Metric"
+          }
+        ],
+        "2": [
+          {
+            "surface": "histogram-based interest point detectors",
+            "boundary": [
+              82,
+              85
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "distinctiveness",
+            "boundary": [
+              107,
+              107
+            ],
+            "predicted_type": "Metric"
+          }
+        ],
+        "3": [
+          {
+            "surface": "histogram-based interest point detectors",
+            "boundary": [
+              82,
+              85
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "distinctiveness",
+            "boundary": [
+              107,
+              107
+            ],
+            "predicted_type": "Metric"
+          }
+        ],
+        "4": [
+          {
+            "surface": "histogram-based interest point detectors",
+            "boundary": [
+              82,
+              85
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "distinctiveness",
+            "boundary": [
+              107,
+              107
+            ],
+            "predicted_type": "Metric"
+          }
+        ]
+      },
+      "PL-Marker": {
+        "42": [
+          {
+            "surface": "histogram-based interest point detectors",
+            "boundary": [
+              82,
+              85
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "distinctiveness",
+            "boundary": [
+              107,
+              107
+            ],
+            "predicted_type": "Metric"
+          }
+        ],
+        "43": [
+          {
+            "surface": "histogram-based interest point detectors",
+            "boundary": [
+              82,
+              85
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "distinctiveness",
+            "boundary": [
+              107,
+              107
+            ],
+            "predicted_type": "Metric"
+          }
+        ],
+        "44": [
+          {
+            "surface": "histogram-based interest point detectors",
+            "boundary": [
+              82,
+              85
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "distinctiveness",
+            "boundary": [
+              107,
+              107
+            ],
+            "predicted_type": "Metric"
+          }
+        ],
+        "45": [
+          {
+            "surface": "histogram-based interest point detectors",
+            "boundary": [
+              82,
+              85
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "distinctiveness",
+            "boundary": [
+              107,
+              107
+            ],
+            "predicted_type": "Metric"
+          }
+        ],
+        "46": [
+          {
+            "surface": "histogram-based interest point detectors",
+            "boundary": [
+              82,
+              85
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "distinctiveness",
+            "boundary": [
+              107,
+              107
+            ],
+            "predicted_type": "Metric"
+          }
+        ]
+      },
+      "HGERE": {
+        "42": [
+          {
+            "surface": "histogram-based interest point detectors",
+            "boundary": [
+              82,
+              85
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "distinctiveness",
+            "boundary": [
+              107,
+              107
+            ],
+            "predicted_type": "Metric"
+          }
+        ],
+        "43": [
+          {
+            "surface": "histogram-based interest point detectors",
+            "boundary": [
+              82,
+              85
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "distinctiveness",
+            "boundary": [
+              107,
+              107
+            ],
+            "predicted_type": "Metric"
+          }
+        ],
+        "44": [
+          {
+            "surface": "histogram-based interest point detectors",
+            "boundary": [
+              82,
+              85
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "distinctiveness",
+            "boundary": [
+              107,
+              107
+            ],
+            "predicted_type": "Metric"
+          }
+        ],
+        "45": [
+          {
+            "surface": "histogram-based interest point detectors",
+            "boundary": [
+              82,
+              85
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "distinctiveness",
+            "boundary": [
+              107,
+              107
+            ],
+            "predicted_type": "Metric"
+          }
+        ],
+        "46": [
+          {
+            "surface": "histogram-based interest point detectors",
+            "boundary": [
+              82,
+              85
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "distinctiveness",
+            "boundary": [
+              107,
+              107
+            ],
+            "predicted_type": "Metric"
+          }
+        ]
+      },
+      "Traditional": {
+        "42": [],
+        "43": [],
+        "44": [],
+        "45": [],
+        "46": []
+      }
+    }
+  },
+  {
+    "document": "P03-1070",
+    "sentence_index": 3,
+    "sentence": "Based on these results , we present an ECA that uses verbal and nonverbal grounding acts to update dialogue state .",
+    "task": "Rel+",
+    "event": [
+      [
+        91,
+        95
+      ],
+      [
+        88,
+        88
+      ],
+      "USED-FOR"
+    ],
+    "mentions": [
+      {
+        "surface": "verbal and nonverbal grounding acts",
+        "boundary": [
+          91,
+          95
+        ],
+        "gold_type": "OtherScientificTerm",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      },
+      {
+        "surface": "ECA",
+        "boundary": [
+          88,
+          88
+        ],
+        "gold_type": "Method",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      }
+    ],
+    "decisions": {
+      "PURE": {
+        "0": "correct",
+        "1": "correct",
+        "2": "correct",
+        "3": "correct",
+        "4": "correct"
+      },
+      "PL-Marker": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      },
+      "HGERE": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      },
+      "Traditional": {
+        "42": "missing_final_boundary",
+        "43": "missing_final_boundary",
+        "44": "missing_final_boundary",
+        "45": "missing_final_boundary",
+        "46": "missing_final_boundary"
+      }
+    },
+    "overlapping_entities": {
+      "PURE": {
+        "0": [
+          {
+            "surface": "ECA",
+            "boundary": [
+              88,
+              88
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "verbal and nonverbal grounding acts",
+            "boundary": [
+              91,
+              95
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "1": [
+          {
+            "surface": "ECA",
+            "boundary": [
+              88,
+              88
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "verbal and nonverbal grounding acts",
+            "boundary": [
+              91,
+              95
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "2": [
+          {
+            "surface": "ECA",
+            "boundary": [
+              88,
+              88
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "verbal and nonverbal grounding acts",
+            "boundary": [
+              91,
+              95
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "3": [
+          {
+            "surface": "ECA",
+            "boundary": [
+              88,
+              88
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "verbal and nonverbal grounding acts",
+            "boundary": [
+              91,
+              95
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "4": [
+          {
+            "surface": "ECA",
+            "boundary": [
+              88,
+              88
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "verbal and nonverbal grounding acts",
+            "boundary": [
+              91,
+              95
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "PL-Marker": {
+        "42": [
+          {
+            "surface": "ECA",
+            "boundary": [
+              88,
+              88
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "verbal and nonverbal grounding acts",
+            "boundary": [
+              91,
+              95
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "ECA",
+            "boundary": [
+              88,
+              88
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "verbal and nonverbal grounding acts",
+            "boundary": [
+              91,
+              95
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "ECA",
+            "boundary": [
+              88,
+              88
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "verbal and nonverbal grounding acts",
+            "boundary": [
+              91,
+              95
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [
+          {
+            "surface": "ECA",
+            "boundary": [
+              88,
+              88
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "verbal and nonverbal grounding acts",
+            "boundary": [
+              91,
+              95
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "46": [
+          {
+            "surface": "ECA",
+            "boundary": [
+              88,
+              88
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "verbal and nonverbal grounding acts",
+            "boundary": [
+              91,
+              95
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "HGERE": {
+        "42": [
+          {
+            "surface": "ECA",
+            "boundary": [
+              88,
+              88
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "verbal and nonverbal grounding acts",
+            "boundary": [
+              91,
+              95
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "ECA",
+            "boundary": [
+              88,
+              88
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "verbal and nonverbal grounding acts",
+            "boundary": [
+              91,
+              95
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "ECA",
+            "boundary": [
+              88,
+              88
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "verbal and nonverbal grounding acts",
+            "boundary": [
+              91,
+              95
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [
+          {
+            "surface": "ECA",
+            "boundary": [
+              88,
+              88
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "verbal and nonverbal grounding acts",
+            "boundary": [
+              91,
+              95
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "46": [
+          {
+            "surface": "ECA",
+            "boundary": [
+              88,
+              88
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "verbal and nonverbal grounding acts",
+            "boundary": [
+              91,
+              95
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "Traditional": {
+        "42": [
+          {
+            "surface": "ECA",
+            "boundary": [
+              88,
+              88
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "nonverbal grounding acts",
+            "boundary": [
+              93,
+              95
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "ECA",
+            "boundary": [
+              88,
+              88
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "44": [
+          {
+            "surface": "ECA",
+            "boundary": [
+              88,
+              88
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "45": [
+          {
+            "surface": "ECA",
+            "boundary": [
+              88,
+              88
+            ],
+            "predicted_type": "Method"
+          }
+        ],
+        "46": [
+          {
+            "surface": "ECA",
+            "boundary": [
+              88,
+              88
+            ],
+            "predicted_type": "Method"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "document": "C90-3063",
+    "sentence_index": 2,
+    "sentence": "To a large extent , these statistics reflect semantic constraints and thus are used to disambiguate anaphora references and syntactic ambiguities .",
+    "task": "Rel+",
+    "event": [
+      [
+        37,
+        38
+      ],
+      [
+        48,
+        49
+      ],
+      "USED-FOR"
+    ],
+    "mentions": [
+      {
+        "surface": "semantic constraints",
+        "boundary": [
+          37,
+          38
+        ],
+        "gold_type": "OtherScientificTerm",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      },
+      {
+        "surface": "syntactic ambiguities",
+        "boundary": [
+          48,
+          49
+        ],
+        "gold_type": "OtherScientificTerm",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      }
+    ],
+    "decisions": {
+      "PURE": {
+        "0": "pair_without_positive",
+        "1": "pair_without_positive",
+        "2": "pair_without_positive",
+        "3": "pair_without_positive",
+        "4": "pair_without_positive"
+      },
+      "PL-Marker": {
+        "42": "pair_without_positive",
+        "43": "pair_without_positive",
+        "44": "pair_without_positive",
+        "45": "pair_without_positive",
+        "46": "pair_without_positive"
+      },
+      "HGERE": {
+        "42": "pair_without_positive",
+        "43": "pair_without_positive",
+        "44": "pair_without_positive",
+        "45": "pair_without_positive",
+        "46": "pair_without_positive"
+      },
+      "Traditional": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      }
+    },
+    "overlapping_entities": {
+      "PURE": {
+        "0": [
+          {
+            "surface": "semantic constraints",
+            "boundary": [
+              37,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "syntactic ambiguities",
+            "boundary": [
+              48,
+              49
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "1": [
+          {
+            "surface": "semantic constraints",
+            "boundary": [
+              37,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "syntactic ambiguities",
+            "boundary": [
+              48,
+              49
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "2": [
+          {
+            "surface": "semantic constraints",
+            "boundary": [
+              37,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "syntactic ambiguities",
+            "boundary": [
+              48,
+              49
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "3": [
+          {
+            "surface": "semantic constraints",
+            "boundary": [
+              37,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "syntactic ambiguities",
+            "boundary": [
+              48,
+              49
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "4": [
+          {
+            "surface": "semantic constraints",
+            "boundary": [
+              37,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "syntactic ambiguities",
+            "boundary": [
+              48,
+              49
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "PL-Marker": {
+        "42": [
+          {
+            "surface": "semantic constraints",
+            "boundary": [
+              37,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "syntactic ambiguities",
+            "boundary": [
+              48,
+              49
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "semantic constraints",
+            "boundary": [
+              37,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "syntactic ambiguities",
+            "boundary": [
+              48,
+              49
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "semantic constraints",
+            "boundary": [
+              37,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "syntactic ambiguities",
+            "boundary": [
+              48,
+              49
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [
+          {
+            "surface": "semantic constraints",
+            "boundary": [
+              37,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "syntactic ambiguities",
+            "boundary": [
+              48,
+              49
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "46": [
+          {
+            "surface": "semantic constraints",
+            "boundary": [
+              37,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "syntactic ambiguities",
+            "boundary": [
+              48,
+              49
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "HGERE": {
+        "42": [
+          {
+            "surface": "semantic constraints",
+            "boundary": [
+              37,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "syntactic ambiguities",
+            "boundary": [
+              48,
+              49
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "semantic constraints",
+            "boundary": [
+              37,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "syntactic ambiguities",
+            "boundary": [
+              48,
+              49
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "semantic constraints",
+            "boundary": [
+              37,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "syntactic ambiguities",
+            "boundary": [
+              48,
+              49
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [
+          {
+            "surface": "semantic constraints",
+            "boundary": [
+              37,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "syntactic ambiguities",
+            "boundary": [
+              48,
+              49
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "46": [
+          {
+            "surface": "semantic constraints",
+            "boundary": [
+              37,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "syntactic ambiguities",
+            "boundary": [
+              48,
+              49
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      },
+      "Traditional": {
+        "42": [
+          {
+            "surface": "statistics reflect semantic constraints",
+            "boundary": [
+              35,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "reflect semantic constraints",
+            "boundary": [
+              36,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "semantic constraints",
+            "boundary": [
+              37,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "syntactic ambiguities",
+            "boundary": [
+              48,
+              49
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "ambiguities",
+            "boundary": [
+              49,
+              49
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "43": [
+          {
+            "surface": "statistics reflect semantic constraints",
+            "boundary": [
+              35,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "reflect semantic constraints",
+            "boundary": [
+              36,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "semantic constraints",
+            "boundary": [
+              37,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "syntactic ambiguities",
+            "boundary": [
+              48,
+              49
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "ambiguities",
+            "boundary": [
+              49,
+              49
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "44": [
+          {
+            "surface": "statistics reflect semantic constraints",
+            "boundary": [
+              35,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "reflect semantic constraints",
+            "boundary": [
+              36,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "semantic constraints",
+            "boundary": [
+              37,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "syntactic ambiguities",
+            "boundary": [
+              48,
+              49
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "ambiguities",
+            "boundary": [
+              49,
+              49
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "45": [
+          {
+            "surface": "statistics reflect semantic constraints",
+            "boundary": [
+              35,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "reflect semantic constraints",
+            "boundary": [
+              36,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "semantic constraints",
+            "boundary": [
+              37,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "constraints",
+            "boundary": [
+              38,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "anaphora references and syntactic ambiguities",
+            "boundary": [
+              45,
+              49
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "syntactic ambiguities",
+            "boundary": [
+              48,
+              49
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "ambiguities",
+            "boundary": [
+              49,
+              49
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ],
+        "46": [
+          {
+            "surface": "statistics reflect semantic constraints",
+            "boundary": [
+              35,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "reflect semantic constraints",
+            "boundary": [
+              36,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "semantic constraints",
+            "boundary": [
+              37,
+              38
+            ],
+            "predicted_type": "OtherScientificTerm"
+          },
+          {
+            "surface": "syntactic ambiguities",
+            "boundary": [
+              48,
+              49
+            ],
+            "predicted_type": "OtherScientificTerm"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "document": "P85-1019",
+    "sentence_index": 1,
+    "sentence": "Building on previous work at Carnegie-Mellon University e.g. -LSB- 4 , 5 , 8 -RSB- , Plume 's approach to parsing is based on semantic caseframe instantiation .",
+    "task": "Rel+",
+    "event": [
+      [
+        26,
+        28
+      ],
+      [
+        30,
+        30
+      ],
+      "USED-FOR"
+    ],
+    "mentions": [
+      {
+        "surface": "Plume 's approach",
+        "boundary": [
+          26,
+          28
+        ],
+        "gold_type": "Method",
+        "train_mentions_same_lower_surface_and_type": 0,
+        "retained_by_pruner_46": true
+      },
+      {
+        "surface": "parsing",
+        "boundary": [
+          30,
+          30
+        ],
+        "gold_type": "Task",
+        "train_mentions_same_lower_surface_and_type": 10,
+        "retained_by_pruner_46": true
+      }
+    ],
+    "decisions": {
+      "PURE": {
+        "0": "missing_final_boundary",
+        "1": "missing_final_boundary",
+        "2": "missing_final_boundary",
+        "3": "missing_final_boundary",
+        "4": "missing_final_boundary"
+      },
+      "PL-Marker": {
+        "42": "missing_final_boundary",
+        "43": "missing_final_boundary",
+        "44": "missing_final_boundary",
+        "45": "missing_final_boundary",
+        "46": "missing_final_boundary"
+      },
+      "HGERE": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "missing_final_boundary",
+        "46": "correct"
+      },
+      "Traditional": {
+        "42": "correct",
+        "43": "correct",
+        "44": "correct",
+        "45": "correct",
+        "46": "correct"
+      }
+    },
+    "overlapping_entities": {
+      "PURE": {
+        "0": [
+          {
+            "surface": "Plume",
+            "boundary": [
+              26,
+              26
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "approach",
+            "boundary": [
+              28,
+              28
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "parsing",
+            "boundary": [
+              30,
+              30
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "1": [
+          {
+            "surface": "Plume",
+            "boundary": [
+              26,
+              26
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "approach",
+            "boundary": [
+              28,
+              28
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "parsing",
+            "boundary": [
+              30,
+              30
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "2": [
+          {
+            "surface": "Plume",
+            "boundary": [
+              26,
+              26
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "parsing",
+            "boundary": [
+              30,
+              30
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "3": [
+          {
+            "surface": "Plume",
+            "boundary": [
+              26,
+              26
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "approach",
+            "boundary": [
+              28,
+              28
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "parsing",
+            "boundary": [
+              30,
+              30
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "4": [
+          {
+            "surface": "Plume",
+            "boundary": [
+              26,
+              26
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "approach",
+            "boundary": [
+              28,
+              28
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "parsing",
+            "boundary": [
+              30,
+              30
+            ],
+            "predicted_type": "Task"
+          }
+        ]
+      },
+      "PL-Marker": {
+        "42": [
+          {
+            "surface": "Plume",
+            "boundary": [
+              26,
+              26
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "approach",
+            "boundary": [
+              28,
+              28
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "parsing",
+            "boundary": [
+              30,
+              30
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "43": [
+          {
+            "surface": "Plume",
+            "boundary": [
+              26,
+              26
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "approach",
+            "boundary": [
+              28,
+              28
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "parsing",
+            "boundary": [
+              30,
+              30
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "44": [
+          {
+            "surface": "Plume",
+            "boundary": [
+              26,
+              26
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "approach",
+            "boundary": [
+              28,
+              28
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "parsing",
+            "boundary": [
+              30,
+              30
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "45": [
+          {
+            "surface": "Plume",
+            "boundary": [
+              26,
+              26
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "approach",
+            "boundary": [
+              28,
+              28
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "parsing",
+            "boundary": [
+              30,
+              30
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "46": [
+          {
+            "surface": "Plume",
+            "boundary": [
+              26,
+              26
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "approach",
+            "boundary": [
+              28,
+              28
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "parsing",
+            "boundary": [
+              30,
+              30
+            ],
+            "predicted_type": "Task"
+          }
+        ]
+      },
+      "HGERE": {
+        "42": [
+          {
+            "surface": "Plume",
+            "boundary": [
+              26,
+              26
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "Plume 's approach",
+            "boundary": [
+              26,
+              28
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "approach",
+            "boundary": [
+              28,
+              28
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "parsing",
+            "boundary": [
+              30,
+              30
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "43": [
+          {
+            "surface": "Plume 's approach",
+            "boundary": [
+              26,
+              28
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "parsing",
+            "boundary": [
+              30,
+              30
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "44": [
+          {
+            "surface": "Plume 's approach",
+            "boundary": [
+              26,
+              28
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "parsing",
+            "boundary": [
+              30,
+              30
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "45": [
+          {
+            "surface": "Plume",
+            "boundary": [
+              26,
+              26
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "approach",
+            "boundary": [
+              28,
+              28
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "parsing",
+            "boundary": [
+              30,
+              30
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "46": [
+          {
+            "surface": "Plume 's approach",
+            "boundary": [
+              26,
+              28
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "parsing",
+            "boundary": [
+              30,
+              30
+            ],
+            "predicted_type": "Task"
+          }
+        ]
+      },
+      "Traditional": {
+        "42": [
+          {
+            "surface": "Plume 's approach",
+            "boundary": [
+              26,
+              28
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "approach",
+            "boundary": [
+              28,
+              28
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "parsing",
+            "boundary": [
+              30,
+              30
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "43": [
+          {
+            "surface": "Plume 's approach",
+            "boundary": [
+              26,
+              28
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "approach",
+            "boundary": [
+              28,
+              28
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "parsing",
+            "boundary": [
+              30,
+              30
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "44": [
+          {
+            "surface": "Plume 's approach",
+            "boundary": [
+              26,
+              28
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "parsing",
+            "boundary": [
+              30,
+              30
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "45": [
+          {
+            "surface": "Plume 's approach",
+            "boundary": [
+              26,
+              28
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "approach",
+            "boundary": [
+              28,
+              28
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "parsing",
+            "boundary": [
+              30,
+              30
+            ],
+            "predicted_type": "Task"
+          }
+        ],
+        "46": [
+          {
+            "surface": "Plume 's approach",
+            "boundary": [
+              26,
+              28
+            ],
+            "predicted_type": "Method"
+          },
+          {
+            "surface": "approach",
+            "boundary": [
+              28,
+              28
+            ],
+            "predicted_type": "Generic"
+          },
+          {
+            "surface": "parsing",
+            "boundary": [
+              30,
+              30
+            ],
+            "predicted_type": "Task"
+          }
+        ]
+      }
+    }
+  }
+]

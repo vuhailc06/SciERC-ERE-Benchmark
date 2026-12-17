@@ -1,0 +1,341 @@
+{
+  "test": {
+    "ent": {
+      "gold": 1685,
+      "pred": 1809,
+      "tp": 807,
+      "precision": 44.61028192371476,
+      "recall": 47.89317507418398,
+      "f1": 46.19347452776188
+    },
+    "rel": {
+      "gold": 974,
+      "pred": 1052,
+      "tp": 151,
+      "precision": 14.35361216730038,
+      "recall": 15.503080082135524,
+      "f1": 14.906219151036526
+    },
+    "relplus": {
+      "gold": 974,
+      "pred": 1052,
+      "tp": 124,
+      "precision": 11.787072243346008,
+      "recall": 12.731006160164272,
+      "f1": 12.240868706811451
+    }
+  },
+  "dev": {
+    "ent": {
+      "gold": 811,
+      "pred": 860,
+      "tp": 396,
+      "precision": 46.04651162790697,
+      "recall": 48.82860665844636,
+      "f1": 47.3967684021544
+    },
+    "rel": {
+      "gold": 455,
+      "pred": 526,
+      "tp": 74,
+      "precision": 14.068441064638783,
+      "recall": 16.263736263736263,
+      "f1": 15.08664627930683
+    },
+    "relplus": {
+      "gold": 455,
+      "pred": 526,
+      "tp": 66,
+      "precision": 12.547528517110266,
+      "recall": 14.505494505494505,
+      "f1": 13.45565749235474
+    }
+  },
+  "test_gold_entity_re": {
+    "ent": {
+      "gold": 1685,
+      "pred": 1685,
+      "tp": 1685,
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1": 100.0
+    },
+    "rel": {
+      "gold": 974,
+      "pred": 1059,
+      "tp": 566,
+      "precision": 53.4466477809254,
+      "recall": 58.110882956878854,
+      "f1": 55.681259222823414
+    },
+    "relplus": {
+      "gold": 974,
+      "pred": 1059,
+      "tp": 566,
+      "precision": 53.4466477809254,
+      "recall": 58.110882956878854,
+      "f1": 55.681259222823414
+    }
+  },
+  "by_entity_type": {
+    "Generic": {
+      "gold": 241,
+      "pred": 350,
+      "tp": 169,
+      "precision": 48.285714285714285,
+      "recall": 70.12448132780084,
+      "f1": 57.1912013536379
+    },
+    "Material": {
+      "gold": 158,
+      "pred": 178,
+      "tp": 69,
+      "precision": 38.764044943820224,
+      "recall": 43.67088607594937,
+      "f1": 41.07142857142857
+    },
+    "Method": {
+      "gold": 430,
+      "pred": 396,
+      "tp": 208,
+      "precision": 52.525252525252526,
+      "recall": 48.372093023255815,
+      "f1": 50.36319612590799
+    },
+    "Metric": {
+      "gold": 71,
+      "pred": 67,
+      "tp": 32,
+      "precision": 47.76119402985075,
+      "recall": 45.070422535211264,
+      "f1": 46.3768115942029
+    },
+    "OtherScientificTerm": {
+      "gold": 522,
+      "pred": 592,
+      "tp": 233,
+      "precision": 39.358108108108105,
+      "recall": 44.6360153256705,
+      "f1": 41.83123877917415
+    },
+    "Task": {
+      "gold": 263,
+      "pred": 226,
+      "tp": 96,
+      "precision": 42.47787610619469,
+      "recall": 36.50190114068441,
+      "f1": 39.263803680981596
+    }
+  },
+  "by_relation_type": {
+    "COMPARE": {
+      "rel": {
+        "gold": 38,
+        "pred": 32,
+        "tp": 5,
+        "precision": 15.625,
+        "recall": 13.157894736842104,
+        "f1": 14.285714285714286
+      },
+      "relplus": {
+        "gold": 38,
+        "pred": 32,
+        "tp": 5,
+        "precision": 15.625,
+        "recall": 13.157894736842104,
+        "f1": 14.285714285714286
+      }
+    },
+    "CONJUNCTION": {
+      "rel": {
+        "gold": 123,
+        "pred": 111,
+        "tp": 17,
+        "precision": 15.315315315315315,
+        "recall": 13.821138211382113,
+        "f1": 14.52991452991453
+      },
+      "relplus": {
+        "gold": 123,
+        "pred": 111,
+        "tp": 12,
+        "precision": 10.81081081081081,
+        "recall": 9.75609756097561,
+        "f1": 10.256410256410257
+      }
+    },
+    "EVALUATE-FOR": {
+      "rel": {
+        "gold": 91,
+        "pred": 103,
+        "tp": 17,
+        "precision": 16.50485436893204,
+        "recall": 18.681318681318682,
+        "f1": 17.52577319587629
+      },
+      "relplus": {
+        "gold": 91,
+        "pred": 103,
+        "tp": 16,
+        "precision": 15.533980582524272,
+        "recall": 17.582417582417584,
+        "f1": 16.49484536082474
+      }
+    },
+    "FEATURE-OF": {
+      "rel": {
+        "gold": 59,
+        "pred": 59,
+        "tp": 9,
+        "precision": 15.254237288135593,
+        "recall": 15.254237288135593,
+        "f1": 15.254237288135593
+      },
+      "relplus": {
+        "gold": 59,
+        "pred": 59,
+        "tp": 8,
+        "precision": 13.559322033898304,
+        "recall": 13.559322033898304,
+        "f1": 13.559322033898304
+      }
+    },
+    "HYPONYM-OF": {
+      "rel": {
+        "gold": 67,
+        "pred": 63,
+        "tp": 9,
+        "precision": 14.285714285714286,
+        "recall": 13.432835820895523,
+        "f1": 13.846153846153847
+      },
+      "relplus": {
+        "gold": 67,
+        "pred": 63,
+        "tp": 5,
+        "precision": 7.936507936507937,
+        "recall": 7.462686567164179,
+        "f1": 7.6923076923076925
+      }
+    },
+    "PART-OF": {
+      "rel": {
+        "gold": 63,
+        "pred": 21,
+        "tp": 5,
+        "precision": 23.80952380952381,
+        "recall": 7.936507936507937,
+        "f1": 11.904761904761905
+      },
+      "relplus": {
+        "gold": 63,
+        "pred": 21,
+        "tp": 4,
+        "precision": 19.047619047619047,
+        "recall": 6.349206349206349,
+        "f1": 9.523809523809524
+      }
+    },
+    "USED-FOR": {
+      "rel": {
+        "gold": 533,
+        "pred": 663,
+        "tp": 89,
+        "precision": 13.423831070889895,
+        "recall": 16.69793621013133,
+        "f1": 14.882943143812708
+      },
+      "relplus": {
+        "gold": 533,
+        "pred": 663,
+        "tp": 74,
+        "precision": 11.161387631975867,
+        "recall": 13.883677298311445,
+        "f1": 12.37458193979933
+      }
+    }
+  },
+  "selected": {
+    "ner_C": 1.0,
+    "ner_threshold": 0.65,
+    "re_C": 0.25,
+    "re_nil_margin": -0.5
+  },
+  "data": {
+    "train": {
+      "documents": 350,
+      "sentences": 1861,
+      "tokens": 45412,
+      "entities": 5598,
+      "relation_rows": 3219
+    },
+    "dev": {
+      "documents": 50,
+      "sentences": 275,
+      "tokens": 6521,
+      "entities": 811,
+      "relation_rows": 455
+    },
+    "test": {
+      "documents": 100,
+      "sentences": 551,
+      "tokens": 13401,
+      "entities": 1685,
+      "relation_rows": 974
+    }
+  },
+  "span_coverage": {
+    "train": {
+      "covered": 5598,
+      "gold": 5598
+    },
+    "dev": {
+      "covered": 811,
+      "gold": 811
+    },
+    "test": {
+      "covered": 1685,
+      "gold": 1685
+    }
+  },
+  "training_samples": {
+    "ner": {
+      "full_candidates": 445823,
+      "positive": 5598,
+      "negative": 45557,
+      "full_negative": 440225
+    },
+    "re": {
+      "examples": 8436,
+      "labels": {
+        "NIL": 5221,
+        "CONJUNCTION": 400,
+        "FEATURE-OF": 51,
+        "HYPONYM-OF__REVERSE": 251,
+        "USED-FOR": 987,
+        "FEATURE-OF__REVERSE": 122,
+        "USED-FOR__REVERSE": 700,
+        "PART-OF": 86,
+        "COMPARE": 166,
+        "HYPONYM-OF": 47,
+        "EVALUATE-FOR": 125,
+        "EVALUATE-FOR__REVERSE": 187,
+        "PART-OF__REVERSE": 93
+      },
+      "duplicate_annotations": 4
+    }
+  },
+  "parameters": {
+    "ner": 891639,
+    "re": 427102
+  },
+  "timings": {
+    "ner_train_preprocess_seconds": 3.3463548999989143,
+    "ner_fit_seconds": 10.144157900002028,
+    "re_train_preprocess_seconds": 0.6014596000004531,
+    "re_fit_seconds": 3.4739980999984255,
+    "development_and_training_total_seconds": 26.321732500000508,
+    "test_ner_seconds": 8.734633399999439,
+    "test_re_seconds": 0.2047115000004851
+  }
+}

@@ -1,0 +1,17 @@
+split,measure,count
+train,sentences_without_entities,99
+train,sentences_without_relations,495
+train,entities_without_relations,1239
+train,asymmetric_relations,2649
+train,symmetric_relations,566
+train,relations_sharing_endpoint,2397
+train,directed_relations_sharing_subject,506
+train,directed_relations_sharing_object,932
+dev,asymmetric_relations,367
+dev,sentences_without_entities,15
+dev,sentences_without_relations,88
+dev,entities_without_relations,203
+dev,relations_sharing_endpoint,353
+dev,directed_relations_sharing_subject,79
+dev,directed_relations_sharing_object,139
+dev,symmetric_relations,88

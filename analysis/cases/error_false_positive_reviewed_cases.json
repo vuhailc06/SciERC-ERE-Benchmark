@@ -1,0 +1,2115 @@
+[
+  {
+    "source": "Traditional",
+    "target": "PURE",
+    "document": "ICML_2016_18_abs",
+    "sentence_index": 2,
+    "sentence": "Deep learning methods have achieved wide success in this task .",
+    "event": [
+      [
+        71,
+        71
+      ],
+      [
+        62,
+        64
+      ],
+      "EVALUATE-FOR"
+    ],
+    "subject": "task",
+    "object": "Deep learning methods",
+    "label": "EVALUATE-FOR",
+    "category": "unannotated_pair",
+    "relation_present_runs": {
+      "Traditional": 5,
+      "PURE": 0,
+      "PL-Marker": 0,
+      "HGERE": 0
+    },
+    "gold_entities": [
+      [
+        62,
+        64,
+        "Method"
+      ],
+      [
+        71,
+        71,
+        "Generic"
+      ]
+    ],
+    "gold_relations": [],
+    "source_predicted_entities": {
+      "42": [
+        [
+          62,
+          64,
+          "Method"
+        ],
+        [
+          71,
+          71,
+          "Generic"
+        ]
+      ],
+      "43": [
+        [
+          62,
+          63,
+          "Method"
+        ],
+        [
+          62,
+          64,
+          "Method"
+        ],
+        [
+          71,
+          71,
+          "Generic"
+        ]
+      ],
+      "44": [
+        [
+          62,
+          64,
+          "Method"
+        ],
+        [
+          63,
+          64,
+          "Method"
+        ],
+        [
+          64,
+          64,
+          "Generic"
+        ],
+        [
+          71,
+          71,
+          "Generic"
+        ]
+      ],
+      "45": [
+        [
+          62,
+          64,
+          "Method"
+        ],
+        [
+          71,
+          71,
+          "Generic"
+        ]
+      ],
+      "46": [
+        [
+          62,
+          64,
+          "Method"
+        ],
+        [
+          71,
+          71,
+          "Generic"
+        ]
+      ]
+    },
+    "target_predicted_entities": {
+      "0": [
+        [
+          62,
+          64,
+          "Method"
+        ],
+        [
+          71,
+          71,
+          "Generic"
+        ]
+      ],
+      "1": [
+        [
+          62,
+          64,
+          "Method"
+        ],
+        [
+          71,
+          71,
+          "Generic"
+        ]
+      ],
+      "2": [
+        [
+          62,
+          64,
+          "Method"
+        ],
+        [
+          71,
+          71,
+          "Generic"
+        ]
+      ],
+      "3": [
+        [
+          62,
+          64,
+          "Method"
+        ],
+        [
+          71,
+          71,
+          "Generic"
+        ]
+      ],
+      "4": [
+        [
+          62,
+          64,
+          "Method"
+        ],
+        [
+          71,
+          71,
+          "Generic"
+        ]
+      ]
+    },
+    "sentence_metrics_by_run": {
+      "Traditional": [
+        {
+          "seed": 42,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              71,
+              71,
+              62,
+              64,
+              "EVALUATE-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 43,
+          "TP": 0,
+          "FP": 2,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              71,
+              71,
+              62,
+              63,
+              "EVALUATE-FOR"
+            ],
+            [
+              71,
+              71,
+              62,
+              64,
+              "EVALUATE-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 44,
+          "TP": 0,
+          "FP": 3,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              71,
+              71,
+              62,
+              64,
+              "EVALUATE-FOR"
+            ],
+            [
+              71,
+              71,
+              63,
+              64,
+              "EVALUATE-FOR"
+            ],
+            [
+              71,
+              71,
+              64,
+              64,
+              "EVALUATE-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 45,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              71,
+              71,
+              62,
+              64,
+              "EVALUATE-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 46,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              71,
+              71,
+              62,
+              64,
+              "EVALUATE-FOR"
+            ]
+          ]
+        }
+      ],
+      "PURE": [
+        {
+          "seed": 0,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              62,
+              64,
+              71,
+              71,
+              "USED-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 1,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              62,
+              64,
+              71,
+              71,
+              "USED-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 2,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              62,
+              64,
+              71,
+              71,
+              "USED-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 3,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              62,
+              64,
+              71,
+              71,
+              "USED-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 4,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              62,
+              64,
+              71,
+              71,
+              "USED-FOR"
+            ]
+          ]
+        }
+      ],
+      "PL-Marker": [
+        {
+          "seed": 42,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              62,
+              64,
+              71,
+              71,
+              "USED-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 43,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              62,
+              64,
+              71,
+              71,
+              "USED-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 44,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              62,
+              64,
+              71,
+              71,
+              "USED-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 45,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              62,
+              64,
+              71,
+              71,
+              "USED-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 46,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              62,
+              64,
+              71,
+              71,
+              "USED-FOR"
+            ]
+          ]
+        }
+      ],
+      "HGERE": [
+        {
+          "seed": 42,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              62,
+              64,
+              71,
+              71,
+              "USED-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 43,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              62,
+              64,
+              71,
+              71,
+              "USED-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 44,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              62,
+              64,
+              71,
+              71,
+              "USED-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 45,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              62,
+              64,
+              71,
+              71,
+              "USED-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 46,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              62,
+              64,
+              71,
+              71,
+              "USED-FOR"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "source": "PURE",
+    "target": "PL-Marker",
+    "document": "H01-1049",
+    "sentence_index": 2,
+    "sentence": "We have built and will demonstrate an application of this approach called LCS-Marine .",
+    "event": [
+      [
+        46,
+        46
+      ],
+      [
+        44,
+        44
+      ],
+      "HYPONYM-OF"
+    ],
+    "subject": "LCS-Marine",
+    "object": "approach",
+    "label": "HYPONYM-OF",
+    "category": "wrong_relation_label",
+    "relation_present_runs": {
+      "Traditional": 0,
+      "PURE": 5,
+      "PL-Marker": 0,
+      "HGERE": 3
+    },
+    "gold_entities": [
+      [
+        44,
+        44,
+        "Generic"
+      ],
+      [
+        46,
+        46,
+        "Task"
+      ]
+    ],
+    "gold_relations": [
+      [
+        44,
+        44,
+        46,
+        46,
+        "USED-FOR"
+      ]
+    ],
+    "source_predicted_entities": {
+      "0": [
+        [
+          41,
+          41,
+          "Generic"
+        ],
+        [
+          44,
+          44,
+          "Generic"
+        ],
+        [
+          46,
+          46,
+          "Method"
+        ]
+      ],
+      "1": [
+        [
+          41,
+          41,
+          "Generic"
+        ],
+        [
+          44,
+          44,
+          "Generic"
+        ],
+        [
+          46,
+          46,
+          "Method"
+        ]
+      ],
+      "2": [
+        [
+          44,
+          44,
+          "Generic"
+        ],
+        [
+          46,
+          46,
+          "Method"
+        ]
+      ],
+      "3": [
+        [
+          41,
+          41,
+          "Generic"
+        ],
+        [
+          44,
+          44,
+          "Generic"
+        ],
+        [
+          46,
+          46,
+          "Method"
+        ]
+      ],
+      "4": [
+        [
+          44,
+          44,
+          "Generic"
+        ],
+        [
+          46,
+          46,
+          "Method"
+        ]
+      ]
+    },
+    "target_predicted_entities": {
+      "42": [
+        [
+          44,
+          44,
+          "Generic"
+        ],
+        [
+          46,
+          46,
+          "Method"
+        ]
+      ],
+      "43": [
+        [
+          44,
+          44,
+          "Generic"
+        ],
+        [
+          46,
+          46,
+          "Method"
+        ]
+      ],
+      "44": [
+        [
+          44,
+          44,
+          "Generic"
+        ],
+        [
+          46,
+          46,
+          "Method"
+        ]
+      ],
+      "45": [
+        [
+          44,
+          44,
+          "Generic"
+        ],
+        [
+          46,
+          46,
+          "Method"
+        ]
+      ],
+      "46": [
+        [
+          44,
+          44,
+          "Generic"
+        ],
+        [
+          46,
+          46,
+          "Method"
+        ]
+      ]
+    },
+    "sentence_metrics_by_run": {
+      "Traditional": [
+        {
+          "seed": 42,
+          "TP": 0,
+          "FP": 0,
+          "gold": 1,
+          "predicted_relations": []
+        },
+        {
+          "seed": 43,
+          "TP": 0,
+          "FP": 0,
+          "gold": 1,
+          "predicted_relations": []
+        },
+        {
+          "seed": 44,
+          "TP": 0,
+          "FP": 0,
+          "gold": 1,
+          "predicted_relations": []
+        },
+        {
+          "seed": 45,
+          "TP": 0,
+          "FP": 0,
+          "gold": 1,
+          "predicted_relations": []
+        },
+        {
+          "seed": 46,
+          "TP": 0,
+          "FP": 0,
+          "gold": 1,
+          "predicted_relations": []
+        }
+      ],
+      "PURE": [
+        {
+          "seed": 0,
+          "TP": 0,
+          "FP": 3,
+          "gold": 1,
+          "predicted_relations": [
+            [
+              44,
+              44,
+              41,
+              41,
+              "USED-FOR"
+            ],
+            [
+              46,
+              46,
+              41,
+              41,
+              "HYPONYM-OF"
+            ],
+            [
+              46,
+              46,
+              44,
+              44,
+              "HYPONYM-OF"
+            ]
+          ]
+        },
+        {
+          "seed": 1,
+          "TP": 0,
+          "FP": 3,
+          "gold": 1,
+          "predicted_relations": [
+            [
+              44,
+              44,
+              41,
+              41,
+              "USED-FOR"
+            ],
+            [
+              46,
+              46,
+              41,
+              41,
+              "HYPONYM-OF"
+            ],
+            [
+              46,
+              46,
+              44,
+              44,
+              "HYPONYM-OF"
+            ]
+          ]
+        },
+        {
+          "seed": 2,
+          "TP": 0,
+          "FP": 1,
+          "gold": 1,
+          "predicted_relations": [
+            [
+              46,
+              46,
+              44,
+              44,
+              "HYPONYM-OF"
+            ]
+          ]
+        },
+        {
+          "seed": 3,
+          "TP": 0,
+          "FP": 4,
+          "gold": 1,
+          "predicted_relations": [
+            [
+              41,
+              41,
+              44,
+              44,
+              "EVALUATE-FOR"
+            ],
+            [
+              44,
+              44,
+              41,
+              41,
+              "USED-FOR"
+            ],
+            [
+              46,
+              46,
+              41,
+              41,
+              "HYPONYM-OF"
+            ],
+            [
+              46,
+              46,
+              44,
+              44,
+              "HYPONYM-OF"
+            ]
+          ]
+        },
+        {
+          "seed": 4,
+          "TP": 0,
+          "FP": 1,
+          "gold": 1,
+          "predicted_relations": [
+            [
+              46,
+              46,
+              44,
+              44,
+              "HYPONYM-OF"
+            ]
+          ]
+        }
+      ],
+      "PL-Marker": [
+        {
+          "seed": 42,
+          "TP": 0,
+          "FP": 0,
+          "gold": 1,
+          "predicted_relations": []
+        },
+        {
+          "seed": 43,
+          "TP": 0,
+          "FP": 0,
+          "gold": 1,
+          "predicted_relations": []
+        },
+        {
+          "seed": 44,
+          "TP": 0,
+          "FP": 0,
+          "gold": 1,
+          "predicted_relations": []
+        },
+        {
+          "seed": 45,
+          "TP": 0,
+          "FP": 0,
+          "gold": 1,
+          "predicted_relations": []
+        },
+        {
+          "seed": 46,
+          "TP": 0,
+          "FP": 0,
+          "gold": 1,
+          "predicted_relations": []
+        }
+      ],
+      "HGERE": [
+        {
+          "seed": 42,
+          "TP": 0,
+          "FP": 0,
+          "gold": 1,
+          "predicted_relations": []
+        },
+        {
+          "seed": 43,
+          "TP": 0,
+          "FP": 1,
+          "gold": 1,
+          "predicted_relations": [
+            [
+              46,
+              46,
+              44,
+              44,
+              "HYPONYM-OF"
+            ]
+          ]
+        },
+        {
+          "seed": 44,
+          "TP": 0,
+          "FP": 1,
+          "gold": 1,
+          "predicted_relations": [
+            [
+              46,
+              46,
+              44,
+              44,
+              "HYPONYM-OF"
+            ]
+          ]
+        },
+        {
+          "seed": 45,
+          "TP": 0,
+          "FP": 1,
+          "gold": 1,
+          "predicted_relations": [
+            [
+              46,
+              46,
+              44,
+              44,
+              "HYPONYM-OF"
+            ]
+          ]
+        },
+        {
+          "seed": 46,
+          "TP": 0,
+          "FP": 0,
+          "gold": 1,
+          "predicted_relations": []
+        }
+      ]
+    }
+  },
+  {
+    "source": "PL-Marker",
+    "target": "HGERE",
+    "document": "H05-1095",
+    "sentence_index": 1,
+    "sentence": "A method for producing such phrases from a word-aligned corpora is proposed .",
+    "event": [
+      [
+        28,
+        29
+      ],
+      [
+        25,
+        25
+      ],
+      "USED-FOR"
+    ],
+    "subject": "word-aligned corpora",
+    "object": "phrases",
+    "label": "USED-FOR",
+    "category": "unannotated_pair",
+    "relation_present_runs": {
+      "Traditional": 0,
+      "PURE": 2,
+      "PL-Marker": 5,
+      "HGERE": 0
+    },
+    "gold_entities": [
+      [
+        21,
+        21,
+        "Generic"
+      ],
+      [
+        25,
+        25,
+        "Generic"
+      ],
+      [
+        28,
+        29,
+        "Material"
+      ]
+    ],
+    "gold_relations": [
+      [
+        21,
+        21,
+        25,
+        25,
+        "USED-FOR"
+      ],
+      [
+        28,
+        29,
+        21,
+        21,
+        "EVALUATE-FOR"
+      ]
+    ],
+    "source_predicted_entities": {
+      "42": [
+        [
+          21,
+          21,
+          "Generic"
+        ],
+        [
+          25,
+          25,
+          "Generic"
+        ],
+        [
+          28,
+          29,
+          "Material"
+        ]
+      ],
+      "43": [
+        [
+          21,
+          21,
+          "Generic"
+        ],
+        [
+          25,
+          25,
+          "Generic"
+        ],
+        [
+          28,
+          29,
+          "Material"
+        ]
+      ],
+      "44": [
+        [
+          21,
+          21,
+          "Generic"
+        ],
+        [
+          25,
+          25,
+          "Generic"
+        ],
+        [
+          28,
+          29,
+          "Material"
+        ]
+      ],
+      "45": [
+        [
+          21,
+          21,
+          "Generic"
+        ],
+        [
+          25,
+          25,
+          "Generic"
+        ],
+        [
+          28,
+          29,
+          "Material"
+        ]
+      ],
+      "46": [
+        [
+          21,
+          21,
+          "Generic"
+        ],
+        [
+          25,
+          25,
+          "Generic"
+        ],
+        [
+          28,
+          29,
+          "Material"
+        ]
+      ]
+    },
+    "target_predicted_entities": {
+      "42": [
+        [
+          21,
+          21,
+          "Generic"
+        ],
+        [
+          23,
+          25,
+          "Task"
+        ],
+        [
+          25,
+          25,
+          "Generic"
+        ],
+        [
+          28,
+          29,
+          "Material"
+        ]
+      ],
+      "43": [
+        [
+          21,
+          21,
+          "Generic"
+        ],
+        [
+          25,
+          25,
+          "Generic"
+        ],
+        [
+          28,
+          29,
+          "Material"
+        ]
+      ],
+      "44": [
+        [
+          21,
+          21,
+          "Generic"
+        ],
+        [
+          25,
+          25,
+          "Generic"
+        ],
+        [
+          28,
+          29,
+          "Material"
+        ]
+      ],
+      "45": [
+        [
+          21,
+          21,
+          "Generic"
+        ],
+        [
+          25,
+          25,
+          "Generic"
+        ],
+        [
+          28,
+          29,
+          "Material"
+        ]
+      ],
+      "46": [
+        [
+          21,
+          21,
+          "Generic"
+        ],
+        [
+          25,
+          25,
+          "Generic"
+        ],
+        [
+          28,
+          29,
+          "Material"
+        ]
+      ]
+    },
+    "sentence_metrics_by_run": {
+      "Traditional": [
+        {
+          "seed": 42,
+          "TP": 0,
+          "FP": 2,
+          "gold": 2,
+          "predicted_relations": [
+            [
+              21,
+              21,
+              23,
+              25,
+              "USED-FOR"
+            ],
+            [
+              28,
+              29,
+              23,
+              25,
+              "USED-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 43,
+          "TP": 0,
+          "FP": 0,
+          "gold": 2,
+          "predicted_relations": []
+        },
+        {
+          "seed": 44,
+          "TP": 0,
+          "FP": 2,
+          "gold": 2,
+          "predicted_relations": [
+            [
+              21,
+              21,
+              23,
+              25,
+              "USED-FOR"
+            ],
+            [
+              28,
+              29,
+              23,
+              25,
+              "USED-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 45,
+          "TP": 0,
+          "FP": 2,
+          "gold": 2,
+          "predicted_relations": [
+            [
+              21,
+              21,
+              23,
+              25,
+              "USED-FOR"
+            ],
+            [
+              28,
+              29,
+              23,
+              25,
+              "USED-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 46,
+          "TP": 0,
+          "FP": 0,
+          "gold": 2,
+          "predicted_relations": []
+        }
+      ],
+      "PURE": [
+        {
+          "seed": 0,
+          "TP": 1,
+          "FP": 2,
+          "gold": 2,
+          "predicted_relations": [
+            [
+              21,
+              21,
+              25,
+              25,
+              "USED-FOR"
+            ],
+            [
+              28,
+              29,
+              21,
+              21,
+              "USED-FOR"
+            ],
+            [
+              28,
+              29,
+              25,
+              25,
+              "USED-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 1,
+          "TP": 1,
+          "FP": 2,
+          "gold": 2,
+          "predicted_relations": [
+            [
+              21,
+              21,
+              25,
+              25,
+              "USED-FOR"
+            ],
+            [
+              28,
+              29,
+              21,
+              21,
+              "USED-FOR"
+            ],
+            [
+              28,
+              29,
+              25,
+              25,
+              "USED-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 2,
+          "TP": 1,
+          "FP": 1,
+          "gold": 2,
+          "predicted_relations": [
+            [
+              21,
+              21,
+              25,
+              25,
+              "USED-FOR"
+            ],
+            [
+              28,
+              29,
+              21,
+              21,
+              "USED-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 3,
+          "TP": 1,
+          "FP": 1,
+          "gold": 2,
+          "predicted_relations": [
+            [
+              21,
+              21,
+              25,
+              25,
+              "USED-FOR"
+            ],
+            [
+              28,
+              29,
+              21,
+              21,
+              "USED-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 4,
+          "TP": 1,
+          "FP": 1,
+          "gold": 2,
+          "predicted_relations": [
+            [
+              21,
+              21,
+              25,
+              25,
+              "USED-FOR"
+            ],
+            [
+              28,
+              29,
+              21,
+              21,
+              "USED-FOR"
+            ]
+          ]
+        }
+      ],
+      "PL-Marker": [
+        {
+          "seed": 42,
+          "TP": 1,
+          "FP": 2,
+          "gold": 2,
+          "predicted_relations": [
+            [
+              21,
+              21,
+              25,
+              25,
+              "USED-FOR"
+            ],
+            [
+              28,
+              29,
+              21,
+              21,
+              "USED-FOR"
+            ],
+            [
+              28,
+              29,
+              25,
+              25,
+              "USED-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 43,
+          "TP": 1,
+          "FP": 2,
+          "gold": 2,
+          "predicted_relations": [
+            [
+              21,
+              21,
+              25,
+              25,
+              "USED-FOR"
+            ],
+            [
+              28,
+              29,
+              21,
+              21,
+              "USED-FOR"
+            ],
+            [
+              28,
+              29,
+              25,
+              25,
+              "USED-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 44,
+          "TP": 1,
+          "FP": 2,
+          "gold": 2,
+          "predicted_relations": [
+            [
+              21,
+              21,
+              25,
+              25,
+              "USED-FOR"
+            ],
+            [
+              28,
+              29,
+              21,
+              21,
+              "USED-FOR"
+            ],
+            [
+              28,
+              29,
+              25,
+              25,
+              "USED-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 45,
+          "TP": 1,
+          "FP": 2,
+          "gold": 2,
+          "predicted_relations": [
+            [
+              21,
+              21,
+              25,
+              25,
+              "USED-FOR"
+            ],
+            [
+              28,
+              29,
+              21,
+              21,
+              "USED-FOR"
+            ],
+            [
+              28,
+              29,
+              25,
+              25,
+              "USED-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 46,
+          "TP": 1,
+          "FP": 2,
+          "gold": 2,
+          "predicted_relations": [
+            [
+              21,
+              21,
+              25,
+              25,
+              "USED-FOR"
+            ],
+            [
+              28,
+              29,
+              21,
+              21,
+              "USED-FOR"
+            ],
+            [
+              28,
+              29,
+              25,
+              25,
+              "USED-FOR"
+            ]
+          ]
+        }
+      ],
+      "HGERE": [
+        {
+          "seed": 42,
+          "TP": 1,
+          "FP": 1,
+          "gold": 2,
+          "predicted_relations": [
+            [
+              21,
+              21,
+              25,
+              25,
+              "USED-FOR"
+            ],
+            [
+              28,
+              29,
+              21,
+              21,
+              "USED-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 43,
+          "TP": 1,
+          "FP": 1,
+          "gold": 2,
+          "predicted_relations": [
+            [
+              21,
+              21,
+              25,
+              25,
+              "USED-FOR"
+            ],
+            [
+              28,
+              29,
+              21,
+              21,
+              "USED-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 44,
+          "TP": 1,
+          "FP": 1,
+          "gold": 2,
+          "predicted_relations": [
+            [
+              21,
+              21,
+              25,
+              25,
+              "USED-FOR"
+            ],
+            [
+              28,
+              29,
+              21,
+              21,
+              "USED-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 45,
+          "TP": 1,
+          "FP": 1,
+          "gold": 2,
+          "predicted_relations": [
+            [
+              21,
+              21,
+              25,
+              25,
+              "USED-FOR"
+            ],
+            [
+              28,
+              29,
+              21,
+              21,
+              "USED-FOR"
+            ]
+          ]
+        },
+        {
+          "seed": 46,
+          "TP": 1,
+          "FP": 1,
+          "gold": 2,
+          "predicted_relations": [
+            [
+              21,
+              21,
+              25,
+              25,
+              "USED-FOR"
+            ],
+            [
+              28,
+              29,
+              21,
+              21,
+              "USED-FOR"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "source": "PL-Marker",
+    "target": "HGERE",
+    "document": "E93-1066",
+    "sentence_index": 4,
+    "sentence": "Turkish has finite-state but nevertheless rather complex morphotactics .",
+    "event": [
+      [
+        97,
+        97
+      ],
+      [
+        90,
+        90
+      ],
+      "FEATURE-OF"
+    ],
+    "subject": "morphotactics",
+    "object": "Turkish",
+    "label": "FEATURE-OF",
+    "category": "nongold_endpoint",
+    "relation_present_runs": {
+      "Traditional": 0,
+      "PURE": 1,
+      "PL-Marker": 5,
+      "HGERE": 0
+    },
+    "gold_entities": [
+      [
+        90,
+        90,
+        "Material"
+      ],
+      [
+        92,
+        92,
+        "OtherScientificTerm"
+      ]
+    ],
+    "gold_relations": [],
+    "source_predicted_entities": {
+      "42": [
+        [
+          90,
+          90,
+          "OtherScientificTerm"
+        ],
+        [
+          97,
+          97,
+          "OtherScientificTerm"
+        ]
+      ],
+      "43": [
+        [
+          90,
+          90,
+          "Material"
+        ],
+        [
+          97,
+          97,
+          "OtherScientificTerm"
+        ]
+      ],
+      "44": [
+        [
+          90,
+          90,
+          "Material"
+        ],
+        [
+          97,
+          97,
+          "OtherScientificTerm"
+        ]
+      ],
+      "45": [
+        [
+          90,
+          90,
+          "Material"
+        ],
+        [
+          97,
+          97,
+          "OtherScientificTerm"
+        ]
+      ],
+      "46": [
+        [
+          90,
+          90,
+          "Material"
+        ],
+        [
+          97,
+          97,
+          "OtherScientificTerm"
+        ]
+      ]
+    },
+    "target_predicted_entities": {
+      "42": [
+        [
+          90,
+          90,
+          "OtherScientificTerm"
+        ],
+        [
+          92,
+          97,
+          "OtherScientificTerm"
+        ]
+      ],
+      "43": [
+        [
+          90,
+          90,
+          "Material"
+        ],
+        [
+          92,
+          92,
+          "OtherScientificTerm"
+        ]
+      ],
+      "44": [
+        [
+          90,
+          90,
+          "OtherScientificTerm"
+        ],
+        [
+          92,
+          92,
+          "OtherScientificTerm"
+        ],
+        [
+          92,
+          97,
+          "OtherScientificTerm"
+        ]
+      ],
+      "45": [
+        [
+          90,
+          90,
+          "Material"
+        ]
+      ],
+      "46": [
+        [
+          90,
+          90,
+          "Material"
+        ],
+        [
+          92,
+          97,
+          "OtherScientificTerm"
+        ]
+      ]
+    },
+    "sentence_metrics_by_run": {
+      "Traditional": [
+        {
+          "seed": 42,
+          "TP": 0,
+          "FP": 0,
+          "gold": 0,
+          "predicted_relations": []
+        },
+        {
+          "seed": 43,
+          "TP": 0,
+          "FP": 0,
+          "gold": 0,
+          "predicted_relations": []
+        },
+        {
+          "seed": 44,
+          "TP": 0,
+          "FP": 0,
+          "gold": 0,
+          "predicted_relations": []
+        },
+        {
+          "seed": 45,
+          "TP": 0,
+          "FP": 0,
+          "gold": 0,
+          "predicted_relations": []
+        },
+        {
+          "seed": 46,
+          "TP": 0,
+          "FP": 0,
+          "gold": 0,
+          "predicted_relations": []
+        }
+      ],
+      "PURE": [
+        {
+          "seed": 0,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              92,
+              97,
+              90,
+              90,
+              "FEATURE-OF"
+            ]
+          ]
+        },
+        {
+          "seed": 1,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              92,
+              97,
+              90,
+              90,
+              "FEATURE-OF"
+            ]
+          ]
+        },
+        {
+          "seed": 2,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              92,
+              97,
+              90,
+              90,
+              "FEATURE-OF"
+            ]
+          ]
+        },
+        {
+          "seed": 3,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              97,
+              97,
+              90,
+              90,
+              "FEATURE-OF"
+            ]
+          ]
+        },
+        {
+          "seed": 4,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              92,
+              97,
+              90,
+              90,
+              "FEATURE-OF"
+            ]
+          ]
+        }
+      ],
+      "PL-Marker": [
+        {
+          "seed": 42,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              97,
+              97,
+              90,
+              90,
+              "FEATURE-OF"
+            ]
+          ]
+        },
+        {
+          "seed": 43,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              97,
+              97,
+              90,
+              90,
+              "FEATURE-OF"
+            ]
+          ]
+        },
+        {
+          "seed": 44,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              97,
+              97,
+              90,
+              90,
+              "FEATURE-OF"
+            ]
+          ]
+        },
+        {
+          "seed": 45,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              97,
+              97,
+              90,
+              90,
+              "FEATURE-OF"
+            ]
+          ]
+        },
+        {
+          "seed": 46,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              97,
+              97,
+              90,
+              90,
+              "FEATURE-OF"
+            ]
+          ]
+        }
+      ],
+      "HGERE": [
+        {
+          "seed": 42,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              92,
+              97,
+              90,
+              90,
+              "FEATURE-OF"
+            ]
+          ]
+        },
+        {
+          "seed": 43,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              92,
+              92,
+              90,
+              90,
+              "FEATURE-OF"
+            ]
+          ]
+        },
+        {
+          "seed": 44,
+          "TP": 0,
+          "FP": 2,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              92,
+              92,
+              90,
+              90,
+              "FEATURE-OF"
+            ],
+            [
+              92,
+              97,
+              90,
+              90,
+              "FEATURE-OF"
+            ]
+          ]
+        },
+        {
+          "seed": 45,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              92,
+              97,
+              90,
+              90,
+              "FEATURE-OF"
+            ]
+          ]
+        },
+        {
+          "seed": 46,
+          "TP": 0,
+          "FP": 1,
+          "gold": 0,
+          "predicted_relations": [
+            [
+              92,
+              97,
+              90,
+              90,
+              "FEATURE-OF"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,385 @@
+\chaptertitle{Các phương pháp trích xuất thực thể và quan hệ}
+
+\subsection{Phát biểu bài toán và ký hiệu}
+
+Trích xuất thực thể và quan hệ gồm nhận diện ranh giới, loại thực thể (NER) và quan hệ ngữ nghĩa giữa các thực thể (RE). Báo cáo biểu diễn thực thể bằng một \emph{span} token liên tiếp, cho phép giữ cả các thực thể lồng nhau. Với câu đích \(X=(x_1,\ldots,x_n)\), span \(s_i=(a_i,b_i)\) có độ dài \(b_i-a_i+1\). Giới hạn độ dài \(L\) xác định tập ứng viên
+\[
+\begin{aligned}
+\mathcal S_L(X)=\{(a,b)\mid 1\leq a\leq b\leq n,\ b-a+1\leq L\},
+\\
+|\mathcal S_L(X)|=\sum_{\ell=1}^{\min(L,n)}(n-\ell+1).
+\end{aligned}
+\]
+
+Gọi \(\mathcal E\), \(\mathcal R\) lần lượt là tập loại thực thể và quan hệ; \(\epsilon\) là lớp âm. Hai nhiệm vụ dự đoán
+\[
+y_e(s_i)\in\mathcal E\cup\{\epsilon\},\qquad
+y_r(s_i,s_j)\in\mathcal R\cup\{\epsilon\},\quad i\neq j.
+\]
+Với quan hệ có hướng, hai span lần lượt đóng vai trò subject và object. COMPARE và CONJUNCTION của SciERC là quan hệ đối xứng. Mã hóa hướng trong mô hình và cách đếm sự kiện của scorer là hai vấn đề riêng, được đối chiếu trong phần thực nghiệm.
+
+Dù encoder có thể đọc ngữ cảnh lân cận, báo cáo chỉ xét thực thể và quan hệ trong câu đích. Ba pipeline chốt thực thể trước RE; HGERE giữ tập span có độ phủ cao để dự đoán đồng thời hai nhiệm vụ.
+
+Ký hiệu \([\mathbf u;\mathbf v]\) biểu thị phép nối vector, \(\odot\) là tích từng phần tử, \(\operatorname{FFN}\) là mạng truyền thẳng và \(\operatorname{Enc}\) là encoder ngữ cảnh. Marker đánh dấu span, packing ghép nhiều ứng viên trong một đầu vào, còn pruner lọc ứng viên trước pha sau. Cấu hình thực chạy và cách chọn checkpoint được trình bày riêng ở chương thực nghiệm.
+
+\subsection{Phương pháp truyền thống dựa trên đặc trưng}
+
+\subsubsection{Kiến trúc và xây dựng mẫu}
+
+Baseline do nhóm cài đặt gồm Maximum Entropy cho NER và SVM tuyến tính cho RE, tham khảo hướng trích xuất quan hệ dựa trên đặc trưng~\cite{kambhatla,zhou}. Hai bộ phân loại học độc lập từ vector đặc trưng rời rạc. NER sinh và phân loại span; RE tạo cặp từ các thực thể được chấp nhận rồi dự đoán nhãn cùng hướng quan hệ.
+
+Giới hạn span bằng độ dài thực thể lớn nhất của train. Span trùng ranh giới gold nhận loại tương ứng; các span còn lại nhận \(\epsilon\). Để giảm mất cân bằng, hệ thống giữ mọi span dương và lấy mẫu ngẫu nhiên không hoàn lại các span âm. Với \(p\) span dương trong câu, số mẫu âm được giới hạn bởi
+\[
+N_{\mathrm{neg}}\leq\rho\max(1,p),
+\]
+trong đó \(\rho\) là tỷ lệ thực nghiệm. Quy tắc này vẫn giữ mẫu âm từ câu không có thực thể. Dev và test được xét trên toàn bộ ứng viên trong giới hạn độ dài, không lấy mẫu âm.
+
+\subsubsection{Đặc trưng và phân loại NER}
+
+Vector NER \(\phi_e(X,s)\) kết hợp nội dung span với ngữ cảnh cục bộ: token biên, toàn cụm, chỉ báo từng từ, prefix/suffix, hình dạng chữ, độ rộng và hai token mỗi phía. Từ vựng được chuyển về chữ thường và chuẩn hóa ký hiệu ngoặc, còn hình dạng chữ giữ tín hiệu viết hoa và chữ số. DictVectorizer học từ điển trên train sau lấy mẫu rồi dùng cố định cho dev/test.
+
+Đặc trưng hình dạng thay chữ hoa, chữ thường và chữ số bằng các ký hiệu tương ứng rồi nén ký tự lặp; chỉ báo từ ghi nhận sự xuất hiện thay vì tần suất. Nhờ đó, mô hình có thể chia sẻ trọng số giữa những cụm có hình thức tương tự, nhưng chỉ sử dụng các chiều đặc trưng đã học từ train.
+
+Maximum Entropy tương ứng hồi quy logistic đa lớp với xác suất
+\[
+p_e(c\mid X,s)=
+\frac{\exp(\mathbf w_c^\top\phi_e(X,s)+b_c)}
+{\sum_{c'}\exp(\mathbf w_{c'}^\top\phi_e(X,s)+b_{c'})},
+\quad c\in\mathcal E\cup\{\epsilon\}.
+\]
+Mô hình tối thiểu hóa negative log-likelihood có điều chuẩn L2 bằng L-BFGS; \(C\) là nghịch đảo mức điều chuẩn. Khi giải mã, hệ thống chọn loại tốt nhất trong các lớp thực thể rồi áp ngưỡng:
+\[
+\hat c(s)=\arg\max_{c\in\mathcal E}p_e(c\mid X,s),\qquad
+s\text{ được giữ nếu }p_e(\hat c(s)\mid X,s)\geq\tau.
+\]
+Ngưỡng \(\tau\) được chọn trên dev. Quy tắc này khác argmax trên cả lớp âm: span được xét theo xác suất của loại thực thể tốt nhất. Các span chồng lấn có thể cùng được giữ, nhưng mỗi ranh giới chỉ nhận một loại.
+
+\subsubsection{Biểu diễn cặp, hướng và phân loại quan hệ}
+
+RE tạo một mẫu cho mỗi cặp span theo thứ tự vị trí, tương ứng \(k(k-1)/2\) mẫu. Hướng được mã hóa trong nhãn: \(r\) nếu subject đứng trước, \(r^{-1}\) với hậu tố \texttt{\_\_REVERSE} nếu đứng sau; nhãn đối xứng giữ nguyên. SciERC có 13 lớp nội bộ gồm lớp âm, bảy nhãn gốc và năm nhãn đảo. Khi giải mã, nhãn đảo được trả về nhãn gốc kèm đổi đầu mút.
+
+Vector \(\phi_r(X,s_a,s_b)\) kết hợp loại và nội dung hai thực thể với độ rộng, khoảng cách, cấu trúc chồng lấn và ngữ cảnh. Phần giữa hai span được biểu diễn bằng token, bag-of-words, bigram và toàn cụm nếu ngắn; mỗi span còn có một token ngữ cảnh mỗi phía. Khi chồng lấn, phần giữa để rỗng và dùng chỉ báo cấu trúc. Loại thực thể lấy từ gold khi train và từ NER khi suy luận, tạo đường lan truyền lỗi sang RE.
+
+Để học quan hệ, hệ thống xây dựng một từ điển đặc trưng riêng từ toàn bộ cặp thực thể gold của train, không lấy mẫu âm ở pha RE. LinearSVC sau đó học các bộ phân loại one-vs-rest bằng squared hinge loss với điều chuẩn L2. Ngoài điểm lớp do mô hình sinh ra, quyết định giải mã còn được điều chỉnh bằng một độ lệch cho lớp âm:
+\[
+f_c=\mathbf v_c^\top\phi_r(X,s_a,s_b)+d_c,
+\qquad
+\widetilde f_c=f_c+\delta\,\mathbf 1[c=\epsilon].
+\]
+Đây là điểm phân loại, không phải xác suất đã hiệu chỉnh. Margin \(\delta>0\) ưu tiên lớp âm, còn \(\delta<0\) tăng xu hướng dự đoán quan hệ. Hệ thống lấy argmax và bỏ kết quả \(\epsilon\).
+
+\subsubsection{Huấn luyện và suy luận}
+
+Cấu hình được chọn tuần tự: NER theo entity micro-F1 trên dev, sau đó RE theo pipeline Rel+ trên thực thể dev do NER đã chọn dự đoán. Hai mô hình cùng các từ điển đặc trưng được lưu riêng bằng scikit-learn. Pipeline test thực hiện sinh span, NER, tạo cặp và RE; đánh giá RE với span/type gold được lưu riêng để khảo sát ảnh hưởng của đầu vào thực thể.
+
+Hai tham số giải mã điều khiển hai bước khác nhau: \(\tau\) chọn span chuyển sang RE, còn \(\delta\) điều chỉnh quyết định trên các cặp đã có. NER được cố định trước khi chọn RE; khi đồng điểm, hệ thống giữ cấu hình được khảo sát trước và không huấn luyện lại trên train+dev.
+
+Với đặc trưng thủ công, baseline tận dụng các dấu hiệu từ vựng và hình thức lặp lại. Cách diễn đạt mới chỉ được nhận diện thông qua những đặc trưng còn chia sẻ với train; các bộ phân loại tuyến tính cũng chưa trao đổi thông tin giữa hai nhiệm vụ.
+
+\subsection{PURE: trích xuất theo pipeline với biểu diễn riêng cho từng nhiệm vụ}
+
+\subsubsection{Động cơ và kiến trúc}
+
+PURE của Zhong và Chen (2021) dùng hai encoder tiền huấn luyện độc lập cho NER và RE~\cite{pure}. NER cần nhận diện span và loại, còn RE cần tập trung vào ngữ cảnh liên kết một cặp cụ thể; tách encoder cho phép mỗi nhiệm vụ học biểu diễn phù hợp. Trên SciERC, hai pha dùng SciBERT và được cập nhật bằng hàm mất mát riêng.
+
+Mỗi pha mở rộng câu đích bằng ngữ cảnh hai phía tới cửa sổ mục tiêu, nhưng chỉ sinh ứng viên trong câu đích. Hai cửa sổ có thể khác nhau theo nhu cầu của nhiệm vụ.
+
+\subsubsection{Nhận dạng thực thể dựa trên span}
+
+Encoder NER mã hóa chuỗi mở rộng \(\widetilde X\). Sau khi ánh xạ chỉ số token câu đích sang chuỗi mã hóa, vector span kết hợp hai biên và embedding độ rộng:
+\[
+\begin{aligned}
+\mathbf H^e&=\operatorname{Enc}_e(\widetilde X),\\
+\mathbf u_i^e&=[\mathbf h_{a_i}^e;\mathbf h_{b_i}^e;
+\boldsymbol\phi(b_i-a_i+1)],
+\end{aligned}
+\]
+\[
+p_e(c\mid X,s_i)=\operatorname{softmax}
+\bigl(\mathbf W_e\operatorname{FFN}(\mathbf u_i^e)+\mathbf b_e\bigr)_c.
+\]
+Hai biên cung cấp ngữ cảnh còn embedding độ rộng mô tả độ dài; FFN của tác giả có hai tầng với ReLU. Argmax trên \(\mathcal E\cup\{\epsilon\}\) quyết định đầu ra; span mang lớp âm bị loại. Phân loại từng span tránh ràng buộc BIO phẳng và cho phép lồng nhau, nhưng thực thể dài hơn \(L\) vẫn nằm ngoài không gian tìm kiếm.
+
+\subsubsection{Typed solid markers và biểu diễn cặp}
+
+PURE Full tạo một đầu vào riêng cho mỗi cặp có thứ tự \((s_i,s_j)\). Bốn \emph{solid markers} được chèn trực tiếp quanh hai span: \(\langle S:e_i\rangle,\langle/S:e_i\rangle\) cho subject và \(\langle O:e_j\rangle,\langle/O:e_j\rangle\) cho object. Vai trò do cặp đang xét xác định, không phụ thuộc span nào xuất hiện trước. Marker đồng thời mang type của thực thể.
+
+Với chuỗi đã đánh dấu \(\widehat X_{ij}\), vector cặp lấy từ hai marker bắt đầu:
+\[
+\begin{aligned}
+\widehat{\mathbf H}_{ij}&=\operatorname{Enc}_r(\widehat X_{ij}),\\
+\mathbf u_{ij}^r&=
+[\widehat{\mathbf h}_{\langle S:e_i\rangle};
+ \widehat{\mathbf h}_{\langle O:e_j\rangle}],
+\end{aligned}
+\]
+\[
+p_r(c\mid X,s_i,s_j)=
+\operatorname{softmax}(\mathbf W_r\mathbf u_{ij}^r+\mathbf b_r)_c.
+\]
+Marker mang loại thực thể tham gia ngay từ quá trình mã hóa, nên biểu diễn ngữ cảnh phụ thuộc cả cặp đang xét lẫn loại hai đầu mút. Cơ chế early fusion này giúp RE khai thác thông tin loại, đồng thời có thể tiếp nhận lỗi NER. Vector cặp được chuẩn hóa và áp dụng dropout trước khi phân loại; hai marker kết thúc vẫn tham gia mã hóa dù không được lấy trực tiếp làm vector đầu ra.
+
+\subsubsection{Huấn luyện độc lập và chi phí của Full}
+
+Gọi \(\mathcal S^G(X)\) là tập thực thể gold. Hai pha tối ưu cross-entropy riêng:
+\[
+\mathcal L_e=-\sum_X\sum_{s_i\in\mathcal S_L(X)}
+\log p_e(y_e^*(s_i)\mid X,s_i),
+\]
+\[
+\mathcal L_r=-\sum_X
+\sum_{\substack{s_i,s_j\in\mathcal S^G(X)\\i\neq j}}
+\log p_r(y_r^*(s_i,s_j)\mid X,s_i,s_j).
+\]
+NER học trên toàn bộ span trong giới hạn, còn RE học các cặp thực thể gold và gán lớp âm cho cặp không có quan hệ. Khi suy luận, RE nhận span và loại do NER dự đoán; nó không cập nhật NER hay khôi phục thực thể đã bị loại. Vì vậy, kết quả RE với thực thể gold và kết quả pipeline phản ánh hai điều kiện đầu vào khác nhau.
+
+Với \(k\) thực thể, PURE Full phải mã hóa lại ngữ cảnh cho từng cặp trong \(k(k-1)\) cặp có thứ tự. Biến thể PURE Approx dùng vị trí và attention mask riêng cho marker để tái sử dụng biểu diễn văn bản khi ghép nhiều cặp lúc suy luận. Biến thể này cần được huấn luyện tương ứng; báo cáo tái lập PURE Full.
+
+\subsubsection{Bằng chứng cho các lựa chọn thiết kế}
+
+Các ablation dưới đây thuộc nghiên cứu gốc PURE, tách khỏi kết quả tái lập. Bảng 4 của tác giả~\cite{pure} trên dev SciERC cho thấy Rel F1 (\%) với text features, markers và typed markers lần lượt là 61,7/68,2/69,1 khi nhận thực thể gold, và 45,3/49,1/49,7 khi nhận thực thể dự đoán. Kết quả hỗ trợ biểu diễn bằng marker và type, đồng thời cho thấy ảnh hưởng đáng kể của đầu vào thực thể.
+
+Bảng 5 của tác giả~\cite{pure} trên dev ACE05 so sánh hai encoder riêng với encoder chung: NER/Rel F1 là 88,8/64,8 so với 87,7/64,4. Đây là bằng chứng cho thiết kế riêng của PURE trong điều kiện khảo sát, không phải kết luận chung về mọi kiến trúc joint. Bảng 6 của tác giả~\cite{pure} trên dev SciERC còn ghi nhận RE train bằng thực thể gold đạt Rel F1 49,7\%, so với 48,1\% khi dùng thực thể dự đoán từ 10-way jackknifing; giữ top \(0,4n\) span cùng typed markers đạt 50,2\%. Giảm chênh lệch đầu vào train--inference bằng jackknifing vì vậy chưa cải thiện kết quả trong đối chứng này.
+
+\subsection{PL-Marker: biểu diễn span bằng packed levitated markers}
+
+\subsubsection{Nguyên tắc thiết kế và attention mask}
+
+PL-Marker của Ye và cộng sự (2022) dùng packing trong cả train và inference để giảm mã hóa lặp, đồng thời giữ khả năng nhấn mạnh thực thể~\cite{plmarker}. NER nhóm các span lân cận; RE nhóm nhiều object theo một subject. Hai mô hình vẫn học riêng.
+
+Một span \(s_i=(a_i,b_i)\) được gắn hai \emph{levitated markers} nối cuối đầu vào với position IDs của token biên:
+\[
+\operatorname{pos}(m_i^{\mathrm{st}})=\operatorname{pos}(x_{a_i}),\qquad
+\operatorname{pos}(m_i^{\mathrm{ed}})=\operatorname{pos}(x_{b_i}).
+\]
+Marker có trạng thái ẩn riêng nhưng dùng position ID của token biên, nhờ đó gắn với span mà không dịch chuyển vị trí văn bản. Attention mask cho token văn bản chỉ truy cập khối văn bản; mỗi levitated marker truy cập khối này và marker cùng cặp, không truy cập marker của span khác. Solid marker thuộc chuỗi chính nên cũng nằm trong khối văn bản. Cơ chế này giữ liên kết hai biên mà không phụ thuộc thứ tự nối các cặp marker.
+
+\subsubsection{Neighborhood-oriented packing cho NER}
+
+Các span trong \(\mathcal S_L(X)\) được sắp theo vị trí bắt đầu rồi kết thúc và chia thành nhóm không quá \(G\). Cách này có xu hướng giữ các span gần nhau, đặc biệt chung biên đầu, trong cùng đầu vào. Mỗi nhóm nối hai marker cho từng span vào một bản sao của text mở rộng.
+
+Trong bản cài đặt SciBERT được tái lập, biểu diễn NER nối hai marker states với hai token biên:
+\[
+\mathbf u_i^e=[\mathbf h(m_i^{\mathrm{st}});
+\mathbf h(m_i^{\mathrm{ed}});\mathbf h(x_{a_i});\mathbf h(x_{b_i})].
+\]
+Lớp tuyến tính và softmax nhận vector \(4H\) chiều để dự đoán loại hoặc \(\epsilon\), với padding được bỏ qua trong cross-entropy. Token biên cung cấp ngữ cảnh tại ranh giới, còn marker tạo biểu diễn gắn với ứng viên. Chia nhóm giữ các span lân cận trong cùng đầu vào và giới hạn số marker, nhưng mọi span vẫn được phân loại; câu nhiều ứng viên có thể cần nhiều chuỗi mã hóa.
+
+\subsubsection{Subject-oriented packing cho RE}
+
+Với mỗi subject \(s_i\), mô hình chèn hai solid markers \([S],[/S]\) quanh span này và nối các cặp levitated markers \([O_j],[/O_j]\) cho nhiều object \(s_j\). Nếu quá số object cho phép, tập object được chia nhóm cùng subject. Hai biểu diễn vai trò và logits có dạng
+\[
+\mathbf u_i^s=[\mathbf h([S]);\mathbf h([/S])],\qquad
+\mathbf u_j^o=[\mathbf h([O_j]);\mathbf h([/O_j])],
+\]
+\[
+\mathbf z_{ij}=(\mathbf W_s\mathbf u_i^s+\mathbf b_s)
++(\mathbf W_o\mathbf u_j^o+\mathbf b_o).
+\]
+Hai nhánh tương đương phân loại tuyến tính trên vector nối subject--object. Solid marker nhấn mạnh subject trong quá trình mã hóa, còn levitated marker biểu diễn nhiều object trên cùng ngữ cảnh. Nhờ vậy, các cặp chung subject chia sẻ một lần mã hóa dù số quyết định vẫn là \(k(k-1)\). Khi đảo vai trò, mô hình có thêm một góc nhìn về cùng quan hệ.
+
+\subsubsection{Nhãn nghịch, loss và giải mã}
+
+Với quan hệ có hướng \(r(s_i,s_j)\), cặp đảo được gán \(r^{-1}\). Lớp âm và nhãn đối xứng giữ nguyên, tạo 13 lớp nội bộ trên SciERC. Gọi \(\iota(c)\) là ánh xạ sang nhãn nghịch. Với cấu hình log-softmax, suy luận đưa hai hướng về cùng hệ nhãn rồi cộng điểm:
+\[
+\bar z_{ij}(c)=\log p(c\mid s_i,s_j)
++\log p(\iota(c)\mid s_j,s_i).
+\]
+Mô hình chọn nhãn có tổng điểm lớn nhất rồi khôi phục nhãn gốc và hướng đầu mút. Phép cộng tận dụng hai lần mã hóa khi mỗi thực thể lần lượt làm subject; nhãn nghịch vì vậy biểu diễn hướng đảo của cùng sự kiện, không biến quan hệ có hướng thành đối xứng.
+
+RE còn dự đoán type object từ hai levitated marker states. Hàm mục tiêu là
+\[
+\mathcal L_{\mathrm{RE}}=\mathcal L_{\mathrm{rel}}+\mathcal L_{\mathrm{type}},
+\]
+với hai thành phần cross-entropy. Loss phụ giám sát biểu diễn RE, không cập nhật mô hình NER riêng. RE train trên thực thể gold; pipeline test nhận thực thể NER dự đoán. Trên SciERC, cấu hình cuối giữ type NER bằng \texttt{use\_ner\_results}. Bảng 9 của tác giả~\cite{plmarker} ghi nhận ghi đè type bằng dự đoán RE làm NER F1 giảm từ 69,9 xuống 69,5 và Rel+ từ 41,6 xuống 40,7\%; auxiliary type loss vẫn được giữ khi train.
+
+\subsubsection{Bằng chứng thực nghiệm và đánh đổi}
+
+Tác giả đối chiếu token concatenation, random packing và neighborhood packing cho NER. Với RE, Bảng 7 của tác giả~\cite{plmarker} báo cáo các ablation sau trên test SciERC; đây là kết quả công bố.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\small
+\tabletitle{Ablation RE của PL-Marker trên SciERC test, Rel F1 (\%)}\label{tab:legacy-3-3}
+\begin{tabularx}{\linewidth}{YYY}\toprule
+Cấu hình & Gold entities & End-to-end\\
+PL-Marker đầy đủ & 72,5 & 53,2\\
+Không solid marker & 68,7 & 50,6\\
+Không inverse relation & 71,6 & 52,7\\
+Không entity type loss & 72,3 & 53,2\\
+Typed marker đầu vào & 72,1 & 53,0\\
+\bottomrule\end{tabularx}
+\end{minipage}\par\medskip
+
+Dùng levitated marker cho cả hai vai trò làm giảm Rel F1 so với thiết kế kết hợp. Đối chứng bỏ inverse đồng thời đổi giám sát chiều ngược sang lớp âm và giải mã một chiều, làm giảm 0,5 điểm Rel F1 ở điều kiện end-to-end. Bỏ loss loại thực thể không đổi điểm ở mức làm tròn công bố. Những kết quả này giải thích lựa chọn thiết kế trong đúng điều kiện khảo sát.
+
+Tác giả còn so sánh RE với cùng thực thể do PURE dự đoán để kiểm soát khác biệt đầu vào NER. Báo cáo sử dụng cách cố định đầu vào này khi phân tích tốc độ ở chương so sánh.
+
+\subsection{HGERE: trích xuất joint với span pruning và hypergraph neural networks}
+
+\subsubsection{Động cơ và kiến trúc tổng thể}
+
+HGERE của Yan và cộng sự (2023) giữ tập span có recall cao rồi dự đoán đồng thời thực thể và quan hệ~\cite{hgere}. Việc trì hoãn quyết định loại giúp các span chưa chắc chắn tiếp tục được xét cùng bằng chứng quan hệ. Pruner được học độc lập; pha joint kế thừa mô-đun RE của PL-Marker làm backbone và dùng mạng neural siêu đồ thị (HGNN) cập nhật biểu diễn trước khi phân loại.
+
+\subsubsection{Span pruning và hàm mục tiêu}
+
+Pruner dùng neighborhood packing, nhưng chỉ học \(y_p(s_i)\in\{0,1\}\) về sự tồn tại của thực thể. Hai vector biên kết hợp token với levitated marker rồi qua phép biaffine:
+\[
+\begin{aligned}
+\mathbf q_i^{\mathrm{st}}&=\operatorname{FFN}_{\mathrm{st}}
+([\mathbf h(x_{a_i});\mathbf h(m_i^{\mathrm{st}})]),\\
+\mathbf q_i^{\mathrm{ed}}&=\operatorname{FFN}_{\mathrm{ed}}
+([\mathbf h(x_{b_i});\mathbf h(m_i^{\mathrm{ed}})]),
+\end{aligned}
+\]
+\[
+\mathbf h_i^{\mathrm{biaf}}=[\mathbf q_i^{\mathrm{st}};1]^\top
+\mathbf W_p[\mathbf q_i^{\mathrm{ed}};1].
+\]
+Nhánh attentive pooling cung cấp nội dung bên trong span:
+\[
+\mathbf h_i^{\mathrm{attn}}=\sum_{t=a_i}^{b_i}\alpha_{it}\mathbf h(x_t),
+\qquad\sum_{t=a_i}^{b_i}\alpha_{it}=1.
+\]
+Vector kết hợp hai nguồn được phân loại nhị phân. Với xác suất \(p_i\), loss là
+\[
+\mathcal L_p=-\sum_i\left[y_p^*(s_i)\log p_i+
+(1-y_p^*(s_i))\log(1-p_i)\right].
+\]
+Mã dùng BCEWithLogitsLoss và mask padding; công thức trên thể hiện binary cross-entropy tương ứng, thay cho biểu thức bất nhất về dấu/ngoặc ở Phụ lục A.4 của nghiên cứu gốc.
+
+Các span được xếp hạng và giữ top-\(K\), với quy mô theo độ dài câu:
+\[
+K=\max(l_{\min},\min(\lambda n,l_{\max})).
+\]
+Giá trị \(K\) được chuyển về số nguyên; cận dưới duy trì ứng viên ở câu ngắn, còn cận trên kiểm soát chi phí câu dài. Pruner được cố định trước khi học joint để giữ ổn định tập biến và nhãn mục tiêu ở pha sau. Những span còn trong top-\(K\) tiếp tục được xét, còn quyết định loại thực thể hoặc NIL được dành cho pha joint.
+
+\subsubsection{Backbone joint theo subject-oriented packing}
+
+Với \(\mathcal S_p(X)=\{s_1,\ldots,s_K\}\), mỗi span lần lượt làm subject với solid markers, các span khác làm object với levitated markers. Các vector vai trò và cặp là
+\[
+\begin{aligned}
+\mathbf h_s(i)&=\operatorname{FFN}_s([\mathbf h([S]);\mathbf h([/S])]),\\
+\mathbf h_o^i(j)&=\operatorname{FFN}_o([\mathbf h([O_j]);\mathbf h([/O_j])]),
+\end{aligned}
+\]
+\[
+\begin{aligned}
+\mathbf h_r(i,j)&=\operatorname{FFN}_r([\mathbf h_s(i);\mathbf h_o^i(j)]),\\
+\mathbf h_o(j)&=\operatorname{MaxPool}_{i\neq j}\mathbf h_o^i(j).
+\end{aligned}
+\]
+Cùng một object có thể có biểu diễn khác nhau theo subject; max-pooling hợp nhất chúng trước HGNN. Backbone vì vậy tạo \(K\) vector subject, \(K\) vector object và \(K(K-1)\) vector quan hệ từ encoder dùng chung cho NER/RE. Pruner vẫn độc lập, còn phép hợp nhất object ở đây khác attention tổng hợp thông điệp của HGNN.
+
+\subsubsection{Hypergraph và tạo message}
+
+Hypergraph có các nút \(v_s^i,v_o^i\) biểu diễn cùng span trong hai vai trò và \(v_r^{ij}\) biểu diễn từng cặp ứng viên. Nút relation đại diện một instance, không phải một nhãn quan hệ. Cạnh được tạo từ cấu trúc chung đầu mút, chưa cần biết cặp nào có quan hệ dương.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\small
+\tabletitle{Các kết nối trong hypergraph HGERE}\label{tab:legacy-3-4}
+\begin{tabularx}{\linewidth}{YYY}\toprule
+Loại & Các nút & Tương tác\\
+Ternary (ter) & \(v_s^i,v_o^j,v_r^{ij}\) & Hai thực thể và relation cùng cặp\\
+Sibling (sib) & \(v_r^{ij},v_r^{ik}\) & Chung subject\\
+Co-parent (cop) & \(v_r^{ij},v_r^{kj}\) & Chung object\\
+Grandparent (gp) & \(v_r^{ij},v_r^{jk}\) & Quan hệ nối tiếp\\
+\bottomrule\end{tabularx}
+\end{minipage}\par\medskip
+
+Cấu hình SciERC dùng \texttt{tersibcop}, gồm ba loại đầu. Ternary cho phép entity nhận thông tin từ relation và ngược lại; rel--rel edges nối các quyết định có đầu mút chung. Higher-order ở đây nói đến cấu trúc tương tác giữa instances, không đồng nghĩa với khoảng cách token xa.
+
+Khởi tạo \(\mathbf g_s^{i,(0)}=\mathbf h_s(i)\), \(\mathbf g_o^{j,(0)}=\mathbf h_o(j)\), \(\mathbf g_r^{ij,(0)}=\mathbf h_r(i,j)\). Tại vòng \(\ell\), message ternary phụ thuộc đồng thời ba nút:
+\[
+\begin{aligned}
+\mathbf m_{\mathrm{ter}}^{ij,(\ell)}
+&=\operatorname{FFN}_{e}^{\mathrm{ter}}\!\Bigl(\\
+&\quad\operatorname{FFN}_{s}^{\mathrm{ter}}(\mathbf g_s^{i,(\ell-1)})\odot
+\operatorname{FFN}_{o}^{\mathrm{ter}}(\mathbf g_o^{j,(\ell-1)})\\
+&\quad{}\odot\operatorname{FFN}_{r}^{\mathrm{ter}}(\mathbf g_r^{ij,(\ell-1)})\Bigr).
+\end{aligned}
+\]
+Với cạnh rel--rel loại \(z\) nối các nút \(a,b\),
+\[
+\mathbf m_z^{(\ell)}(a,b)=\operatorname{FFN}_{e}^{z}\!\left(
+\operatorname{FFN}_{a}^{z}(\mathbf g_a^{(\ell-1)})\odot
+\operatorname{FFN}_{b}^{z}(\mathbf g_b^{(\ell-1)})\right).
+\]
+Phép biến đổi riêng theo loại cạnh phân biệt chung subject, chung object và nối tiếp. Message là vector học được, không áp đặt hai relation phải cùng nhãn. Mã dùng CPDTrilinear cho ternary và biaffine phân rã cho tương tác rel--rel.
+
+\subsubsection{Attention aggregation và dự đoán joint}
+
+Với \(\mathcal N(v)\) là tập cạnh kề nút \(v\), attention và cập nhật residual có dạng
+\[
+\begin{aligned}
+\beta^{(\ell)}(e,v)&=\mathbf w^\top\sigma
+\left(\mathbf W[\mathbf g_v^{(\ell-1)};\mathbf m_e^{(\ell)}]\right),\\
+\alpha^{(\ell)}(e,v)&=\frac{\exp\beta^{(\ell)}(e,v)}
+{\sum_{e'\in\mathcal N(v)}\exp\beta^{(\ell)}(e',v)},
+\end{aligned}
+\]
+\[
+\mathbf g_v^{(\ell)}=\mathbf g_v^{(\ell-1)}+
+\sum_{e\in\mathcal N(v)}\alpha^{(\ell)}(e,v)\mathbf m_e^{(\ell)}.
+\]
+Attention điều chỉnh đóng góp của thông điệp theo nút nhận: nút thực thể nhận thông điệp ternary, còn nút quan hệ nhận thêm thông điệp từ các quan hệ liên kết. Qua nhiều vòng dùng chung mô-đun, thông tin có thể truyền từ quan hệ về thực thể rồi tới quan hệ khác; padding và cặp không hợp lệ được che bằng mask.
+
+Sau vòng cuối \(T\), hai bộ phân loại dự đoán
+\[
+p_e(c\mid X,s_i)=\operatorname{softmax}\!\left(
+\operatorname{FFN}_{e}^{\mathrm{cls}}([\mathbf g_s^{i,(T)};\mathbf g_o^{i,(T)}])\right)_c,
+\]
+\[
+p_r(c\mid X,s_i,s_j)=\operatorname{softmax}\!\left(
+\operatorname{FFN}_{r}^{\mathrm{cls}}(\mathbf g_r^{ij,(T)})\right)_c.
+\]
+Hàm mục tiêu chung là
+\[
+\begin{aligned}
+\mathcal L_{\mathrm{joint}}={}&
+-\sum_{s_i\in\mathcal S_p(X)}\log p_e(y_e^*(s_i)\mid X,s_i)
+\\&-\sum_{\substack{s_i,s_j\in\mathcal S_p(X)\\i\neq j}}
+\log p_r(y_r^*(s_i,s_j)\mid X,s_i,s_j).
+\end{aligned}
+\]
+Mục tiêu chung giám sát cả loại thực thể và quan hệ, với NIL cho span âm hoặc cặp không có chú giải dương. HGERE dùng nhãn nghịch và giải mã hai chiều, tạo 13 lớp nội bộ trên SciERC. Pha joint có thể loại span âm hoặc sửa loại, nhưng không tạo lại span đã bị pruner loại.
+
+Độ phủ của pruner đi kèm chi phí: \(K\) span tạo \(K(K-1)\) cặp và nhiều tổ hợp quan hệ chung đầu mút. Do đó, số ứng viên cần được xét cùng recall biên và độ phủ quan hệ để đánh giá sự cân bằng giữa tính toán và lượng thông tin giữ lại.
+
+\subsubsection{Bằng chứng thực nghiệm về các thành phần}\label{sec:hgere-components}
+
+Các đối chứng sau thuộc nghiên cứu gốc HGERE. Bảng 2 của tác giả~\cite{hgere} trên test SciERC so sánh nhận diện biên của entity identifier (Eid) với pruner: precision/recall lần lượt là 80,4/78,7\% và 38,7/99,2\%. Pruner chấp nhận nhiều span âm để tránh loại sớm biên gold. Bảng 3 của tác giả~\cite{hgere} đối chiếu cả nguồn ứng viên và higher-order module:
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\small
+\tabletitle{F1 (\%) trên test SciERC theo nghiên cứu gốc HGERE}\label{tab:legacy-3-5}
+\begin{tabularx}{\linewidth}{YYYYY}\toprule
+Ứng viên & Mô hình & NER & Rel & Rel+\\
+Eid & Backbone & 69,4 & 50,3 & 39,0\\
+Eid & HGERE & 69,4 & 51,5 & 39,5\\
+Pruner & Backbone & 71,3 & 52,3 & 40,2\\
+Pruner & HGERE & 74,9 & 55,7 & 43,6\\
+\bottomrule\end{tabularx}
+\end{minipage}\par\medskip
+
+HGNN cải thiện mạnh hơn khi dùng pruner có độ phủ cao. Tác giả lý giải rằng bỏ sót span gold làm mất kết nối giữa các đối tượng đúng. Backbone trong bảng là mô hình joint bỏ mô-đun tương tác bậc cao; tuy nhiên, Phụ lục A.3 dùng 20 epoch cho Backbone SciERC và 30 cho các mô hình còn lại, nên mức chênh còn gắn với lịch huấn luyện.
+
+Bảng 1 của tác giả~\cite{hgere} so sánh HGERE với GCN trao đổi thông tin theo cạnh đôi và MFVI suy luận xấp xỉ trên CRF: Rel+ F1 test SciERC là 43,6\%, so với 42,9\% và 42,5\%. HGNN cập nhật vector biểu diễn, trong khi MFVI cập nhật phân phối nhãn. Về cấu trúc, Bảng 4 của tác giả~\cite{hgere} ghi nhận \texttt{tersibcop} đạt 43,6\% Rel+ F1, còn thêm grandparent đạt 41,7\%; thêm cạnh chưa mặc nhiên cải thiện dự đoán.
+
+Phụ lục A.9 báo cáo Rel+ F1 43,6\% với attention, 41,4\% với max-pooling và 41,5\% với sum-pooling. Phụ lục A.8 khảo sát một đến bốn vòng và tốt nhất ở ba vòng; over-smoothing khi tăng vòng là giả thuyết của tác giả, chưa có phép đo trực tiếp. Phân tích sửa lỗi tại Mục 5.4/Hình 2 tập trung vào gold bị Backbone gán NIL và mẫu âm bị gán dương. Nghiên cứu này tái lập hệ thống đầy đủ, nên các kết quả so sánh riêng của nhóm chưa định lượng đóng góp độc lập của hypergraph.
+
+\subsection{Đối chiếu các hướng tiếp cận}
+
+Bảng dưới tổng hợp khác biệt về biểu diễn và luồng dữ liệu. Baseline phân loại từ đặc trưng thủ công; PURE học riêng từng nhiệm vụ và mã hóa RE theo cặp; PL-Marker chia sẻ mã hóa qua packing; HGERE giữ tập ứng viên rộng rồi cập nhật đồng thời biểu diễn thực thể và quan hệ.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\small
+\tabletitle{Cấu trúc và luồng dữ liệu của bốn phương pháp}\label{tab:legacy-3-6}
+\begin{tabularx}{\linewidth}{YYYYY}\toprule
+Thuộc tính & MaxEnt + SVM & PURE Full & PL-Marker & HGERE\\
+Chọn span & MaxEnt NER & Span NER & Packed-marker NER & Binary pruner\\
+Train RE/joint & Gold entities & Gold entities & Gold entities & Pruner candidates\\
+Type khi suy luận & NER & NER & NER trên SciERC & Pha joint\\
+Tổ chức cặp & Một cặp theo vị trí & Mỗi ordered pair & Nhóm cùng subject & Nhóm subject rồi HGNN\\
+Hướng & Reverse labels & Thứ tự cặp & Inverse, hai chiều & Inverse, hai chiều\\
+Tương tác sau encoder & Không & Không & Type loss trong RE riêng & Joint loss, message passing\\
+\bottomrule\end{tabularx}
+\end{minipage}\par\medskip
+
+Ở ba pipeline, span bị NER bỏ sót không thể được RE khôi phục, còn sai loại có thể đi vào đặc trưng hoặc marker. HGERE dành quyết định cuối cho pha joint để khai thác thông tin quan hệ, đổi lại phải xử lý nhiều ứng viên hơn. Loss loại phụ của PL-Marker chỉ cập nhật RE, trong khi cạnh ternary của HGERE cập nhật trực tiếp cả biểu diễn thực thể và quan hệ. Các đối chứng công bố làm rõ vai trò thành phần; thực nghiệm của nhóm so sánh hệ thống hoàn chỉnh.
+

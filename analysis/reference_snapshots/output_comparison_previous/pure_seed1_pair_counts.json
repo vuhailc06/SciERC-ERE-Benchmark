@@ -1,0 +1,150 @@
+{
+  "dev": {
+    "documents": 50,
+    "sentences": 275,
+    "pred_entities": 848,
+    "all_spans_len8": 44468,
+    "total_re_pairs": 2656,
+    "gold_entity_pairs": 2488,
+    "all_span_pairs_hypothetical": 8814972,
+    "average_entities": 3.0836363636363635,
+    "average_pairs": 9.658181818181818,
+    "median_pairs": 6.0,
+    "p95_pairs": 30.0,
+    "max_pairs": 90,
+    "max_entities": 10,
+    "zero_pair_sentences": 47,
+    "final_positive_relation_rows": 452,
+    "top_sentences": [
+      {
+        "split": "dev",
+        "doc_key": "ICCV_2003_158_abs",
+        "sentence": 2,
+        "tokens": 36,
+        "all_spans_len8": 260,
+        "pred_entities": 10,
+        "directed_re_pairs": 90,
+        "gold_entities": 9,
+        "gold_re_pairs": 72
+      },
+      {
+        "split": "dev",
+        "doc_key": "ICCV_2003_158_abs",
+        "sentence": 0,
+        "tokens": 31,
+        "all_spans_len8": 220,
+        "pred_entities": 9,
+        "directed_re_pairs": 72,
+        "gold_entities": 5,
+        "gold_re_pairs": 20
+      },
+      {
+        "split": "dev",
+        "doc_key": "H05-1041",
+        "sentence": 2,
+        "tokens": 40,
+        "all_spans_len8": 292,
+        "pred_entities": 9,
+        "directed_re_pairs": 72,
+        "gold_entities": 8,
+        "gold_re_pairs": 56
+      },
+      {
+        "split": "dev",
+        "doc_key": "NIPS_2014_10_abs",
+        "sentence": 1,
+        "tokens": 52,
+        "all_spans_len8": 388,
+        "pred_entities": 9,
+        "directed_re_pairs": 72,
+        "gold_entities": 9,
+        "gold_re_pairs": 72
+      },
+      {
+        "split": "dev",
+        "doc_key": "C80-1073",
+        "sentence": 1,
+        "tokens": 64,
+        "all_spans_len8": 484,
+        "pred_entities": 8,
+        "directed_re_pairs": 56,
+        "gold_entities": 11,
+        "gold_re_pairs": 110
+      }
+    ]
+  },
+  "test": {
+    "documents": 100,
+    "sentences": 551,
+    "pred_entities": 1740,
+    "all_spans_len8": 91784,
+    "total_re_pairs": 5386,
+    "gold_entity_pairs": 5062,
+    "all_span_pairs_hypothetical": 18651618,
+    "average_entities": 3.1578947368421053,
+    "average_pairs": 9.774954627949183,
+    "median_pairs": 6.0,
+    "p95_pairs": 30.0,
+    "max_pairs": 110,
+    "max_entities": 11,
+    "zero_pair_sentences": 88,
+    "final_positive_relation_rows": 1056,
+    "top_sentences": [
+      {
+        "split": "test",
+        "doc_key": "ECCV_2006_13_abs",
+        "sentence": 2,
+        "tokens": 97,
+        "all_spans_len8": 748,
+        "pred_entities": 11,
+        "directed_re_pairs": 110,
+        "gold_entities": 13,
+        "gold_re_pairs": 156
+      },
+      {
+        "split": "test",
+        "doc_key": "I05-5003",
+        "sentence": 1,
+        "tokens": 30,
+        "all_spans_len8": 212,
+        "pred_entities": 9,
+        "directed_re_pairs": 72,
+        "gold_entities": 8,
+        "gold_re_pairs": 56
+      },
+      {
+        "split": "test",
+        "doc_key": "J86-3001",
+        "sentence": 1,
+        "tokens": 54,
+        "all_spans_len8": 404,
+        "pred_entities": 9,
+        "directed_re_pairs": 72,
+        "gold_entities": 6,
+        "gold_re_pairs": 30
+      },
+      {
+        "split": "test",
+        "doc_key": "N03-1026",
+        "sentence": 1,
+        "tokens": 30,
+        "all_spans_len8": 212,
+        "pred_entities": 8,
+        "directed_re_pairs": 56,
+        "gold_entities": 8,
+        "gold_re_pairs": 56
+      },
+      {
+        "split": "test",
+        "doc_key": "ICML_2016_18_abs",
+        "sentence": 0,
+        "tokens": 45,
+        "all_spans_len8": 332,
+        "pred_entities": 8,
+        "directed_re_pairs": 56,
+        "gold_entities": 8,
+        "gold_re_pairs": 56
+      }
+    ]
+  }
+}

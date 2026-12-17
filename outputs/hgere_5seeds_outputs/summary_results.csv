@@ -1,0 +1,2 @@
+experiment,dataset,backbone,completed_runs,Ent_F1_mean,Ent_F1_std,Rel_F1_mean,Rel_F1_std,RelPlus_F1_mean,RelPlus_F1_std
+scierc_scibert,SciERC,SciBERT,5/5,73.59,0.21,54.15,0.82,41.03,1.02

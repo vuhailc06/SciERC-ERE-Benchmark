@@ -1,0 +1,973 @@
+{
+  "scorer": "exact micro; symmetric events canonicalized and deduplicated once; strict Rel+ includes both endpoint types",
+  "test_documents": 100,
+  "test_sentences": 551,
+  "summary": {
+    "PURE": {
+      "n": 5,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "NER": {
+        "mean": 68.85789148925319,
+        "std_sample": 0.38574117270952396
+      },
+      "Rel": {
+        "mean": 50.31867372600403,
+        "std_sample": 0.6426537871387181
+      },
+      "Rel+": {
+        "mean": 38.07186697096942,
+        "std_sample": 1.1339685771992853
+      }
+    },
+    "PL-Marker": {
+      "n": 5,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "NER": {
+        "mean": 70.03592643606478,
+        "std_sample": 0.6094548352624026
+      },
+      "Rel": {
+        "mean": 50.617751303313874,
+        "std_sample": 0.7136497074142755
+      },
+      "Rel+": {
+        "mean": 39.084479533990304,
+        "std_sample": 0.9406263474757774
+      }
+    },
+    "HGERE": {
+      "n": 5,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "NER": {
+        "mean": 73.59206983540139,
+        "std_sample": 0.2108044935841709
+      },
+      "Rel": {
+        "mean": 54.1536281938088,
+        "std_sample": 0.8160454265685986
+      },
+      "Rel+": {
+        "mean": 41.02859326758171,
+        "std_sample": 1.0232872922106584
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "model": "PURE",
+      "seed": 0,
+      "NER": 68.26021180030257,
+      "Rel": 49.65370271710176,
+      "Rel+": 36.4411294619073
+    },
+    {
+      "model": "PURE",
+      "seed": 1,
+      "NER": 69.22615476904619,
+      "Rel": 51.111111111111114,
+      "Rel+": 38.51851851851852
+    },
+    {
+      "model": "PURE",
+      "seed": 2,
+      "NER": 69.10078455039228,
+      "Rel": 50.529661016949156,
+      "Rel+": 39.51271186440678
+    },
+    {
+      "model": "PURE",
+      "seed": 3,
+      "NER": 68.70408463120776,
+      "Rel": 50.63938618925831,
+      "Rel+": 37.64705882352941
+    },
+    {
+      "model": "PURE",
+      "seed": 4,
+      "NER": 68.99822169531713,
+      "Rel": 49.65950759559979,
+      "Rel+": 38.23991618648507
+    },
+    {
+      "model": "PL-Marker",
+      "seed": 42,
+      "NER": 69.86873508353221,
+      "Rel": 49.87039917055469,
+      "Rel+": 39.19129082426127
+    },
+    {
+      "model": "PL-Marker",
+      "seed": 43,
+      "NER": 69.98820754716981,
+      "Rel": 50.14955134596212,
+      "Rel+": 37.786640079760716
+    },
+    {
+      "model": "PL-Marker",
+      "seed": 44,
+      "NER": 70.1775147928994,
+      "Rel": 50.61064973131412,
+      "Rel+": 40.05862237420615
+    },
+    {
+      "model": "PL-Marker",
+      "seed": 45,
+      "NER": 69.22619047619048,
+      "Rel": 50.72314049586777,
+      "Rel+": 38.53305785123967
+    },
+    {
+      "model": "PL-Marker",
+      "seed": 46,
+      "NER": 70.91898428053204,
+      "Rel": 51.73501577287066,
+      "Rel+": 39.8527865404837
+    },
+    {
+      "model": "HGERE",
+      "seed": 42,
+      "NER": 73.29749103942652,
+      "Rel": 53.47298787210585,
+      "Rel+": 40.463065049614116
+    },
+    {
+      "model": "HGERE",
+      "seed": 43,
+      "NER": 73.79964433906342,
+      "Rel": 54.35616438356164,
+      "Rel+": 40.0
+    },
+    {
+      "model": "HGERE",
+      "seed": 44,
+      "NER": 73.45715997603355,
+      "Rel": 53.16593886462882,
+      "Rel+": 40.50218340611354
+    },
+    {
+      "model": "HGERE",
+      "seed": 45,
+      "NER": 73.65269461077844,
+      "Rel": 55.120643431635386,
+      "Rel+": 42.466487935656836
+    },
+    {
+      "model": "HGERE",
+      "seed": 46,
+      "NER": 73.75335921170499,
+      "Rel": 54.6524064171123,
+      "Rel+": 41.711229946524064
+    }
+  ],
+  "details": {
+    "PURE/0": {
+      "source": "outputs\\pure_outputs\\pure_handoff_seed0\\seed_0\\predictions_e2e_test.json",
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1620,
+          "correct": 1128,
+          "p": 69.62962962962963,
+          "r": 66.94362017804154,
+          "f1": 68.26021180030257
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 903,
+          "correct": 466,
+          "p": 51.60575858250277,
+          "r": 47.84394250513347,
+          "f1": 49.65370271710176
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 903,
+          "correct": 342,
+          "p": 37.87375415282392,
+          "r": 35.1129363449692,
+          "f1": 36.4411294619073
+        }
+      }
+    },
+    "PURE/1": {
+      "source": "outputs\\pure_outputs\\pure_handoff_seed1\\seed_1\\predictions_e2e_test.json",
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1649,
+          "correct": 1154,
+          "p": 69.98180715585202,
+          "r": 68.486646884273,
+          "f1": 69.22615476904619
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 916,
+          "correct": 483,
+          "p": 52.7292576419214,
+          "r": 49.58932238193018,
+          "f1": 51.111111111111114
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 916,
+          "correct": 364,
+          "p": 39.737991266375545,
+          "r": 37.37166324435318,
+          "f1": 38.51851851851852
+        }
+      }
+    },
+    "PURE/2": {
+      "source": "outputs\\pure_outputs\\pure_handoff_seed2\\seed_2\\predictions_e2e_test.json",
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1629,
+          "correct": 1145,
+          "p": 70.28852056476366,
+          "r": 67.95252225519289,
+          "f1": 69.10078455039228
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 914,
+          "correct": 477,
+          "p": 52.18818380743983,
+          "r": 48.97330595482546,
+          "f1": 50.529661016949156
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 914,
+          "correct": 373,
+          "p": 40.80962800875273,
+          "r": 38.29568788501027,
+          "f1": 39.51271186440678
+        }
+      }
+    },
+    "PURE/3": {
+      "source": "outputs\\pure_outputs\\pure_handoff_seed3\\seed_3\\predictions_e2e_test.json",
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1718,
+          "correct": 1169,
+          "p": 68.0442374854482,
+          "r": 69.37685459940653,
+          "f1": 68.70408463120776
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 981,
+          "correct": 495,
+          "p": 50.45871559633027,
+          "r": 50.82135523613963,
+          "f1": 50.63938618925831
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 981,
+          "correct": 368,
+          "p": 37.51274209989806,
+          "r": 37.782340862423,
+          "f1": 37.64705882352941
+        }
+      }
+    },
+    "PURE/4": {
+      "source": "outputs\\pure_outputs\\pure_handoff_seed4\\seed_4\\predictions_e2e_test.json",
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1689,
+          "correct": 1164,
+          "p": 68.9165186500888,
+          "r": 69.08011869436201,
+          "f1": 68.99822169531713
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 935,
+          "correct": 474,
+          "p": 50.6951871657754,
+          "r": 48.6652977412731,
+          "f1": 49.65950759559979
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 935,
+          "correct": 365,
+          "p": 39.037433155080215,
+          "r": 37.474332648870636,
+          "f1": 38.23991618648507
+        }
+      }
+    },
+    "PL-Marker/42": {
+      "source": "outputs\\plmarker_seeds42_46_outputs\\plmarker_seeds42_46\\inference\\re_models\\seed_42\\pred_results.json",
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1667,
+          "correct": 1171,
+          "p": 70.24595080983804,
+          "r": 69.49554896142433,
+          "f1": 69.86873508353221
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 955,
+          "correct": 481,
+          "p": 50.36649214659686,
+          "r": 49.38398357289528,
+          "f1": 49.87039917055469
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 955,
+          "correct": 378,
+          "p": 39.58115183246073,
+          "r": 38.809034907597535,
+          "f1": 39.19129082426127
+        }
+      }
+    },
+    "PL-Marker/43": {
+      "source": "outputs\\plmarker_seeds42_46_outputs\\plmarker_seeds42_46\\inference\\re_models\\seed_43\\pred_results.json",
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1707,
+          "correct": 1187,
+          "p": 69.53719976567076,
+          "r": 70.44510385756678,
+          "f1": 69.98820754716981
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 1032,
+          "correct": 503,
+          "p": 48.740310077519375,
+          "r": 51.64271047227926,
+          "f1": 50.14955134596212
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 1032,
+          "correct": 379,
+          "p": 36.724806201550386,
+          "r": 38.91170431211499,
+          "f1": 37.786640079760716
+        }
+      }
+    },
+    "PL-Marker/44": {
+      "source": "outputs\\plmarker_seeds42_46_outputs\\plmarker_seeds42_46\\inference\\re_models\\seed_44\\pred_results.json",
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1695,
+          "correct": 1186,
+          "p": 69.97050147492625,
+          "r": 70.38575667655786,
+          "f1": 70.1775147928994
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 1073,
+          "correct": 518,
+          "p": 48.275862068965516,
+          "r": 53.182751540041075,
+          "f1": 50.61064973131412
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 1073,
+          "correct": 410,
+          "p": 38.210624417520975,
+          "r": 42.09445585215606,
+          "f1": 40.05862237420615
+        }
+      }
+    },
+    "PL-Marker/45": {
+      "source": "outputs\\plmarker_seeds42_46_outputs\\plmarker_seeds42_46\\inference\\re_models\\seed_45\\pred_results.json",
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1675,
+          "correct": 1163,
+          "p": 69.43283582089552,
+          "r": 69.02077151335313,
+          "f1": 69.22619047619048
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 962,
+          "correct": 491,
+          "p": 51.03950103950103,
+          "r": 50.41067761806981,
+          "f1": 50.72314049586777
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 962,
+          "correct": 373,
+          "p": 38.773388773388774,
+          "r": 38.29568788501027,
+          "f1": 38.53305785123967
+        }
+      }
+    },
+    "PL-Marker/46": {
+      "source": "outputs\\plmarker_seeds42_46_outputs\\plmarker_seeds42_46\\inference\\re_models\\seed_46\\pred_results.json",
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1623,
+          "correct": 1173,
+          "p": 72.2735674676525,
+          "r": 69.61424332344214,
+          "f1": 70.91898428053204
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 928,
+          "correct": 492,
+          "p": 53.01724137931034,
+          "r": 50.513347022587276,
+          "f1": 51.73501577287066
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 928,
+          "correct": 379,
+          "p": 40.84051724137931,
+          "r": 38.91170431211499,
+          "f1": 39.8527865404837
+        }
+      }
+    },
+    "HGERE/42": {
+      "source": "outputs\\hgere_outputs\\scierc_scibert\\seed_42\\pred_ent_pred_test.json",
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1663,
+          "correct": 1227,
+          "p": 73.78232110643415,
+          "r": 72.81899109792285,
+          "f1": 73.29749103942652
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 840,
+          "correct": 485,
+          "p": 57.738095238095234,
+          "r": 49.794661190965094,
+          "f1": 53.47298787210585
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 840,
+          "correct": 367,
+          "p": 43.69047619047619,
+          "r": 37.67967145790554,
+          "f1": 40.463065049614116
+        }
+      }
+    },
+    "HGERE/43": {
+      "source": "outputs\\hgere_outputs\\scierc_scibert\\seed_43\\pred_ent_pred_test.json",
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1689,
+          "correct": 1245,
+          "p": 73.71225577264654,
+          "r": 73.88724035608308,
+          "f1": 73.79964433906342
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 851,
+          "correct": 496,
+          "p": 58.28437132784959,
+          "r": 50.92402464065708,
+          "f1": 54.35616438356164
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 851,
+          "correct": 365,
+          "p": 42.890716803760284,
+          "r": 37.474332648870636,
+          "f1": 40.0
+        }
+      }
+    },
+    "HGERE/44": {
+      "source": "outputs\\hgere_outputs\\scierc_scibert\\seed_44\\pred_ent_pred_test.json",
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1653,
+          "correct": 1226,
+          "p": 74.16817906836056,
+          "r": 72.75964391691396,
+          "f1": 73.45715997603355
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 858,
+          "correct": 487,
+          "p": 56.75990675990676,
+          "r": 50.0,
+          "f1": 53.16593886462882
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 858,
+          "correct": 371,
+          "p": 43.240093240093245,
+          "r": 38.09034907597536,
+          "f1": 40.50218340611354
+        }
+      }
+    },
+    "HGERE/45": {
+      "source": "outputs\\hgere_outputs\\scierc_scibert\\seed_45\\pred_ent_pred_test.json",
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1655,
+          "correct": 1230,
+          "p": 74.32024169184291,
+          "r": 72.99703264094956,
+          "f1": 73.65269461077844
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 891,
+          "correct": 514,
+          "p": 57.68799102132436,
+          "r": 52.772073921971256,
+          "f1": 55.120643431635386
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 891,
+          "correct": 396,
+          "p": 44.44444444444444,
+          "r": 40.6570841889117,
+          "f1": 42.466487935656836
+        }
+      }
+    },
+    "HGERE/46": {
+      "source": "outputs\\hgere_outputs\\scierc_scibert\\seed_46\\pred_ent_pred_test.json",
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1664,
+          "correct": 1235,
+          "p": 74.21875,
+          "r": 73.29376854599407,
+          "f1": 73.75335921170499
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 896,
+          "correct": 511,
+          "p": 57.03125,
+          "r": 52.46406570841889,
+          "f1": 54.6524064171123
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 896,
+          "correct": 390,
+          "p": 43.526785714285715,
+          "r": 40.04106776180698,
+          "f1": 41.711229946524064
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "model": "PURE",
+      "seed": 0,
+      "stage": "NER",
+      "seconds": 949.306606054306,
+      "scope": "process: NER training + dev evaluation and I/O",
+      "parameters": 110196571,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition x1"
+    },
+    {
+      "model": "PURE",
+      "seed": 0,
+      "stage": "RE",
+      "seconds": 787.3736021518707,
+      "scope": "process: RE training + dev selection + test inference and I/O",
+      "parameters": 109933832,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition x1"
+    },
+    {
+      "model": "PURE",
+      "seed": 1,
+      "stage": "NER",
+      "seconds": 950.4319880008698,
+      "scope": "process: NER training + dev evaluation and I/O",
+      "parameters": 110196571,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition x1"
+    },
+    {
+      "model": "PURE",
+      "seed": 1,
+      "stage": "RE",
+      "seconds": 797.6180891990662,
+      "scope": "process: RE training + dev selection + test inference and I/O",
+      "parameters": 109933832,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition x1"
+    },
+    {
+      "model": "PURE",
+      "seed": 2,
+      "stage": "NER",
+      "seconds": 940.3112602233887,
+      "scope": "process: NER training + dev evaluation and I/O",
+      "parameters": 110196571,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition x1"
+    },
+    {
+      "model": "PURE",
+      "seed": 2,
+      "stage": "RE",
+      "seconds": 801.4763700962067,
+      "scope": "process: RE training + dev selection + test inference and I/O",
+      "parameters": 109933832,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition x1"
+    },
+    {
+      "model": "PURE",
+      "seed": 3,
+      "stage": "NER",
+      "seconds": 948.795413017273,
+      "scope": "process: NER training + dev evaluation and I/O",
+      "parameters": 110196571,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition x1"
+    },
+    {
+      "model": "PURE",
+      "seed": 3,
+      "stage": "RE",
+      "seconds": 821.3109040260315,
+      "scope": "process: RE training + dev selection + test inference and I/O",
+      "parameters": 109933832,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition x1"
+    },
+    {
+      "model": "PURE",
+      "seed": 4,
+      "stage": "NER",
+      "seconds": 944.3840117454529,
+      "scope": "process: NER training + dev evaluation and I/O",
+      "parameters": 110196571,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition x1"
+    },
+    {
+      "model": "PURE",
+      "seed": 4,
+      "stage": "RE",
+      "seconds": 805.5413427352905,
+      "scope": "process: RE training + dev selection + test inference and I/O",
+      "parameters": 109933832,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition x1"
+    },
+    {
+      "model": "PL-Marker",
+      "seed": 42,
+      "stage": "NER",
+      "seconds": 1932.0759977409998,
+      "scope": "train() wall time including in-training dev evaluation/checkpointing",
+      "parameters": null,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "precision": "fp16",
+      "process_seconds": 1955.023573894
+    },
+    {
+      "model": "PL-Marker",
+      "seed": 42,
+      "stage": "RE",
+      "seconds": 245.5704349069997,
+      "scope": "train() wall time including in-training dev evaluation/checkpointing",
+      "parameters": null,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "precision": "fp16",
+      "process_seconds": 254.21562476000008
+    },
+    {
+      "model": "PL-Marker",
+      "seed": 43,
+      "stage": "NER",
+      "seconds": 1910.5023346759995,
+      "scope": "train() wall time including in-training dev evaluation/checkpointing",
+      "parameters": null,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "precision": "fp16",
+      "process_seconds": 1925.710198743
+    },
+    {
+      "model": "PL-Marker",
+      "seed": 43,
+      "stage": "RE",
+      "seconds": 244.277590832,
+      "scope": "train() wall time including in-training dev evaluation/checkpointing",
+      "parameters": null,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "precision": "fp16",
+      "process_seconds": 252.6445202370005
+    },
+    {
+      "model": "PL-Marker",
+      "seed": 44,
+      "stage": "NER",
+      "seconds": 1917.1251851910001,
+      "scope": "train() wall time including in-training dev evaluation/checkpointing",
+      "parameters": null,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "precision": "fp16",
+      "process_seconds": 1932.3888109239997
+    },
+    {
+      "model": "PL-Marker",
+      "seed": 44,
+      "stage": "RE",
+      "seconds": 242.6876217830004,
+      "scope": "train() wall time including in-training dev evaluation/checkpointing",
+      "parameters": null,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "precision": "fp16",
+      "process_seconds": 251.09908316899964
+    },
+    {
+      "model": "PL-Marker",
+      "seed": 45,
+      "stage": "NER",
+      "seconds": 1926.323312693,
+      "scope": "train() wall time including in-training dev evaluation/checkpointing",
+      "parameters": null,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "precision": "fp16",
+      "process_seconds": 1941.7127361960002
+    },
+    {
+      "model": "PL-Marker",
+      "seed": 45,
+      "stage": "RE",
+      "seconds": 242.67608479900082,
+      "scope": "train() wall time including in-training dev evaluation/checkpointing",
+      "parameters": null,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "precision": "fp16",
+      "process_seconds": 251.28166989999954
+    },
+    {
+      "model": "PL-Marker",
+      "seed": 46,
+      "stage": "NER",
+      "seconds": 1916.1543819220005,
+      "scope": "train() wall time including in-training dev evaluation/checkpointing",
+      "parameters": null,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "precision": "fp16",
+      "process_seconds": 1931.4337355290008
+    },
+    {
+      "model": "PL-Marker",
+      "seed": 46,
+      "stage": "RE",
+      "seconds": 248.34402417899946,
+      "scope": "train() wall time including in-training dev evaluation/checkpointing",
+      "parameters": null,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "precision": "fp16",
+      "process_seconds": 256.9616116819998
+    },
+    {
+      "model": "HGERE",
+      "seed": 42,
+      "stage": "joint",
+      "seconds": 3068.103,
+      "scope": "estimated wall time from Running training to global_step summary, includes dev/checkpointing",
+      "parameters": null,
+      "gpu": "RTX PRO 6000 per user; log confirms CUDA n_gpu=1",
+      "precision": "native BF16",
+      "source": "outputs\\hgere_outputs\\scierc_scibert\\seed_42\\all_e35305e6f45b.log"
+    },
+    {
+      "model": "HGERE",
+      "seed": 42,
+      "stage": "pruner",
+      "seconds": 225.628,
+      "scope": "estimated wall time from Running training to global_step summary, includes dev/checkpointing",
+      "parameters": null,
+      "gpu": "RTX PRO 6000 per user; log confirms CUDA n_gpu=1",
+      "precision": "native BF16",
+      "source": "outputs\\hgere_outputs\\pruner\\scierc\\seed_42\\all_e35305e6f45b.log"
+    },
+    {
+      "model": "HGERE",
+      "seed": 43,
+      "stage": "joint",
+      "seconds": 3081.731,
+      "scope": "estimated wall time from Running training to global_step summary, includes dev/checkpointing",
+      "parameters": null,
+      "gpu": "RTX PRO 6000 per user; log confirms CUDA n_gpu=1",
+      "precision": "native BF16",
+      "source": "outputs\\hgere_outputs\\scierc_scibert\\seed_43\\all_e35305e6f45b.log"
+    },
+    {
+      "model": "HGERE",
+      "seed": 43,
+      "stage": "pruner",
+      "seconds": 225.815,
+      "scope": "estimated wall time from Running training to global_step summary, includes dev/checkpointing",
+      "parameters": null,
+      "gpu": "RTX PRO 6000 per user; log confirms CUDA n_gpu=1",
+      "precision": "native BF16",
+      "source": "outputs\\hgere_outputs\\pruner\\scierc\\seed_43\\all_e35305e6f45b.log"
+    },
+    {
+      "model": "HGERE",
+      "seed": 44,
+      "stage": "joint",
+      "seconds": 3092.978,
+      "scope": "estimated wall time from Running training to global_step summary, includes dev/checkpointing",
+      "parameters": null,
+      "gpu": "RTX PRO 6000 per user; log confirms CUDA n_gpu=1",
+      "precision": "native BF16",
+      "source": "outputs\\hgere_outputs\\scierc_scibert\\seed_44\\all_e35305e6f45b.log"
+    },
+    {
+      "model": "HGERE",
+      "seed": 44,
+      "stage": "pruner",
+      "seconds": 225.936,
+      "scope": "estimated wall time from Running training to global_step summary, includes dev/checkpointing",
+      "parameters": null,
+      "gpu": "RTX PRO 6000 per user; log confirms CUDA n_gpu=1",
+      "precision": "native BF16",
+      "source": "outputs\\hgere_outputs\\pruner\\scierc\\seed_44\\all_e35305e6f45b.log"
+    },
+    {
+      "model": "HGERE",
+      "seed": 45,
+      "stage": "joint",
+      "seconds": 3039.145,
+      "scope": "estimated wall time from Running training to global_step summary, includes dev/checkpointing",
+      "parameters": null,
+      "gpu": "RTX PRO 6000 per user; log confirms CUDA n_gpu=1",
+      "precision": "native BF16",
+      "source": "outputs\\hgere_outputs\\scierc_scibert\\seed_45\\all_e35305e6f45b.log"
+    },
+    {
+      "model": "HGERE",
+      "seed": 45,
+      "stage": "pruner",
+      "seconds": 223.733,
+      "scope": "estimated wall time from Running training to global_step summary, includes dev/checkpointing",
+      "parameters": null,
+      "gpu": "RTX PRO 6000 per user; log confirms CUDA n_gpu=1",
+      "precision": "native BF16",
+      "source": "outputs\\hgere_outputs\\pruner\\scierc\\seed_45\\all_e35305e6f45b.log"
+    },
+    {
+      "model": "HGERE",
+      "seed": 46,
+      "stage": "joint",
+      "seconds": 3100.171,
+      "scope": "estimated wall time from Running training to global_step summary, includes dev/checkpointing",
+      "parameters": null,
+      "gpu": "RTX PRO 6000 per user; log confirms CUDA n_gpu=1",
+      "precision": "native BF16",
+      "source": "outputs\\hgere_outputs\\scierc_scibert\\seed_46\\all_e35305e6f45b.log"
+    },
+    {
+      "model": "HGERE",
+      "seed": 46,
+      "stage": "pruner",
+      "seconds": 225.957,
+      "scope": "estimated wall time from Running training to global_step summary, includes dev/checkpointing",
+      "parameters": null,
+      "gpu": "RTX PRO 6000 per user; log confirms CUDA n_gpu=1",
+      "precision": "native BF16",
+      "source": "outputs\\hgere_outputs\\pruner\\scierc\\seed_46\\all_e35305e6f45b.log"
+    }
+  ],
+  "resource_summary": {
+    "PURE": {
+      "NER": {
+        "mean_seconds": 946.645855808258,
+        "std_seconds": 4.221315696406057,
+        "scope": "process: NER training + dev evaluation and I/O",
+        "parameters": 110196571
+      },
+      "RE": {
+        "mean_seconds": 802.6640616416931,
+        "std_seconds": 12.416260285476476,
+        "scope": "process: RE training + dev selection + test inference and I/O",
+        "parameters": 109933832
+      }
+    },
+    "PL-Marker": {
+      "NER": {
+        "mean_seconds": 1920.4362424445999,
+        "std_seconds": 8.633096963088294,
+        "scope": "train() wall time including in-training dev evaluation/checkpointing",
+        "parameters": null
+      },
+      "RE": {
+        "mean_seconds": 244.71115130000007,
+        "std_seconds": 2.364332660672899,
+        "scope": "train() wall time including in-training dev evaluation/checkpointing",
+        "parameters": null
+      }
+    },
+    "HGERE": {
+      "joint": {
+        "mean_seconds": 3076.4256,
+        "std_seconds": 24.109552272906253,
+        "scope": "estimated wall time from Running training to global_step summary, includes dev/checkpointing",
+        "parameters": null
+      },
+      "pruner": {
+        "mean_seconds": 225.4138,
+        "std_seconds": 0.948642556498492,
+        "scope": "estimated wall time from Running training to global_step summary, includes dev/checkpointing",
+        "parameters": null
+      }
+    }
+  }
+}

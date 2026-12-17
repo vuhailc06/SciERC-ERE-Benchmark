@@ -1,0 +1,16 @@
+model,seed,NER,Rel,Rel+,source
+PURE,0,68.2602,49.2275,36.1215,outputs\pure_5seeds_outputs\pure_handoff_seed0\seed_0\run_info.txt
+PURE,1,69.2262,50.739999999999995,38.2664,outputs\pure_5seeds_outputs\pure_handoff_seed1\seed_1\run_info.txt
+PURE,2,69.10079999999999,50.0,39.1121,outputs\pure_5seeds_outputs\pure_handoff_seed2\seed_2\run_info.txt
+PURE,3,68.7041,50.0,37.0143,outputs\pure_5seeds_outputs\pure_handoff_seed3\seed_3\run_info.txt
+PURE,4,68.9982,48.8214,37.6113,outputs\pure_5seeds_outputs\pure_handoff_seed4\seed_4\run_info.txt
+PL-Marker,42,69.86873508353223,51.743929359823404,41.32450331125828,outputs\plmarker_5seeds42_46_outputs\plmarker_seeds42_46\inference\re_models\seed_42\results.json
+HGERE,42,73.2975,53.473,40.4631,outputs\hgere_5seeds_outputs\summary_results.json
+PL-Marker,43,69.98820754716981,51.9369944657301,39.84674329501915,outputs\plmarker_5seeds42_46_outputs\plmarker_seeds42_46\inference\re_models\seed_43\results.json
+HGERE,43,73.7996,54.3562,40.0,outputs\hgere_5seeds_outputs\summary_results.json
+PL-Marker,44,70.17751479289942,52.401010951979785,42.12299915754002,outputs\plmarker_5seeds42_46_outputs\plmarker_seeds42_46\inference\re_models\seed_44\results.json
+HGERE,44,73.4572,53.1659,40.5022,outputs\hgere_5seeds_outputs\summary_results.json
+PL-Marker,45,69.22619047619048,52.404058226731365,40.4058226731363,outputs\plmarker_5seeds42_46_outputs\plmarker_seeds42_46\inference\re_models\seed_45\results.json
+HGERE,45,73.6527,55.1206,42.4665,outputs\hgere_5seeds_outputs\summary_results.json
+PL-Marker,46,70.91898428053206,53.728661275831094,41.95867026055706,outputs\plmarker_5seeds42_46_outputs\plmarker_seeds42_46\inference\re_models\seed_46\results.json
+HGERE,46,73.7534,54.6524,41.7112,outputs\hgere_5seeds_outputs\summary_results.json

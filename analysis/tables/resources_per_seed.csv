@@ -1,0 +1,81 @@
+model,seed,stage,activity,seconds,sentences_per_sec,parameters,hardware,scope,source
+PURE,0,NER,training,949.306606054306,,110196571,RTX PRO 6000,process incl. dev and I/O,outputs\pure_5seeds_outputs\pure_handoff_seed0\seed_0\run_info.txt
+PURE,0,RE,training,787.3736021518707,,109933832,RTX PRO 6000,"process incl. dev, test and I/O",outputs\pure_5seeds_outputs\pure_handoff_seed0\seed_0\run_info.txt
+PURE,0,NER,test,10.646988868713379,51.751721241968845,,RTX PRO 6000,separate NER process incl. startup and I/O,outputs\pure_5seeds_outputs\pure_handoff_seed0\seed_0\run_info.txt
+PURE,1,NER,training,950.4319880008698,,110196571,RTX PRO 6000,process incl. dev and I/O,outputs\pure_5seeds_outputs\pure_handoff_seed1\seed_1\run_info.txt
+PURE,1,RE,training,797.6180891990662,,109933832,RTX PRO 6000,"process incl. dev, test and I/O",outputs\pure_5seeds_outputs\pure_handoff_seed1\seed_1\run_info.txt
+PURE,1,NER,test,10.670183897018433,51.63922246494419,,RTX PRO 6000,separate NER process incl. startup and I/O,outputs\pure_5seeds_outputs\pure_handoff_seed1\seed_1\run_info.txt
+PURE,2,NER,training,940.3112602233887,,110196571,RTX PRO 6000,process incl. dev and I/O,outputs\pure_5seeds_outputs\pure_handoff_seed2\seed_2\run_info.txt
+PURE,2,RE,training,801.4763700962067,,109933832,RTX PRO 6000,"process incl. dev, test and I/O",outputs\pure_5seeds_outputs\pure_handoff_seed2\seed_2\run_info.txt
+PURE,2,NER,test,10.75808048248291,51.217315291252774,,RTX PRO 6000,separate NER process incl. startup and I/O,outputs\pure_5seeds_outputs\pure_handoff_seed2\seed_2\run_info.txt
+PURE,3,NER,training,948.795413017273,,110196571,RTX PRO 6000,process incl. dev and I/O,outputs\pure_5seeds_outputs\pure_handoff_seed3\seed_3\run_info.txt
+PURE,3,RE,training,821.3109040260315,,109933832,RTX PRO 6000,"process incl. dev, test and I/O",outputs\pure_5seeds_outputs\pure_handoff_seed3\seed_3\run_info.txt
+PURE,3,NER,test,10.658365249633789,51.69648319369913,,RTX PRO 6000,separate NER process incl. startup and I/O,outputs\pure_5seeds_outputs\pure_handoff_seed3\seed_3\run_info.txt
+PURE,4,NER,training,944.3840117454529,,110196571,RTX PRO 6000,process incl. dev and I/O,outputs\pure_5seeds_outputs\pure_handoff_seed4\seed_4\run_info.txt
+PURE,4,RE,training,805.5413427352905,,109933832,RTX PRO 6000,"process incl. dev, test and I/O",outputs\pure_5seeds_outputs\pure_handoff_seed4\seed_4\run_info.txt
+PURE,4,NER,test,10.609928369522095,51.93249009887696,,RTX PRO 6000,separate NER process incl. startup and I/O,outputs\pure_5seeds_outputs\pure_handoff_seed4\seed_4\run_info.txt
+PL-Marker,42,NER,training,1932.0759977409998,,109939975,RTX PRO 6000,train() incl. dev and checkpointing,outputs\plmarker_5seeds42_46_outputs\plmarker_seeds42_46\ner_models\seed_42\timings.jsonl
+PL-Marker,42,NER,test,5.5225279919995955,99.77314751472976,,RTX PRO 6000,test evaluate() incl. evaluation and postprocessing,outputs\plmarker_5seeds42_46_outputs\plmarker_seeds42_46\ner_models\seed_42\timings.jsonl
+PL-Marker,42,RE,training,245.5704349069997,,109969185,RTX PRO 6000,train() incl. dev and checkpointing,outputs\plmarker_5seeds42_46_outputs\plmarker_seeds42_46\re_models\seed_42\timings.jsonl
+PL-Marker,42,RE,test,1.6446378050000021,335.02817357405894,,RTX PRO 6000,test evaluate() incl. evaluation and postprocessing,outputs\plmarker_5seeds42_46_outputs\plmarker_seeds42_46\inference\re_models\seed_42\timings.jsonl
+HGERE,42,pruner,training,225.628,,266425602,RTX PRO 6000,start to training summary incl. dev,outputs\hgere_5seeds_outputs\pruner\scierc\seed_42\all_e35305e6f45b.log
+HGERE,42,pruner,test,3.224167,170.8968549085702,,RTX PRO 6000,"logged test evaluation loop, excludes input preparation",outputs\hgere_5seeds_outputs\pruner\scierc\seed_42\console.log
+HGERE,42,joint,training,3068.103,,115015284,RTX PRO 6000,start to training summary incl. dev,outputs\hgere_5seeds_outputs\scierc_scibert\seed_42\all_e35305e6f45b.log
+HGERE,42,joint,test,10.455484,52.69961677527315,,RTX PRO 6000,"logged test evaluation loop, excludes input preparation",outputs\hgere_5seeds_outputs\scierc_scibert\seed_42\console.log
+Traditional,42,grid,training,26.321732500000508,,1318741,"AMD64 Family 25 Model 117, CPU (2 threads)","total development, preprocessing, fitting and dev selection",outputs\traditional_5seeds_outputs\seed_42\results.json
+Traditional,42,NER,fit,10.144157900002028,,891639,"AMD64 Family 25 Model 117, CPU (2 threads)",solver fits across grid,outputs\traditional_5seeds_outputs\seed_42\results.json
+Traditional,42,NER,test,8.734633399999439,63.082212471565825,,"AMD64 Family 25 Model 117, CPU (2 threads)",saved pipeline stage timer,outputs\traditional_5seeds_outputs\seed_42\results.json
+Traditional,42,RE,fit,3.4739980999984255,,427102,"AMD64 Family 25 Model 117, CPU (2 threads)",solver fits across grid,outputs\traditional_5seeds_outputs\seed_42\results.json
+Traditional,42,RE,test,0.2047115000004851,2691.5928025474595,,"AMD64 Family 25 Model 117, CPU (2 threads)",saved pipeline stage timer,outputs\traditional_5seeds_outputs\seed_42\results.json
+PL-Marker,43,NER,training,1910.5023346759995,,109939975,RTX PRO 6000,train() incl. dev and checkpointing,outputs\plmarker_5seeds42_46_outputs\plmarker_seeds42_46\ner_models\seed_43\timings.jsonl
+PL-Marker,43,NER,test,5.428467243999876,101.50194801470421,,RTX PRO 6000,test evaluate() incl. evaluation and postprocessing,outputs\plmarker_5seeds42_46_outputs\plmarker_seeds42_46\ner_models\seed_43\timings.jsonl
+PL-Marker,43,RE,training,244.277590832,,109969185,RTX PRO 6000,train() incl. dev and checkpointing,outputs\plmarker_5seeds42_46_outputs\plmarker_seeds42_46\re_models\seed_43\timings.jsonl
+PL-Marker,43,RE,test,1.6483084649999,334.28209082214073,,RTX PRO 6000,test evaluate() incl. evaluation and postprocessing,outputs\plmarker_5seeds42_46_outputs\plmarker_seeds42_46\inference\re_models\seed_43\timings.jsonl
+HGERE,43,pruner,training,225.815,,266425602,RTX PRO 6000,start to training summary incl. dev,outputs\hgere_5seeds_outputs\pruner\scierc\seed_43\all_e35305e6f45b.log
+HGERE,43,pruner,test,3.186421,172.92128064684485,,RTX PRO 6000,"logged test evaluation loop, excludes input preparation",outputs\hgere_5seeds_outputs\pruner\scierc\seed_43\console.log
+HGERE,43,joint,training,3081.731,,115015284,RTX PRO 6000,start to training summary incl. dev,outputs\hgere_5seeds_outputs\scierc_scibert\seed_43\all_e35305e6f45b.log
+HGERE,43,joint,test,9.191928,59.94389860320925,,RTX PRO 6000,"logged test evaluation loop, excludes input preparation",outputs\hgere_5seeds_outputs\scierc_scibert\seed_43\console.log
+Traditional,43,grid,training,28.300420499999746,,1319854,"AMD64 Family 25 Model 117, CPU (2 threads)","total development, preprocessing, fitting and dev selection",outputs\traditional_5seeds_outputs\seed_43\results.json
+Traditional,43,NER,fit,10.061496799997258,,892752,"AMD64 Family 25 Model 117, CPU (2 threads)",solver fits across grid,outputs\traditional_5seeds_outputs\seed_43\results.json
+Traditional,43,NER,test,8.368167399999948,65.84476309592031,,"AMD64 Family 25 Model 117, CPU (2 threads)",saved pipeline stage timer,outputs\traditional_5seeds_outputs\seed_43\results.json
+Traditional,43,RE,fit,3.230191400001786,,427102,"AMD64 Family 25 Model 117, CPU (2 threads)",solver fits across grid,outputs\traditional_5seeds_outputs\seed_43\results.json
+Traditional,43,RE,test,0.09642279999752645,5714.416092606052,,"AMD64 Family 25 Model 117, CPU (2 threads)",saved pipeline stage timer,outputs\traditional_5seeds_outputs\seed_43\results.json
+PL-Marker,44,NER,training,1917.1251851910001,,109939975,RTX PRO 6000,train() incl. dev and checkpointing,outputs\plmarker_5seeds42_46_outputs\plmarker_seeds42_46\ner_models\seed_44\timings.jsonl
+PL-Marker,44,NER,test,5.462336524999955,100.87258400836161,,RTX PRO 6000,test evaluate() incl. evaluation and postprocessing,outputs\plmarker_5seeds42_46_outputs\plmarker_seeds42_46\ner_models\seed_44\timings.jsonl
+PL-Marker,44,RE,training,242.6876217830004,,109969185,RTX PRO 6000,train() incl. dev and checkpointing,outputs\plmarker_5seeds42_46_outputs\plmarker_seeds42_46\re_models\seed_44\timings.jsonl
+PL-Marker,44,RE,test,1.672247255000002,329.49672864016713,,RTX PRO 6000,test evaluate() incl. evaluation and postprocessing,outputs\plmarker_5seeds42_46_outputs\plmarker_seeds42_46\inference\re_models\seed_44\timings.jsonl
+HGERE,44,pruner,training,225.936,,266425602,RTX PRO 6000,start to training summary incl. dev,outputs\hgere_5seeds_outputs\pruner\scierc\seed_44\all_e35305e6f45b.log
+HGERE,44,pruner,test,3.204722,171.9337902008349,,RTX PRO 6000,"logged test evaluation loop, excludes input preparation",outputs\hgere_5seeds_outputs\pruner\scierc\seed_44\console.log
+HGERE,44,joint,training,3092.978,,115015284,RTX PRO 6000,start to training summary incl. dev,outputs\hgere_5seeds_outputs\scierc_scibert\seed_44\all_e35305e6f45b.log
+HGERE,44,joint,test,9.16513,60.119169067978305,,RTX PRO 6000,"logged test evaluation loop, excludes input preparation",outputs\hgere_5seeds_outputs\scierc_scibert\seed_44\console.log
+Traditional,44,grid,training,24.187554099997215,,1318797,"AMD64 Family 25 Model 117, CPU (2 threads)","total development, preprocessing, fitting and dev selection",outputs\traditional_5seeds_outputs\seed_44\results.json
+Traditional,44,NER,fit,9.675956499999302,,891695,"AMD64 Family 25 Model 117, CPU (2 threads)",solver fits across grid,outputs\traditional_5seeds_outputs\seed_44\results.json
+Traditional,44,NER,test,8.965938099998311,61.45480750085747,,"AMD64 Family 25 Model 117, CPU (2 threads)",saved pipeline stage timer,outputs\traditional_5seeds_outputs\seed_44\results.json
+Traditional,44,RE,fit,2.883647700000438,,427102,"AMD64 Family 25 Model 117, CPU (2 threads)",solver fits across grid,outputs\traditional_5seeds_outputs\seed_44\results.json
+Traditional,44,RE,test,0.19589179999820772,2812.777257675111,,"AMD64 Family 25 Model 117, CPU (2 threads)",saved pipeline stage timer,outputs\traditional_5seeds_outputs\seed_44\results.json
+PL-Marker,45,NER,training,1926.323312693,,109939975,RTX PRO 6000,train() incl. dev and checkpointing,outputs\plmarker_5seeds42_46_outputs\plmarker_seeds42_46\ner_models\seed_45\timings.jsonl
+PL-Marker,45,NER,test,5.440140321999934,101.28415213331085,,RTX PRO 6000,test evaluate() incl. evaluation and postprocessing,outputs\plmarker_5seeds42_46_outputs\plmarker_seeds42_46\ner_models\seed_45\timings.jsonl
+PL-Marker,45,RE,training,242.67608479900082,,109969185,RTX PRO 6000,train() incl. dev and checkpointing,outputs\plmarker_5seeds42_46_outputs\plmarker_seeds42_46\re_models\seed_45\timings.jsonl
+PL-Marker,45,RE,test,1.6476679079987662,334.4120482805523,,RTX PRO 6000,test evaluate() incl. evaluation and postprocessing,outputs\plmarker_5seeds42_46_outputs\plmarker_seeds42_46\inference\re_models\seed_45\timings.jsonl
+HGERE,45,pruner,training,223.733,,266425602,RTX PRO 6000,start to training summary incl. dev,outputs\hgere_5seeds_outputs\pruner\scierc\seed_45\all_e35305e6f45b.log
+HGERE,45,pruner,test,3.270315,168.48529881678064,,RTX PRO 6000,"logged test evaluation loop, excludes input preparation",outputs\hgere_5seeds_outputs\pruner\scierc\seed_45\console.log
+HGERE,45,joint,training,3039.145,,115015284,RTX PRO 6000,start to training summary incl. dev,outputs\hgere_5seeds_outputs\scierc_scibert\seed_45\all_e35305e6f45b.log
+HGERE,45,joint,test,9.163987,60.12666757384095,,RTX PRO 6000,"logged test evaluation loop, excludes input preparation",outputs\hgere_5seeds_outputs\scierc_scibert\seed_45\console.log
+Traditional,45,grid,training,30.615361299998767,,1318874,"AMD64 Family 25 Model 117, CPU (2 threads)","total development, preprocessing, fitting and dev selection",outputs\traditional_5seeds_outputs\seed_45\results.json
+Traditional,45,NER,fit,11.99242679999952,,891772,"AMD64 Family 25 Model 117, CPU (2 threads)",solver fits across grid,outputs\traditional_5seeds_outputs\seed_45\results.json
+Traditional,45,NER,test,7.834300800001074,70.33173911319878,,"AMD64 Family 25 Model 117, CPU (2 threads)",saved pipeline stage timer,outputs\traditional_5seeds_outputs\seed_45\results.json
+Traditional,45,RE,fit,3.4790690999980143,,427102,"AMD64 Family 25 Model 117, CPU (2 threads)",solver fits across grid,outputs\traditional_5seeds_outputs\seed_45\results.json
+Traditional,45,RE,test,0.2204758000007132,2499.1404952299417,,"AMD64 Family 25 Model 117, CPU (2 threads)",saved pipeline stage timer,outputs\traditional_5seeds_outputs\seed_45\results.json
+PL-Marker,46,NER,training,1916.1543819220005,,109939975,RTX PRO 6000,train() incl. dev and checkpointing,outputs\plmarker_5seeds42_46_outputs\plmarker_seeds42_46\ner_models\seed_46\timings.jsonl
+PL-Marker,46,NER,test,5.467343898999388,100.78019787649389,,RTX PRO 6000,test evaluate() incl. evaluation and postprocessing,outputs\plmarker_5seeds42_46_outputs\plmarker_seeds42_46\ner_models\seed_46\timings.jsonl
+PL-Marker,46,RE,training,248.34402417899946,,109969185,RTX PRO 6000,train() incl. dev and checkpointing,outputs\plmarker_5seeds42_46_outputs\plmarker_seeds42_46\re_models\seed_46\timings.jsonl
+PL-Marker,46,RE,test,1.619781002000309,340.16944223913976,,RTX PRO 6000,test evaluate() incl. evaluation and postprocessing,outputs\plmarker_5seeds42_46_outputs\plmarker_seeds42_46\inference\re_models\seed_46\timings.jsonl
+HGERE,46,pruner,training,225.957,,266425602,RTX PRO 6000,start to training summary incl. dev,outputs\hgere_5seeds_outputs\pruner\scierc\seed_46\all_e35305e6f45b.log
+HGERE,46,pruner,test,3.19967,172.2052586673001,,RTX PRO 6000,"logged test evaluation loop, excludes input preparation",outputs\hgere_5seeds_outputs\pruner\scierc\seed_46\console.log
+HGERE,46,joint,training,3100.171,,115015284,RTX PRO 6000,start to training summary incl. dev,outputs\hgere_5seeds_outputs\scierc_scibert\seed_46\all_e35305e6f45b.log
+HGERE,46,joint,test,9.056071,60.843162559127464,,RTX PRO 6000,"logged test evaluation loop, excludes input preparation",outputs\hgere_5seeds_outputs\scierc_scibert\seed_46\console.log
+Traditional,46,grid,training,29.247379599997657,,1318286,"AMD64 Family 25 Model 117, CPU (2 threads)","total development, preprocessing, fitting and dev selection",outputs\traditional_5seeds_outputs\seed_46\results.json
+Traditional,46,NER,fit,12.424337800002832,,891184,"AMD64 Family 25 Model 117, CPU (2 threads)",solver fits across grid,outputs\traditional_5seeds_outputs\seed_46\results.json
+Traditional,46,NER,test,7.06771469999876,77.960136110205,,"AMD64 Family 25 Model 117, CPU (2 threads)",saved pipeline stage timer,outputs\traditional_5seeds_outputs\seed_46\results.json
+Traditional,46,RE,fit,3.497060200003034,,427102,"AMD64 Family 25 Model 117, CPU (2 threads)",solver fits across grid,outputs\traditional_5seeds_outputs\seed_46\results.json
+Traditional,46,RE,test,0.11388850000003004,4838.065300709507,,"AMD64 Family 25 Model 117, CPU (2 threads)",saved pipeline stage timer,outputs\traditional_5seeds_outputs\seed_46\results.json

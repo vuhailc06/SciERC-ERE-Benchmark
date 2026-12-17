@@ -1,0 +1,180 @@
+{
+  "torch": "2.14.1+cpu",
+  "method": "source constructors, meta device",
+  "source_hashes": {
+    "modeling_bert.py": "c7a703d1e61ddc8945331c96c71eebcd32b2a54748cd0730f122c5ad22ea0984",
+    "modules.py": "63d502ddfd6ea5c6dfe63d4e75a0d0e6939565a7e40cb37c39476310367ccf31"
+  },
+  "runs": [
+    {
+      "stage": "pruner",
+      "seed": 42,
+      "parameters": 266425602,
+      "modules": {
+        "bert": 109918464,
+        "dropout": 0,
+        "span_encoder": 155718400,
+        "extra_encoder": 788225,
+        "ner_classifier": 513
+      },
+      "args": "outputs\\hgere_5seeds_outputs\\pruner\\scierc\\seed_42\\training_args.txt",
+      "config": "outputs\\hgere_5seeds_outputs\\pruner\\scierc\\seed_42\\all_e35305e6f45b.log"
+    },
+    {
+      "stage": "pruner",
+      "seed": 43,
+      "parameters": 266425602,
+      "modules": {
+        "bert": 109918464,
+        "dropout": 0,
+        "span_encoder": 155718400,
+        "extra_encoder": 788225,
+        "ner_classifier": 513
+      },
+      "args": "outputs\\hgere_5seeds_outputs\\pruner\\scierc\\seed_43\\training_args.txt",
+      "config": "outputs\\hgere_5seeds_outputs\\pruner\\scierc\\seed_43\\all_e35305e6f45b.log"
+    },
+    {
+      "stage": "pruner",
+      "seed": 44,
+      "parameters": 266425602,
+      "modules": {
+        "bert": 109918464,
+        "dropout": 0,
+        "span_encoder": 155718400,
+        "extra_encoder": 788225,
+        "ner_classifier": 513
+      },
+      "args": "outputs\\hgere_5seeds_outputs\\pruner\\scierc\\seed_44\\training_args.txt",
+      "config": "outputs\\hgere_5seeds_outputs\\pruner\\scierc\\seed_44\\all_e35305e6f45b.log"
+    },
+    {
+      "stage": "pruner",
+      "seed": 45,
+      "parameters": 266425602,
+      "modules": {
+        "bert": 109918464,
+        "dropout": 0,
+        "span_encoder": 155718400,
+        "extra_encoder": 788225,
+        "ner_classifier": 513
+      },
+      "args": "outputs\\hgere_5seeds_outputs\\pruner\\scierc\\seed_45\\training_args.txt",
+      "config": "outputs\\hgere_5seeds_outputs\\pruner\\scierc\\seed_45\\all_e35305e6f45b.log"
+    },
+    {
+      "stage": "pruner",
+      "seed": 46,
+      "parameters": 266425602,
+      "modules": {
+        "bert": 109918464,
+        "dropout": 0,
+        "span_encoder": 155718400,
+        "extra_encoder": 788225,
+        "ner_classifier": 513
+      },
+      "args": "outputs\\hgere_5seeds_outputs\\pruner\\scierc\\seed_46\\training_args.txt",
+      "config": "outputs\\hgere_5seeds_outputs\\pruner\\scierc\\seed_46\\all_e35305e6f45b.log"
+    },
+    {
+      "stage": "joint",
+      "seed": 42,
+      "parameters": 115015284,
+      "modules": {
+        "bert": 109918464,
+        "dropout": 0,
+        "sub_encoder": 614800,
+        "obj_encoder": 614800,
+        "rel_encoder": 320400,
+        "htnnlayer": 3533600,
+        "rel_cls": 5213,
+        "ner_cls": 5607,
+        "sub_layernorm": 800,
+        "obj_layernorm": 800,
+        "rel_layernorm": 800
+      },
+      "args": "outputs\\hgere_5seeds_outputs\\scierc_scibert\\seed_42\\training_args.txt",
+      "config": "outputs\\hgere_5seeds_outputs\\scierc_scibert\\seed_42\\all_e35305e6f45b.log"
+    },
+    {
+      "stage": "joint",
+      "seed": 43,
+      "parameters": 115015284,
+      "modules": {
+        "bert": 109918464,
+        "dropout": 0,
+        "sub_encoder": 614800,
+        "obj_encoder": 614800,
+        "rel_encoder": 320400,
+        "htnnlayer": 3533600,
+        "rel_cls": 5213,
+        "ner_cls": 5607,
+        "sub_layernorm": 800,
+        "obj_layernorm": 800,
+        "rel_layernorm": 800
+      },
+      "args": "outputs\\hgere_5seeds_outputs\\scierc_scibert\\seed_43\\training_args.txt",
+      "config": "outputs\\hgere_5seeds_outputs\\scierc_scibert\\seed_43\\all_e35305e6f45b.log"
+    },
+    {
+      "stage": "joint",
+      "seed": 44,
+      "parameters": 115015284,
+      "modules": {
+        "bert": 109918464,
+        "dropout": 0,
+        "sub_encoder": 614800,
+        "obj_encoder": 614800,
+        "rel_encoder": 320400,
+        "htnnlayer": 3533600,
+        "rel_cls": 5213,
+        "ner_cls": 5607,
+        "sub_layernorm": 800,
+        "obj_layernorm": 800,
+        "rel_layernorm": 800
+      },
+      "args": "outputs\\hgere_5seeds_outputs\\scierc_scibert\\seed_44\\training_args.txt",
+      "config": "outputs\\hgere_5seeds_outputs\\scierc_scibert\\seed_44\\all_e35305e6f45b.log"
+    },
+    {
+      "stage": "joint",
+      "seed": 45,
+      "parameters": 115015284,
+      "modules": {
+        "bert": 109918464,
+        "dropout": 0,
+        "sub_encoder": 614800,
+        "obj_encoder": 614800,
+        "rel_encoder": 320400,
+        "htnnlayer": 3533600,
+        "rel_cls": 5213,
+        "ner_cls": 5607,
+        "sub_layernorm": 800,
+        "obj_layernorm": 800,
+        "rel_layernorm": 800
+      },
+      "args": "outputs\\hgere_5seeds_outputs\\scierc_scibert\\seed_45\\training_args.txt",
+      "config": "outputs\\hgere_5seeds_outputs\\scierc_scibert\\seed_45\\all_e35305e6f45b.log"
+    },
+    {
+      "stage": "joint",
+      "seed": 46,
+      "parameters": 115015284,
+      "modules": {
+        "bert": 109918464,
+        "dropout": 0,
+        "sub_encoder": 614800,
+        "obj_encoder": 614800,
+        "rel_encoder": 320400,
+        "htnnlayer": 3533600,
+        "rel_cls": 5213,
+        "ner_cls": 5607,
+        "sub_layernorm": 800,
+        "obj_layernorm": 800,
+        "rel_layernorm": 800
+      },
+      "args": "outputs\\hgere_5seeds_outputs\\scierc_scibert\\seed_46\\training_args.txt",
+      "config": "outputs\\hgere_5seeds_outputs\\scierc_scibert\\seed_46\\all_e35305e6f45b.log"
+    }
+  ]
+}

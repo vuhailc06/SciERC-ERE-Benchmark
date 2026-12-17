@@ -1,0 +1,9 @@
+--------------------------
+Test result of /tmp/pruner_data/scierc/train.json
+{'f1': 0.5441054430070783, 'precision': 0.3743534627527373, 'recall': 0.9955341193283316, 'f1_overlap': 0.299152836794142, 'p_overlap': 0.17589013544514628, 'r_overlap': 0.9998213647731332}
+--------------------------
+Test result of /tmp/pruner_data/scierc/dev.json
+{'f1': 0.5417227456258411, 'precision': 0.37251272559000465, 'recall': 0.9926017262638718, 'f1_overlap': 0.2873419975075663, 'p_overlap': 0.1679151061173533, 'r_overlap': 0.9950678175092479}
+--------------------------
+Test result of /tmp/pruner_data/scierc/test.json
+{'f1': 0.5473095277274971, 'precision': 0.37864298724954465, 'recall': 0.9869436201780415, 'f1_overlap': 0.2985930638946142, 'p_overlap': 0.17584969389909225, 'r_overlap': 0.9887240356083086}

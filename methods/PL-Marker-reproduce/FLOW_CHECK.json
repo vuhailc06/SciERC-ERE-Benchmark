@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "device": "cpu",
+  "optimizer_steps": 0,
+  "ner_to_re_predictions": true,
+  "author_cli": true,
+  "timings_written": true
+}

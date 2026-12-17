@@ -1,0 +1,318 @@
+{
+  "universes": {
+    "dev": {
+      "sentences": 275,
+      "spans_len8": 44468,
+      "pairs_len8": 8814972,
+      "spans_len12": 60143,
+      "pairs_len12": 16833474
+    },
+    "test": {
+      "sentences": 551,
+      "spans_len8": 91784,
+      "pairs_len8": 18651618,
+      "spans_len12": 124521,
+      "pairs_len12": 35760816
+    }
+  },
+  "runs": [
+    {
+      "split": "dev",
+      "model": "PURE",
+      "seed": "one_run",
+      "max_span_length": 8,
+      "before_spans": 44468,
+      "after_candidates": 848,
+      "after_directed_pairs": 2656,
+      "span_reduction_pct": 98.09301070432672,
+      "hypothetical_all_span_pairs": 8814972,
+      "pair_reduction_pct": 99.96986944484905,
+      "avg_candidates": 3.0836363636363635,
+      "avg_pairs": 9.658181818181818,
+      "max_candidates": 10,
+      "max_pairs": 90,
+      "gold_boundary_recall_pct": 82.73736128236744,
+      "gold_relation_coverage_pct": 70.98901098901099
+    },
+    {
+      "split": "dev",
+      "model": "PL-Marker",
+      "seed": 42,
+      "max_span_length": 8,
+      "before_spans": 44468,
+      "after_candidates": 817,
+      "after_directed_pairs": 2450,
+      "span_reduction_pct": 98.1627237564091,
+      "hypothetical_all_span_pairs": 8814972,
+      "pair_reduction_pct": 99.97220637796694,
+      "avg_candidates": 2.9709090909090907,
+      "avg_pairs": 8.909090909090908,
+      "max_candidates": 9,
+      "max_pairs": 72,
+      "gold_boundary_recall_pct": 81.6276202219482,
+      "gold_relation_coverage_pct": 68.35164835164835
+    },
+    {
+      "split": "dev",
+      "model": "PL-Marker",
+      "seed": 43,
+      "max_span_length": 8,
+      "before_spans": 44468,
+      "after_candidates": 834,
+      "after_directed_pairs": 2588,
+      "span_reduction_pct": 98.12449401817037,
+      "hypothetical_all_span_pairs": 8814972,
+      "pair_reduction_pct": 99.97064085966467,
+      "avg_candidates": 3.0327272727272727,
+      "avg_pairs": 9.41090909090909,
+      "max_candidates": 10,
+      "max_pairs": 90,
+      "gold_boundary_recall_pct": 81.134401972873,
+      "gold_relation_coverage_pct": 68.35164835164835
+    },
+    {
+      "split": "dev",
+      "model": "PL-Marker",
+      "seed": 44,
+      "max_span_length": 8,
+      "before_spans": 44468,
+      "after_candidates": 838,
+      "after_directed_pairs": 2588,
+      "span_reduction_pct": 98.11549878564361,
+      "hypothetical_all_span_pairs": 8814972,
+      "pair_reduction_pct": 99.97064085966467,
+      "avg_candidates": 3.0472727272727274,
+      "avg_pairs": 9.41090909090909,
+      "max_candidates": 9,
+      "max_pairs": 72,
+      "gold_boundary_recall_pct": 82.49075215782985,
+      "gold_relation_coverage_pct": 70.10989010989012
+    },
+    {
+      "split": "dev",
+      "model": "PL-Marker",
+      "seed": 45,
+      "max_span_length": 8,
+      "before_spans": 44468,
+      "after_candidates": 834,
+      "after_directed_pairs": 2600,
+      "span_reduction_pct": 98.12449401817037,
+      "hypothetical_all_span_pairs": 8814972,
+      "pair_reduction_pct": 99.97050472763839,
+      "avg_candidates": 3.0327272727272727,
+      "avg_pairs": 9.454545454545455,
+      "max_candidates": 10,
+      "max_pairs": 90,
+      "gold_boundary_recall_pct": 81.3810110974106,
+      "gold_relation_coverage_pct": 68.13186813186813
+    },
+    {
+      "split": "dev",
+      "model": "PL-Marker",
+      "seed": 46,
+      "max_span_length": 8,
+      "before_spans": 44468,
+      "after_candidates": 841,
+      "after_directed_pairs": 2576,
+      "span_reduction_pct": 98.10875236124855,
+      "hypothetical_all_span_pairs": 8814972,
+      "pair_reduction_pct": 99.97077699169095,
+      "avg_candidates": 3.058181818181818,
+      "avg_pairs": 9.367272727272727,
+      "max_candidates": 9,
+      "max_pairs": 72,
+      "gold_boundary_recall_pct": 83.60049321824907,
+      "gold_relation_coverage_pct": 70.32967032967034
+    },
+    {
+      "split": "dev",
+      "model": "HGERE-pruner",
+      "seed": 46,
+      "max_span_length": 12,
+      "before_spans": 60143,
+      "after_candidates": 2161,
+      "after_directed_pairs": 16466,
+      "span_reduction_pct": 96.40689689573185,
+      "hypothetical_all_span_pairs": 16833474,
+      "pair_reduction_pct": 99.90218299561933,
+      "avg_candidates": 7.858181818181818,
+      "avg_pairs": 59.876363636363635,
+      "max_candidates": 16,
+      "max_pairs": 240,
+      "gold_boundary_recall_pct": 99.26017262638717,
+      "gold_relation_coverage_pct": 98.68131868131869
+    },
+    {
+      "split": "test",
+      "model": "PURE",
+      "seed": "one_run",
+      "max_span_length": 8,
+      "before_spans": 91784,
+      "after_candidates": 1740,
+      "after_directed_pairs": 5386,
+      "span_reduction_pct": 98.10424474854005,
+      "hypothetical_all_span_pairs": 18651618,
+      "pair_reduction_pct": 99.97112314867267,
+      "avg_candidates": 3.1578947368421053,
+      "avg_pairs": 9.774954627949183,
+      "max_candidates": 11,
+      "max_pairs": 110,
+      "gold_boundary_recall_pct": 82.01780415430267,
+      "gold_relation_coverage_pct": 72.8952772073922
+    },
+    {
+      "split": "test",
+      "model": "PL-Marker",
+      "seed": 42,
+      "max_span_length": 8,
+      "before_spans": 91784,
+      "after_candidates": 1667,
+      "after_directed_pairs": 4864,
+      "span_reduction_pct": 98.18377930794038,
+      "hypothetical_all_span_pairs": 18651618,
+      "pair_reduction_pct": 99.97392183348383,
+      "avg_candidates": 3.02540834845735,
+      "avg_pairs": 8.827586206896552,
+      "max_candidates": 10,
+      "max_pairs": 90,
+      "gold_boundary_recall_pct": 79.46587537091987,
+      "gold_relation_coverage_pct": 67.96714579055441
+    },
+    {
+      "split": "test",
+      "model": "PL-Marker",
+      "seed": 43,
+      "max_span_length": 8,
+      "before_spans": 91784,
+      "after_candidates": 1707,
+      "after_directed_pairs": 5158,
+      "span_reduction_pct": 98.14019872744704,
+      "hypothetical_all_span_pairs": 18651618,
+      "pair_reduction_pct": 99.97234556272812,
+      "avg_candidates": 3.098003629764065,
+      "avg_pairs": 9.361161524500908,
+      "max_candidates": 11,
+      "max_pairs": 110,
+      "gold_boundary_recall_pct": 81.06824925816024,
+      "gold_relation_coverage_pct": 70.94455852156058
+    },
+    {
+      "split": "test",
+      "model": "PL-Marker",
+      "seed": 44,
+      "max_span_length": 8,
+      "before_spans": 91784,
+      "after_candidates": 1695,
+      "after_directed_pairs": 5036,
+      "span_reduction_pct": 98.15327290159505,
+      "hypothetical_all_span_pairs": 18651618,
+      "pair_reduction_pct": 99.97299966147709,
+      "avg_candidates": 3.076225045372051,
+      "avg_pairs": 9.139745916515427,
+      "max_candidates": 9,
+      "max_pairs": 72,
+      "gold_boundary_recall_pct": 80.59347181008901,
+      "gold_relation_coverage_pct": 70.84188911704312
+    },
+    {
+      "split": "test",
+      "model": "PL-Marker",
+      "seed": 45,
+      "max_span_length": 8,
+      "before_spans": 91784,
+      "after_candidates": 1675,
+      "after_directed_pairs": 4920,
+      "span_reduction_pct": 98.17506319184172,
+      "hypothetical_all_span_pairs": 18651618,
+      "pair_reduction_pct": 99.97362159143512,
+      "avg_candidates": 3.0399274047186933,
+      "avg_pairs": 8.929219600725952,
+      "max_candidates": 9,
+      "max_pairs": 72,
+      "gold_boundary_recall_pct": 79.8813056379822,
+      "gold_relation_coverage_pct": 69.91786447638604
+    },
+    {
+      "split": "test",
+      "model": "PL-Marker",
+      "seed": 46,
+      "max_span_length": 8,
+      "before_spans": 91784,
+      "after_candidates": 1623,
+      "after_directed_pairs": 4564,
+      "span_reduction_pct": 98.23171794648304,
+      "hypothetical_all_span_pairs": 18651618,
+      "pair_reduction_pct": 99.97553027303047,
+      "avg_candidates": 2.9455535390199636,
+      "avg_pairs": 8.283121597096189,
+      "max_candidates": 9,
+      "max_pairs": 72,
+      "gold_boundary_recall_pct": 79.52522255192878,
+      "gold_relation_coverage_pct": 69.40451745379877
+    },
+    {
+      "split": "test",
+      "model": "HGERE-pruner",
+      "seed": 46,
+      "max_span_length": 12,
+      "before_spans": 124521,
+      "after_candidates": 4392,
+      "after_directed_pairs": 33544,
+      "span_reduction_pct": 96.47288409183993,
+      "hypothetical_all_span_pairs": 35760816,
+      "pair_reduction_pct": 99.90619900843426,
+      "avg_candidates": 7.970961887477314,
+      "avg_pairs": 60.87840290381125,
+      "max_candidates": 16,
+      "max_pairs": 240,
+      "gold_boundary_recall_pct": 98.69436201780415,
+      "gold_relation_coverage_pct": 98.04928131416838
+    }
+  ],
+  "plmarker_summary": {
+    "dev": {
+      "after_candidates": {
+        "mean": 832.8,
+        "std_sample": 9.311283477587823
+      },
+      "after_directed_pairs": {
+        "mean": 2560.4,
+        "std_sample": 62.29606729160357
+      },
+      "span_reduction_pct": {
+        "mean": 98.12719258792839,
+        "std_sample": 0.02093929000086585
+      },
+      "gold_boundary_recall_pct": {
+        "mean": 82.04685573366214,
+        "std_sample": 1.0077838097017284
+      },
+      "gold_relation_coverage_pct": {
+        "mean": 69.05494505494505,
+        "std_sample": 1.0699482588692861
+      }
+    },
+    "test": {
+      "after_candidates": {
+        "mean": 1673.4,
+        "std_sample": 32.323366161339074
+      },
+      "after_directed_pairs": {
+        "mean": 4908.4,
+        "std_sample": 223.2146948567679
+      },
+      "span_reduction_pct": {
+        "mean": 98.17680641506145,
+        "std_sample": 0.03521677652024369
+      },
+      "gold_boundary_recall_pct": {
+        "mean": 80.10682492581601,
+        "std_sample": 0.7001961402375145
+      },
+      "gold_relation_coverage_pct": {
+        "mean": 69.81519507186859,
+        "std_sample": 1.2169681305061317
+      }
+    }
+  }
+}

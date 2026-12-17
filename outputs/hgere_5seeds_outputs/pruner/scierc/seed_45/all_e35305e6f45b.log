@@ -1,0 +1,192 @@
+2026-12-15 19:47:32,611 [MainThread  ] [INFO ]  
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-15 19:47:32,611 [MainThread  ] [WARNI]  Process rank: -1, device: cuda, n_gpu: 1, distributed training: False, 16-bits training: True
+2026-12-15 19:47:32,613 [MainThread  ] [INFO ]  loading configuration file pretrained_models/scibert_scivocab_uncased/config.json
+2026-12-15 19:47:32,613 [MainThread  ] [INFO ]  Model config BertConfig {
+  "architectures": null,
+  "attention_probs_dropout_prob": 0.1,
+  "bos_token_id": null,
+  "do_sample": false,
+  "eos_token_ids": null,
+  "finetuning_task": null,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "id2label": {
+    "0": "LABEL_0",
+    "1": "LABEL_1"
+  },
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "is_decoder": false,
+  "label2id": {
+    "LABEL_0": 0,
+    "LABEL_1": 1
+  },
+  "layer_norm_eps": 1e-12,
+  "length_penalty": 1.0,
+  "max_length": 20,
+  "max_position_embeddings": 512,
+  "model_type": "bert",
+  "num_attention_heads": 12,
+  "num_beams": 1,
+  "num_hidden_layers": 12,
+  "num_labels": 7,
+  "num_return_sequences": 1,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "output_past": true,
+  "pad_token_id": 0,
+  "pruned_heads": {},
+  "repetition_penalty": 1.0,
+  "temperature": 1.0,
+  "top_k": 50,
+  "top_p": 1.0,
+  "torchscript": false,
+  "type_vocab_size": 2,
+  "use_bfloat16": false,
+  "vocab_size": 31090
+}
+
+2026-12-15 19:47:32,614 [MainThread  ] [INFO ]  Model name 'pretrained_models/scibert_scivocab_uncased' not found in model shortcut name list (bert-base-uncased, bert-large-uncased, bert-base-cased, bert-large-cased, bert-base-multilingual-uncased, bert-base-multilingual-cased, bert-base-chinese, bert-base-german-cased, bert-large-uncased-whole-word-masking, bert-large-cased-whole-word-masking, bert-large-uncased-whole-word-masking-finetuned-squad, bert-large-cased-whole-word-masking-finetuned-squad, bert-base-cased-finetuned-mrpc, bert-base-german-dbmdz-cased, bert-base-german-dbmdz-uncased, bert-base-finnish-cased-v1, bert-base-finnish-uncased-v1, bert-base-dutch-cased). Assuming 'pretrained_models/scibert_scivocab_uncased' is a path, a model identifier, or url to a directory containing tokenizer files.
+2026-12-15 19:47:32,614 [MainThread  ] [INFO ]  Didn't find file pretrained_models/scibert_scivocab_uncased/added_tokens.json. We won't load it.
+2026-12-15 19:47:32,614 [MainThread  ] [INFO ]  Didn't find file pretrained_models/scibert_scivocab_uncased/special_tokens_map.json. We won't load it.
+2026-12-15 19:47:32,614 [MainThread  ] [INFO ]  Didn't find file pretrained_models/scibert_scivocab_uncased/tokenizer_config.json. We won't load it.
+2026-12-15 19:47:32,614 [MainThread  ] [INFO ]  loading file pretrained_models/scibert_scivocab_uncased/vocab.txt
+2026-12-15 19:47:32,614 [MainThread  ] [INFO ]  loading file None
+2026-12-15 19:47:32,614 [MainThread  ] [INFO ]  loading file None
+2026-12-15 19:47:32,614 [MainThread  ] [INFO ]  loading file None
+2026-12-15 19:47:32,853 [MainThread  ] [INFO ]  loading weights file pretrained_models/scibert_scivocab_uncased/pytorch_model.bin
+2026-12-15 19:47:34,313 [MainThread  ] [INFO ]  Weights of BertForSpanMarkerNerPruner not initialized from pretrained model: ['span_encoder.weight', 'span_encoder.bias', 'span_encoder.proj11.weight', 'span_encoder.proj11.bias', 'span_encoder.proj12.weight', 'span_encoder.proj12.bias', 'span_encoder.proj21.weight', 'span_encoder.proj21.bias', 'span_encoder.proj22.weight', 'span_encoder.proj22.bias', 'span_encoder.proj1.weight', 'span_encoder.proj1.bias', 'span_encoder.proj2.weight', 'span_encoder.proj2.bias', 'extra_encoder.proj.0.weight', 'extra_encoder.proj.0.bias', 'extra_encoder.attention_params.weight', 'extra_encoder.attention_params.bias', 'extra_encoder.output_proj.weight', 'extra_encoder.output_proj.bias', 'ner_classifier.weight', 'ner_classifier.bias']
+2026-12-15 19:47:34,314 [MainThread  ] [INFO ]  Weights from pretrained model not used in BertForSpanMarkerNerPruner: ['cls.predictions.bias', 'cls.predictions.transform.dense.weight', 'cls.predictions.transform.dense.bias', 'cls.predictions.transform.LayerNorm.weight', 'cls.predictions.transform.LayerNorm.bias', 'cls.predictions.decoder.weight', 'cls.predictions.decoder.bias', 'cls.seq_relationship.weight', 'cls.seq_relationship.bias']
+2026-12-15 19:47:34,314 [MainThread  ] [INFO ]  entity_id: 8494
+2026-12-15 19:47:34,314 [MainThread  ] [INFO ]  mask_id: 104
+2026-12-15 19:47:34,445 [MainThread  ] [INFO ]  Training/evaluation parameters Namespace(data_dir='/tmp/pruner_data/scierc', model_type='bertspanmarkerpruner', model_name_or_path='pretrained_models/scibert_scivocab_uncased', output_dir='/tmp/hgere_runs/pruner/scierc/seed_45', config_name='', tokenizer_name='', cache_dir='', max_seq_length=256, do_train=True, do_eval=False, do_test=False, evaluate_during_training=True, do_lower_case=True, per_gpu_train_batch_size=8, per_gpu_eval_batch_size=32, gradient_accumulation_steps=1, learning_rate=2e-05, learning_rate_span=-1, weight_decay=0.0, adam_epsilon=1e-08, max_grad_norm=1.0, num_train_epochs=5.0, max_steps=-1, warmup_steps=-1, logging_steps=5, save_steps=1000, eval_epochs=1, eval_all_checkpoints=True, no_cuda=False, overwrite_output_dir=True, overwrite_cache=False, seed=45, fp16=True, fp16_opt_level='O1', local_rank=-1, server_ip='', server_port='', save_total_limit=1, train_file='train.json', dev_file='dev.json', test_file='test.json', alpha=1, max_pair_length=64, max_mention_ori_length=12, lminit=True, norm_emb=False, output_results=True, onedropout=True, no_test=False, use_full_layer=-1, shuffle=False, group_edge=False, group_axis=-1, group_sort=False, nocross=True, topk_ratio=0.5, min_mentions_num=3, max_mentions_num=18, extra_repr='attn', biaf_span=True, biaf_factorize=False, biaf_mode=3, rank=768, span_hidden_size=768, span_size=256, hostname='e35305e6f45b', neg_inf=-10000.0, n_gpu=1, device=device(type='cuda'))
+2026-12-15 19:47:35,320 [MainThread  ] [INFO ]  maxL: 334
+2026-12-15 19:47:35,320 [MainThread  ] [INFO ]  maxR: 107
+2026-12-15 19:47:36,107 [MainThread  ] [INFO ]  Using native PyTorch AMP with dtype=torch.bfloat16
+2026-12-15 19:47:36,107 [MainThread  ] [INFO ]  ***** Running training *****
+2026-12-15 19:47:36,107 [MainThread  ] [INFO ]    Num examples = 7518
+2026-12-15 19:47:36,107 [MainThread  ] [INFO ]    Num Epochs = 5
+2026-12-15 19:47:36,107 [MainThread  ] [INFO ]    Instantaneous batch size per GPU = 8
+2026-12-15 19:47:36,107 [MainThread  ] [INFO ]    Total train batch size (w. parallel, distributed & accumulation) = 8
+2026-12-15 19:47:36,107 [MainThread  ] [INFO ]    Gradient Accumulation steps = 1
+2026-12-15 19:47:36,107 [MainThread  ] [INFO ]    Total optimization steps = 4700
+2026-12-15 19:47:36,107 [MainThread  ] [INFO ]    Eval steps = 940
+2026-12-15 19:47:36,109 [MainThread  ] [INFO ]  ------------------Epoch 0 starts.-----------------
+2026-12-15 19:47:36,503 [MainThread  ] [INFO ]  Epoch 0 | step 1/940 | loss=0.7042 | 2.54 it/s
+2026-12-15 19:47:40,977 [MainThread  ] [INFO ]  Epoch 0 | step 100/940 | loss=0.0489 | 20.54 it/s
+2026-12-15 19:47:45,500 [MainThread  ] [INFO ]  Epoch 0 | step 200/940 | loss=0.0170 | 21.30 it/s
+2026-12-15 19:47:50,028 [MainThread  ] [INFO ]  Epoch 0 | step 300/940 | loss=0.0309 | 21.55 it/s
+2026-12-15 19:47:54,555 [MainThread  ] [INFO ]  Epoch 0 | step 400/940 | loss=0.0201 | 21.69 it/s
+2026-12-15 19:47:59,082 [MainThread  ] [INFO ]  Epoch 0 | step 500/940 | loss=0.0178 | 21.76 it/s
+2026-12-15 19:48:03,612 [MainThread  ] [INFO ]  Epoch 0 | step 600/940 | loss=0.0091 | 21.82 it/s
+2026-12-15 19:48:08,138 [MainThread  ] [INFO ]  Epoch 0 | step 700/940 | loss=0.0218 | 21.86 it/s
+2026-12-15 19:48:12,664 [MainThread  ] [INFO ]  Epoch 0 | step 800/940 | loss=0.0104 | 21.88 it/s
+2026-12-15 19:48:17,189 [MainThread  ] [INFO ]  Epoch 0 | step 900/940 | loss=0.0409 | 21.91 it/s
+2026-12-15 19:48:18,996 [MainThread  ] [INFO ]  Epoch 0 | step 940/940 | loss=0.0070 | 21.92 it/s
+2026-12-15 19:48:19,123 [MainThread  ] [INFO ]  maxL: 226
+2026-12-15 19:48:19,123 [MainThread  ] [INFO ]  maxR: 84
+2026-12-15 19:48:19,124 [MainThread  ] [INFO ]  ***** Running evaluation  *****
+2026-12-15 19:48:19,124 [MainThread  ] [INFO ]    Num examples = 1078
+2026-12-15 19:48:19,124 [MainThread  ] [INFO ]    Batch size = 32
+2026-12-15 19:48:20,786 [MainThread  ] [INFO ]    Evaluation done in total 1.661560 secs (648.788007 example per second)
+2026-12-15 19:48:20,786 [MainThread  ] [INFO ]  Result: {'f1': '0.5440', 'precision': '0.3751', 'recall': '0.9901', 'f1_overlap': '0.2866', 'p_overlap': '0.1675', 'r_overlap': '0.9926'}
+2026-12-15 19:48:20,790 [MainThread  ] [INFO ]  Best recall overlap:0.9926 in step:940
+2026-12-15 19:48:20,790 [MainThread  ] [INFO ]  Configuration saved in /tmp/hgere_runs/pruner/scierc/seed_45/checkpoint-940/config.json
+2026-12-15 19:48:21,255 [MainThread  ] [INFO ]  Model weights saved in /tmp/hgere_runs/pruner/scierc/seed_45/checkpoint-940/pytorch_model.bin
+2026-12-15 19:48:21,255 [MainThread  ] [INFO ]  Saving model checkpoint to /tmp/hgere_runs/pruner/scierc/seed_45/checkpoint-940
+2026-12-15 19:48:21,280 [MainThread  ] [INFO ]  >>> lr of epoch0: 1.7778e-05
+2026-12-15 19:48:21,280 [MainThread  ] [INFO ]  >>> Average loss of epoch0: 0.0398
+2026-12-15 19:48:21,280 [MainThread  ] [INFO ]  ------------------Epoch 1 starts.-----------------
+2026-12-15 19:48:21,388 [MainThread  ] [INFO ]  Epoch 1 | step 1/940 | loss=0.0152 | 9.21 it/s
+2026-12-15 19:48:25,863 [MainThread  ] [INFO ]  Epoch 1 | step 100/940 | loss=0.0090 | 21.82 it/s
+2026-12-15 19:48:30,379 [MainThread  ] [INFO ]  Epoch 1 | step 200/940 | loss=0.0169 | 21.98 it/s
+2026-12-15 19:48:34,899 [MainThread  ] [INFO ]  Epoch 1 | step 300/940 | loss=0.0050 | 22.03 it/s
+2026-12-15 19:48:39,421 [MainThread  ] [INFO ]  Epoch 1 | step 400/940 | loss=0.0025 | 22.05 it/s
+2026-12-15 19:48:43,945 [MainThread  ] [INFO ]  Epoch 1 | step 500/940 | loss=0.0037 | 22.06 it/s
+2026-12-15 19:48:48,467 [MainThread  ] [INFO ]  Epoch 1 | step 600/940 | loss=0.0053 | 22.07 it/s
+2026-12-15 19:48:52,999 [MainThread  ] [INFO ]  Epoch 1 | step 700/940 | loss=0.0106 | 22.07 it/s
+2026-12-15 19:48:57,527 [MainThread  ] [INFO ]  Epoch 1 | step 800/940 | loss=0.0049 | 22.07 it/s
+2026-12-15 19:49:02,055 [MainThread  ] [INFO ]  Epoch 1 | step 900/940 | loss=0.0188 | 22.07 it/s
+2026-12-15 19:49:03,863 [MainThread  ] [INFO ]  Epoch 1 | step 940/940 | loss=0.0125 | 22.07 it/s
+2026-12-15 19:49:03,991 [MainThread  ] [INFO ]  maxL: 226
+2026-12-15 19:49:03,991 [MainThread  ] [INFO ]  maxR: 84
+2026-12-15 19:49:03,992 [MainThread  ] [INFO ]  ***** Running evaluation  *****
+2026-12-15 19:49:03,992 [MainThread  ] [INFO ]    Num examples = 1078
+2026-12-15 19:49:03,992 [MainThread  ] [INFO ]    Batch size = 32
+2026-12-15 19:49:05,610 [MainThread  ] [INFO ]    Evaluation done in total 1.617385 secs (666.508112 example per second)
+2026-12-15 19:49:05,610 [MainThread  ] [INFO ]  Result: {'f1': '0.5322', 'precision': '0.3640', 'recall': '0.9889', 'f1_overlap': '0.2863', 'p_overlap': '0.1673', 'r_overlap': '0.9914'}
+2026-12-15 19:49:05,650 [MainThread  ] [INFO ]  >>> lr of epoch1: 1.3333e-05
+2026-12-15 19:49:05,650 [MainThread  ] [INFO ]  >>> Average loss of epoch1: 0.0109
+2026-12-15 19:49:05,650 [MainThread  ] [INFO ]  ------------------Epoch 2 starts.-----------------
+2026-12-15 19:49:05,764 [MainThread  ] [INFO ]  Epoch 2 | step 1/940 | loss=0.0075 | 8.80 it/s
+2026-12-15 19:49:10,255 [MainThread  ] [INFO ]  Epoch 2 | step 100/940 | loss=0.0086 | 21.71 it/s
+2026-12-15 19:49:14,785 [MainThread  ] [INFO ]  Epoch 2 | step 200/940 | loss=0.0028 | 21.89 it/s
+2026-12-15 19:49:19,314 [MainThread  ] [INFO ]  Epoch 2 | step 300/940 | loss=0.0194 | 21.96 it/s
+2026-12-15 19:49:23,843 [MainThread  ] [INFO ]  Epoch 2 | step 400/940 | loss=0.0040 | 21.99 it/s
+2026-12-15 19:49:28,372 [MainThread  ] [INFO ]  Epoch 2 | step 500/940 | loss=0.0097 | 22.00 it/s
+2026-12-15 19:49:32,902 [MainThread  ] [INFO ]  Epoch 2 | step 600/940 | loss=0.0045 | 22.02 it/s
+2026-12-15 19:49:37,429 [MainThread  ] [INFO ]  Epoch 2 | step 700/940 | loss=0.0020 | 22.03 it/s
+2026-12-15 19:49:41,997 [MainThread  ] [INFO ]  Epoch 2 | step 800/940 | loss=0.0089 | 22.01 it/s
+2026-12-15 19:49:46,594 [MainThread  ] [INFO ]  Epoch 2 | step 900/940 | loss=0.0016 | 21.98 it/s
+2026-12-15 19:49:48,430 [MainThread  ] [INFO ]  Epoch 2 | step 940/940 | loss=0.0022 | 21.97 it/s
+2026-12-15 19:49:48,558 [MainThread  ] [INFO ]  maxL: 226
+2026-12-15 19:49:48,558 [MainThread  ] [INFO ]  maxR: 84
+2026-12-15 19:49:48,558 [MainThread  ] [INFO ]  ***** Running evaluation  *****
+2026-12-15 19:49:48,558 [MainThread  ] [INFO ]    Num examples = 1078
+2026-12-15 19:49:48,558 [MainThread  ] [INFO ]    Batch size = 32
+2026-12-15 19:49:50,179 [MainThread  ] [INFO ]    Evaluation done in total 1.620190 secs (665.354006 example per second)
+2026-12-15 19:49:50,179 [MainThread  ] [INFO ]  Result: {'f1': '0.5679', 'precision': '0.3993', 'recall': '0.9827', 'f1_overlap': '0.2845', 'p_overlap': '0.1663', 'r_overlap': '0.9852'}
+2026-12-15 19:49:50,218 [MainThread  ] [INFO ]  >>> lr of epoch2: 8.8889e-06
+2026-12-15 19:49:50,218 [MainThread  ] [INFO ]  >>> Average loss of epoch2: 0.0054
+2026-12-15 19:49:50,218 [MainThread  ] [INFO ]  ------------------Epoch 3 starts.-----------------
+2026-12-15 19:49:50,330 [MainThread  ] [INFO ]  Epoch 3 | step 1/940 | loss=0.0007 | 8.94 it/s
+2026-12-15 19:49:54,894 [MainThread  ] [INFO ]  Epoch 3 | step 100/940 | loss=0.0013 | 21.39 it/s
+2026-12-15 19:49:59,502 [MainThread  ] [INFO ]  Epoch 3 | step 200/940 | loss=0.0027 | 21.54 it/s
+2026-12-15 19:50:04,108 [MainThread  ] [INFO ]  Epoch 3 | step 300/940 | loss=0.0000 | 21.60 it/s
+2026-12-15 19:50:08,712 [MainThread  ] [INFO ]  Epoch 3 | step 400/940 | loss=0.0009 | 21.63 it/s
+2026-12-15 19:50:13,317 [MainThread  ] [INFO ]  Epoch 3 | step 500/940 | loss=0.0003 | 21.65 it/s
+2026-12-15 19:50:17,921 [MainThread  ] [INFO ]  Epoch 3 | step 600/940 | loss=0.0004 | 21.66 it/s
+2026-12-15 19:50:22,525 [MainThread  ] [INFO ]  Epoch 3 | step 700/940 | loss=0.0017 | 21.67 it/s
+2026-12-15 19:50:27,128 [MainThread  ] [INFO ]  Epoch 3 | step 800/940 | loss=0.0053 | 21.67 it/s
+2026-12-15 19:50:31,732 [MainThread  ] [INFO ]  Epoch 3 | step 900/940 | loss=0.0004 | 21.68 it/s
+2026-12-15 19:50:33,570 [MainThread  ] [INFO ]  Epoch 3 | step 940/940 | loss=0.0018 | 21.68 it/s
+2026-12-15 19:50:33,699 [MainThread  ] [INFO ]  maxL: 226
+2026-12-15 19:50:33,699 [MainThread  ] [INFO ]  maxR: 84
+2026-12-15 19:50:33,699 [MainThread  ] [INFO ]  ***** Running evaluation  *****
+2026-12-15 19:50:33,699 [MainThread  ] [INFO ]    Num examples = 1078
+2026-12-15 19:50:33,699 [MainThread  ] [INFO ]    Batch size = 32
+2026-12-15 19:50:35,340 [MainThread  ] [INFO ]    Evaluation done in total 1.641081 secs (656.884103 example per second)
+2026-12-15 19:50:35,341 [MainThread  ] [INFO ]  Result: {'f1': '0.5788', 'precision': '0.4106', 'recall': '0.9803', 'f1_overlap': '0.2838', 'p_overlap': '0.1658', 'r_overlap': '0.9827'}
+2026-12-15 19:50:35,381 [MainThread  ] [INFO ]  >>> lr of epoch3: 4.4444e-06
+2026-12-15 19:50:35,381 [MainThread  ] [INFO ]  >>> Average loss of epoch3: 0.0022
+2026-12-15 19:50:35,381 [MainThread  ] [INFO ]  ------------------Epoch 4 starts.-----------------
+2026-12-15 19:50:35,504 [MainThread  ] [INFO ]  Epoch 4 | step 1/940 | loss=0.0001 | 8.10 it/s
+2026-12-15 19:50:39,991 [MainThread  ] [INFO ]  Epoch 4 | step 100/940 | loss=0.0000 | 21.69 it/s
+2026-12-15 19:50:44,513 [MainThread  ] [INFO ]  Epoch 4 | step 200/940 | loss=0.0011 | 21.90 it/s
+2026-12-15 19:50:49,041 [MainThread  ] [INFO ]  Epoch 4 | step 300/940 | loss=0.0001 | 21.96 it/s
+2026-12-15 19:50:53,571 [MainThread  ] [INFO ]  Epoch 4 | step 400/940 | loss=0.0000 | 21.99 it/s
+2026-12-15 19:50:58,101 [MainThread  ] [INFO ]  Epoch 4 | step 500/940 | loss=0.0000 | 22.01 it/s
+2026-12-15 19:51:02,632 [MainThread  ] [INFO ]  Epoch 4 | step 600/940 | loss=0.0001 | 22.02 it/s
+2026-12-15 19:51:07,161 [MainThread  ] [INFO ]  Epoch 4 | step 700/940 | loss=0.0001 | 22.03 it/s
+2026-12-15 19:51:11,689 [MainThread  ] [INFO ]  Epoch 4 | step 800/940 | loss=0.0004 | 22.03 it/s
+2026-12-15 19:51:16,217 [MainThread  ] [INFO ]  Epoch 4 | step 900/940 | loss=0.0013 | 22.04 it/s
+2026-12-15 19:51:18,025 [MainThread  ] [INFO ]  Epoch 4 | step 940/940 | loss=0.0015 | 22.04 it/s
+2026-12-15 19:51:18,155 [MainThread  ] [INFO ]  maxL: 226
+2026-12-15 19:51:18,155 [MainThread  ] [INFO ]  maxR: 84
+2026-12-15 19:51:18,156 [MainThread  ] [INFO ]  ***** Running evaluation  *****
+2026-12-15 19:51:18,156 [MainThread  ] [INFO ]    Num examples = 1078
+2026-12-15 19:51:18,156 [MainThread  ] [INFO ]    Batch size = 32
+2026-12-15 19:51:19,779 [MainThread  ] [INFO ]    Evaluation done in total 1.622967 secs (664.215683 example per second)
+2026-12-15 19:51:19,779 [MainThread  ] [INFO ]  Result: {'f1': '0.5865', 'precision': '0.4184', 'recall': '0.9803', 'f1_overlap': '0.2838', 'p_overlap': '0.1658', 'r_overlap': '0.9827'}
+2026-12-15 19:51:19,811 [MainThread  ] [INFO ]  >>> lr of epoch4: 0.0000e+00
+2026-12-15 19:51:19,811 [MainThread  ] [INFO ]  >>> Average loss of epoch4: 0.0009
+2026-12-15 19:51:19,840 [MainThread  ] [INFO ]   global_step = 4700, average loss = 0.011834513245855252
+2026-12-15 19:51:19,968 [MainThread  ] [INFO ]  maxL: 226
+2026-12-15 19:51:19,968 [MainThread  ] [INFO ]  maxR: 84
+2026-12-15 19:51:19,968 [MainThread  ] [INFO ]  ***** Running evaluation  *****
+2026-12-15 19:51:19,968 [MainThread  ] [INFO ]    Num examples = 1078
+2026-12-15 19:51:19,968 [MainThread  ] [INFO ]    Batch size = 32
+2026-12-15 19:51:21,595 [MainThread  ] [INFO ]    Evaluation done in total 1.626350 secs (662.833999 example per second)
+2026-12-15 19:51:21,595 [MainThread  ] [INFO ]  Result: {'f1': '0.5865', 'precision': '0.4184', 'recall': '0.9803', 'f1_overlap': '0.2838', 'p_overlap': '0.1658', 'r_overlap': '0.9827'}

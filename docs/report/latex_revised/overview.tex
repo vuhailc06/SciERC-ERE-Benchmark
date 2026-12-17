@@ -1,0 +1,31 @@
+\chaptertitle{Giới thiệu bài toán}
+
+\subsection{Lý do chọn đề tài}
+
+Thông tin trong văn bản thường được thể hiện qua các đối tượng, khái niệm và mối quan hệ giữa chúng. Khi tồn tại dưới dạng ngôn ngữ tự nhiên, những thông tin này khó được tổng hợp và khai thác một cách có hệ thống. Nhu cầu tìm kiếm, tổ chức và kết nối tri thức vì vậy đặt ra bài toán tự động chuyển văn bản thành dữ liệu có cấu trúc, trong đó nhận diện thực thể và trích xuất quan hệ là hai nhiệm vụ nền tảng.
+
+Bài toán trích xuất thực thể và quan hệ, hay \textit{Entity and Relation Extraction} (ERE), hướng đến việc tự động nhận diện các thực thể trong văn bản, xác định loại thực thể và trích xuất các quan hệ ngữ nghĩa giữa chúng. Đây là một bước quan trọng trong quá trình xây dựng đồ thị tri thức từ văn bản. Hai nhiệm vụ nhận diện thực thể và trích xuất quan hệ có sự phụ thuộc chặt chẽ, bởi sai sót về ranh giới hoặc loại thực thể có thể ảnh hưởng đến các quan hệ được dự đoán.
+
+Nhóm lựa chọn đề tài này nhằm tìm hiểu cách các mô hình NLP giải quyết hai nhiệm vụ trên, đặc biệt là sự khác biệt giữa hai hướng tiếp cận \textit{Pipeline ERE} và \textit{Joint ERE}. Với pipeline, nhận diện thực thể và trích xuất quan hệ được tổ chức thành các giai đoạn riêng. Với joint, hai nhiệm vụ có thể tương tác trong quá trình học và suy luận. Nhóm quan tâm đến cách biểu diễn thực thể và cặp thực thể, cách tận dụng ngữ cảnh, cũng như cơ chế khai thác tương tác giữa thông tin thực thể và quan hệ.
+
+PURE, PL-Marker và HGERE được lựa chọn để khảo sát những cách tổ chức hai nhiệm vụ này. PURE xây dựng pipeline với mô hình riêng cho NER và RE; PL-Marker tiếp tục hướng tiếp cận đó nhưng dùng levitated marker và packing để chia sẻ quá trình mã hóa giữa nhiều ứng viên. HGERE chuyển sang lọc span rồi dự đoán đồng thời thực thể và quan hệ, kết hợp mạng neural siêu đồ thị để trao đổi thông tin giữa các biểu diễn. Sự khác biệt này tạo cơ sở để so sánh cách từng phương pháp cân bằng chất lượng trích xuất, mức độ tương tác giữa hai nhiệm vụ và chi phí tính toán. Các cơ chế được nghiên cứu có thể áp dụng cho nhiều miền văn bản thông qua dữ liệu và bộ mã hóa phù hợp.
+
+SciERC được chọn làm bộ dữ liệu thực nghiệm chung vì có chú giải cho cả NER và RE, đồng thời được cả ba công trình sử dụng để đánh giá. Miền khoa học của bộ dữ liệu là bối cảnh khảo sát, còn đối tượng nghiên cứu vẫn là các phương pháp ERE tổng quát. Để làm rõ vai trò của biểu diễn tiền huấn luyện so với đặc trưng thủ công, nhóm bổ sung một hệ thống truyền thống kết hợp MaxEnt và SVM làm mốc so sánh.
+
+\subsection{Mục tiêu nghiên cứu}
+
+Mục tiêu đầu tiên là tìm hiểu bài toán ERE, các yêu cầu của hai nhiệm vụ thành phần và những thách thức khi xác định thực thể, quan hệ trong văn bản. Nhóm khảo sát bộ dữ liệu SciERC, hệ thống nhãn, cách chia dữ liệu và quy tắc đánh giá để thiết lập cơ sở thực nghiệm thống nhất.
+
+Trên cơ sở đó, nhóm nghiên cứu kiến trúc và cơ chế hoạt động của PURE, PL-Marker và HGERE, tập trung vào ba vấn đề: biểu diễn cặp thực thể bằng marker, tổ chức nhiều ứng viên trong một đầu vào và khai thác tương tác giữa thực thể với quan hệ. Các vấn đề này cũng là cơ sở đối chiếu với hệ thống truyền thống, nơi quyết định dựa trên những đặc trưng được thiết kế và trích xuất tường minh.
+
+Với hệ thống truyền thống, nhóm tự cài đặt MaxEnt cho nhận diện thực thể và SVM tuyến tính cho trích xuất quan hệ. Quy trình bao gồm sinh ứng viên, trích xuất đặc trưng, huấn luyện, lựa chọn siêu tham số và giải mã dự đoán. Việc đánh giá cả NER, Rel và Rel+, cùng chi phí tính toán, giúp xác định khả năng và giới hạn của đặc trưng thủ công trên cùng dữ liệu với các mô hình neural.
+
+Với ba mô hình neural, nhóm tái lập trên SciERC trong phạm vi thời gian và tài nguyên hiện có, sau đó đối chiếu kết quả và những khác biệt về thiết lập với công bố gốc. Cả bốn hệ thống được so sánh trên cùng cách chia dữ liệu và cùng quy tắc chấm; kết quả của mỗi phương pháp được tổng hợp từ 5 lượt chạy để phản ánh biến thiên giữa các lần huấn luyện.
+
+Phân tích lỗi là bước tiếp theo để giải thích những khác biệt về chất lượng. Nhóm xem xét lỗi ranh giới, nhầm loại thực thể, lỗi quan hệ và sự lan truyền từ NER sang RE ở cả bốn hệ thống. Kết quả trên thực thể đã gặp và chưa gặp trong train được kết hợp với thống kê luồng ứng viên và các trường hợp dự đoán cụ thể, qua đó xác định những lỗi được cải thiện cũng như những lỗi mới phát sinh. Khi thảo luận vai trò của từng thành phần, báo cáo phân biệt bằng chứng đối chứng trong công trình gốc với kết quả so sánh hệ thống hoàn chỉnh của nhóm.
+
+\subsection{Định hướng thực hiện và so sánh}
+
+Nhóm tập trung so sánh các phương pháp theo hướng tiếp cận, biểu diễn đầu vào, cách xử lý NER và RE, chất lượng trích xuất và tài nguyên tính toán. Dự đoán đã lưu được kiểm tra và chấm lại bằng scorer chung. Phân tích lỗi kết hợp số liệu toàn tập với các trường hợp cụ thể, đồng thời xem xét độ ổn định qua 5 lượt chạy. Demo hỗ trợ khám phá kết quả và minh họa cơ chế xử lý của từng phương pháp.
+
+Thông qua các nội dung trên, báo cáo hướng đến việc làm rõ sự khác biệt về kiến trúc và cơ chế xử lý giữa Pipeline ERE và Joint ERE, đồng thời đánh giá hiệu quả của các hệ thống trên SciERC trong điều kiện thực nghiệm đã triển khai.

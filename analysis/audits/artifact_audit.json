@@ -1,0 +1,839 @@
+{
+  "status": "passed",
+  "scope": "saved TEST prediction structure/gold consistency/common scorer only",
+  "documents": 100,
+  "sentences": 551,
+  "summary": {
+    "HGERE": {
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "NER": {
+        "mean": 73.59206983540139,
+        "std_sample": 0.2108044935841709
+      },
+      "Rel": {
+        "mean": 54.1536281938088,
+        "std_sample": 0.8160454265685986
+      },
+      "Rel+": {
+        "mean": 41.02859326758171,
+        "std_sample": 1.0232872922106584
+      }
+    },
+    "PL-Marker": {
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "NER": {
+        "mean": 70.03592643606478,
+        "std_sample": 0.6094548352624026
+      },
+      "Rel": {
+        "mean": 50.617751303313874,
+        "std_sample": 0.7136497074142755
+      },
+      "Rel+": {
+        "mean": 39.084479533990304,
+        "std_sample": 0.9406263474757774
+      }
+    },
+    "PURE": {
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "NER": {
+        "mean": 68.85789148925319,
+        "std_sample": 0.38574117270952396
+      },
+      "Rel": {
+        "mean": 50.31867372600403,
+        "std_sample": 0.6426537871387181
+      },
+      "Rel+": {
+        "mean": 38.07186697096942,
+        "std_sample": 1.1339685771992853
+      }
+    },
+    "Traditional": {
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "NER": {
+        "mean": 44.58045256283347,
+        "std_sample": 1.4460186576397938
+      },
+      "Rel": {
+        "mean": 15.071318340018525,
+        "std_sample": 0.926520683154712
+      },
+      "Rel+": {
+        "mean": 12.060558914755335,
+        "std_sample": 0.37591295290965554
+      }
+    }
+  },
+  "runs": [
+    {
+      "model": "PURE",
+      "seed": 0,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1620,
+          "TP": 1128,
+          "P": 69.62962962962963,
+          "R": 66.94362017804154,
+          "F1": 68.26021180030257
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 903,
+          "TP": 466,
+          "P": 51.605758582502766,
+          "R": 47.84394250513347,
+          "F1": 49.65370271710176
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 903,
+          "TP": 342,
+          "P": 37.87375415282392,
+          "R": 35.1129363449692,
+          "F1": 36.4411294619073
+        }
+      },
+      "sources": [
+        {
+          "path": "outputs\\pure_5seeds_outputs\\pure_handoff_seed0\\seed_0\\predictions_e2e_test.json",
+          "sha256": "2b98c6709d779547aebe28c2ba80e37134c01ec186c884e58f4ae03542a027b5"
+        }
+      ]
+    },
+    {
+      "model": "PURE",
+      "seed": 1,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1649,
+          "TP": 1154,
+          "P": 69.98180715585202,
+          "R": 68.486646884273,
+          "F1": 69.22615476904619
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 916,
+          "TP": 483,
+          "P": 52.7292576419214,
+          "R": 49.58932238193019,
+          "F1": 51.111111111111114
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 916,
+          "TP": 364,
+          "P": 39.737991266375545,
+          "R": 37.37166324435318,
+          "F1": 38.51851851851852
+        }
+      },
+      "sources": [
+        {
+          "path": "outputs\\pure_5seeds_outputs\\pure_handoff_seed1\\seed_1\\predictions_e2e_test.json",
+          "sha256": "131c49d58d67ed5c9d08b1f4bde5b0d449c9105d355a5d972b4812186e53e395"
+        }
+      ]
+    },
+    {
+      "model": "PURE",
+      "seed": 2,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1629,
+          "TP": 1145,
+          "P": 70.28852056476366,
+          "R": 67.95252225519287,
+          "F1": 69.10078455039228
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 914,
+          "TP": 477,
+          "P": 52.18818380743983,
+          "R": 48.97330595482546,
+          "F1": 50.529661016949156
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 914,
+          "TP": 373,
+          "P": 40.80962800875273,
+          "R": 38.29568788501027,
+          "F1": 39.51271186440678
+        }
+      },
+      "sources": [
+        {
+          "path": "outputs\\pure_5seeds_outputs\\pure_handoff_seed2\\seed_2\\predictions_e2e_test.json",
+          "sha256": "da9f9b5b14247cb3cf846fc9759de212480892a1fb3f56c98e0ec6b361858c8a"
+        }
+      ]
+    },
+    {
+      "model": "PURE",
+      "seed": 3,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1718,
+          "TP": 1169,
+          "P": 68.04423748544819,
+          "R": 69.37685459940653,
+          "F1": 68.70408463120776
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 981,
+          "TP": 495,
+          "P": 50.45871559633027,
+          "R": 50.82135523613963,
+          "F1": 50.63938618925831
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 981,
+          "TP": 368,
+          "P": 37.51274209989806,
+          "R": 37.782340862423,
+          "F1": 37.64705882352941
+        }
+      },
+      "sources": [
+        {
+          "path": "outputs\\pure_5seeds_outputs\\pure_handoff_seed3\\seed_3\\predictions_e2e_test.json",
+          "sha256": "ea75e8f4a28789069428eed55a0b67017b1af312e8cea1f37148c353d3a33fe0"
+        }
+      ]
+    },
+    {
+      "model": "PURE",
+      "seed": 4,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1689,
+          "TP": 1164,
+          "P": 68.9165186500888,
+          "R": 69.08011869436201,
+          "F1": 68.99822169531713
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 935,
+          "TP": 474,
+          "P": 50.6951871657754,
+          "R": 48.6652977412731,
+          "F1": 49.65950759559979
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 935,
+          "TP": 365,
+          "P": 39.037433155080215,
+          "R": 37.474332648870636,
+          "F1": 38.23991618648507
+        }
+      },
+      "sources": [
+        {
+          "path": "outputs\\pure_5seeds_outputs\\pure_handoff_seed4\\seed_4\\predictions_e2e_test.json",
+          "sha256": "f39dac56b8eb7c0e540eb0939015b8ab55b568a0c1526dbff526b87e2744e175"
+        }
+      ]
+    },
+    {
+      "model": "PL-Marker",
+      "seed": 42,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1667,
+          "TP": 1171,
+          "P": 70.24595080983804,
+          "R": 69.49554896142433,
+          "F1": 69.86873508353221
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 955,
+          "TP": 481,
+          "P": 50.36649214659686,
+          "R": 49.383983572895275,
+          "F1": 49.87039917055469
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 955,
+          "TP": 378,
+          "P": 39.58115183246073,
+          "R": 38.809034907597535,
+          "F1": 39.19129082426127
+        }
+      },
+      "sources": [
+        {
+          "path": "outputs\\plmarker_5seeds42_46_outputs\\plmarker_seeds42_46\\ner_models\\seed_42\\ent_pred_test.json",
+          "sha256": "d14394432ed17bf7820bb63f49bc5ea7d2d055773638ddae7c603a9d9e135e4a"
+        },
+        {
+          "path": "outputs\\plmarker_5seeds42_46_outputs\\plmarker_seeds42_46\\inference\\re_models\\seed_42\\pred_results.json",
+          "sha256": "66a3a695dc77e2f8023c63f75dbf8acab2df59da1bb60d0be34b4efc8b360be0"
+        }
+      ]
+    },
+    {
+      "model": "HGERE",
+      "seed": 42,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1663,
+          "TP": 1227,
+          "P": 73.78232110643415,
+          "R": 72.81899109792285,
+          "F1": 73.29749103942652
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 840,
+          "TP": 485,
+          "P": 57.73809523809524,
+          "R": 49.794661190965094,
+          "F1": 53.47298787210585
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 840,
+          "TP": 367,
+          "P": 43.69047619047619,
+          "R": 37.67967145790554,
+          "F1": 40.463065049614116
+        }
+      },
+      "sources": [
+        {
+          "path": "outputs\\hgere_5seeds_outputs\\scierc_scibert\\seed_42\\pred_ent_pred_test.json",
+          "sha256": "e35225b39dc156f2ccba63afde6e83772733e15dd5f25fe97015ed3fc7688ad4"
+        }
+      ]
+    },
+    {
+      "model": "Traditional",
+      "seed": 42,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1809,
+          "TP": 807,
+          "P": 44.61028192371476,
+          "R": 47.89317507418398,
+          "F1": 46.19347452776188
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 1052,
+          "TP": 151,
+          "P": 14.35361216730038,
+          "R": 15.503080082135524,
+          "F1": 14.906219151036526
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 1052,
+          "TP": 124,
+          "P": 11.787072243346008,
+          "R": 12.731006160164272,
+          "F1": 12.240868706811451
+        }
+      },
+      "sources": [
+        {
+          "path": "outputs\\traditional_5seeds_outputs\\seed_42\\pred_test.jsonl",
+          "sha256": "08115e5ee4b12f0ea2d864b96d286bce14dd84e94bc99de10199310cbf79e4ad"
+        }
+      ]
+    },
+    {
+      "model": "PL-Marker",
+      "seed": 43,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1707,
+          "TP": 1187,
+          "P": 69.53719976567076,
+          "R": 70.44510385756676,
+          "F1": 69.98820754716981
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 1032,
+          "TP": 503,
+          "P": 48.74031007751938,
+          "R": 51.64271047227926,
+          "F1": 50.14955134596212
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 1032,
+          "TP": 379,
+          "P": 36.724806201550386,
+          "R": 38.91170431211499,
+          "F1": 37.786640079760716
+        }
+      },
+      "sources": [
+        {
+          "path": "outputs\\plmarker_5seeds42_46_outputs\\plmarker_seeds42_46\\ner_models\\seed_43\\ent_pred_test.json",
+          "sha256": "370f0f1cce23bd95c14c65ff13cd1c6bc18de621e17818e1f07065a0f8e27a7f"
+        },
+        {
+          "path": "outputs\\plmarker_5seeds42_46_outputs\\plmarker_seeds42_46\\inference\\re_models\\seed_43\\pred_results.json",
+          "sha256": "492f3bfdb87eb5bac6bb5d6629de3c8ba58c45b5f7cd9ad543553dcc4f607e61"
+        }
+      ]
+    },
+    {
+      "model": "HGERE",
+      "seed": 43,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1689,
+          "TP": 1245,
+          "P": 73.71225577264654,
+          "R": 73.88724035608308,
+          "F1": 73.79964433906342
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 851,
+          "TP": 496,
+          "P": 58.28437132784959,
+          "R": 50.92402464065709,
+          "F1": 54.35616438356164
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 851,
+          "TP": 365,
+          "P": 42.890716803760284,
+          "R": 37.474332648870636,
+          "F1": 40.0
+        }
+      },
+      "sources": [
+        {
+          "path": "outputs\\hgere_5seeds_outputs\\scierc_scibert\\seed_43\\pred_ent_pred_test.json",
+          "sha256": "0a7830b4f7072c78be72d94ee6109c2f4c2d5540e0b80556ebd4a6bcd36419f4"
+        }
+      ]
+    },
+    {
+      "model": "Traditional",
+      "seed": 43,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1253,
+          "TP": 626,
+          "P": 49.96009577015164,
+          "R": 37.1513353115727,
+          "F1": 42.614023144996594
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 522,
+          "TP": 105,
+          "P": 20.114942528735632,
+          "R": 10.780287474332649,
+          "F1": 14.037433155080214
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 522,
+          "TP": 89,
+          "P": 17.049808429118773,
+          "R": 9.137577002053389,
+          "F1": 11.898395721925134
+        }
+      },
+      "sources": [
+        {
+          "path": "outputs\\traditional_5seeds_outputs\\seed_43\\pred_test.jsonl",
+          "sha256": "454cdde9ec1caee453305c66e1d5a9d2c6bb19588a606064048e608eea459300"
+        }
+      ]
+    },
+    {
+      "model": "PL-Marker",
+      "seed": 44,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1695,
+          "TP": 1186,
+          "P": 69.97050147492625,
+          "R": 70.38575667655786,
+          "F1": 70.1775147928994
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 1073,
+          "TP": 518,
+          "P": 48.275862068965516,
+          "R": 53.18275154004107,
+          "F1": 50.61064973131412
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 1073,
+          "TP": 410,
+          "P": 38.21062441752097,
+          "R": 42.09445585215606,
+          "F1": 40.05862237420615
+        }
+      },
+      "sources": [
+        {
+          "path": "outputs\\plmarker_5seeds42_46_outputs\\plmarker_seeds42_46\\ner_models\\seed_44\\ent_pred_test.json",
+          "sha256": "2695933f3d984546d3c233b99cac0643125728e49ad172121129421a8a9f8609"
+        },
+        {
+          "path": "outputs\\plmarker_5seeds42_46_outputs\\plmarker_seeds42_46\\inference\\re_models\\seed_44\\pred_results.json",
+          "sha256": "075adb446f8deb2e83c5959dabafd9883414e9b9a924b35a862fa647a669c66b"
+        }
+      ]
+    },
+    {
+      "model": "HGERE",
+      "seed": 44,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1653,
+          "TP": 1226,
+          "P": 74.16817906836056,
+          "R": 72.75964391691394,
+          "F1": 73.45715997603355
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 858,
+          "TP": 487,
+          "P": 56.75990675990676,
+          "R": 50.0,
+          "F1": 53.16593886462882
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 858,
+          "TP": 371,
+          "P": 43.24009324009324,
+          "R": 38.09034907597536,
+          "F1": 40.50218340611354
+        }
+      },
+      "sources": [
+        {
+          "path": "outputs\\hgere_5seeds_outputs\\scierc_scibert\\seed_44\\pred_ent_pred_test.json",
+          "sha256": "9e3fa3ae14be702eca387777ee9235be8e18916d469085b98b314a56fef1375c"
+        }
+      ]
+    },
+    {
+      "model": "Traditional",
+      "seed": 44,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1863,
+          "TP": 791,
+          "P": 42.45840042941492,
+          "R": 46.94362017804154,
+          "F1": 44.588500563697856
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 1122,
+          "TP": 160,
+          "P": 14.260249554367201,
+          "R": 16.427104722792606,
+          "F1": 15.267175572519085
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 1122,
+          "TP": 121,
+          "P": 10.784313725490197,
+          "R": 12.42299794661191,
+          "F1": 11.545801526717558
+        }
+      },
+      "sources": [
+        {
+          "path": "outputs\\traditional_5seeds_outputs\\seed_44\\pred_test.jsonl",
+          "sha256": "f86f36ac1252e13518887cb05429d0cc81db42631f265b5963c7432a72be2c5d"
+        }
+      ]
+    },
+    {
+      "model": "PL-Marker",
+      "seed": 45,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1675,
+          "TP": 1163,
+          "P": 69.43283582089552,
+          "R": 69.02077151335311,
+          "F1": 69.22619047619048
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 962,
+          "TP": 491,
+          "P": 51.03950103950104,
+          "R": 50.41067761806981,
+          "F1": 50.72314049586777
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 962,
+          "TP": 373,
+          "P": 38.773388773388774,
+          "R": 38.29568788501027,
+          "F1": 38.53305785123967
+        }
+      },
+      "sources": [
+        {
+          "path": "outputs\\plmarker_5seeds42_46_outputs\\plmarker_seeds42_46\\ner_models\\seed_45\\ent_pred_test.json",
+          "sha256": "54e647b97f6f431429244e8a3bf1bf55952c8c38d945b707c16de73d3233ea6a"
+        },
+        {
+          "path": "outputs\\plmarker_5seeds42_46_outputs\\plmarker_seeds42_46\\inference\\re_models\\seed_45\\pred_results.json",
+          "sha256": "30bf03755566f7ac9f8976b49751bb2c733e35f7adba8b2f4f5cf98c8ee47b18"
+        }
+      ]
+    },
+    {
+      "model": "HGERE",
+      "seed": 45,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1655,
+          "TP": 1230,
+          "P": 74.3202416918429,
+          "R": 72.99703264094956,
+          "F1": 73.65269461077844
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 891,
+          "TP": 514,
+          "P": 57.68799102132436,
+          "R": 52.772073921971256,
+          "F1": 55.120643431635386
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 891,
+          "TP": 396,
+          "P": 44.44444444444444,
+          "R": 40.6570841889117,
+          "F1": 42.466487935656836
+        }
+      },
+      "sources": [
+        {
+          "path": "outputs\\hgere_5seeds_outputs\\scierc_scibert\\seed_45\\pred_ent_pred_test.json",
+          "sha256": "d9079d0ba9eca4ac32d46e36b137de58ff3f8ac2a33d5b1ee113aa38af022139"
+        }
+      ]
+    },
+    {
+      "model": "Traditional",
+      "seed": 45,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1929,
+          "TP": 826,
+          "P": 42.82011404872991,
+          "R": 49.02077151335312,
+          "F1": 45.711123408965136
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 1193,
+          "TP": 179,
+          "P": 15.004191114836546,
+          "R": 18.37782340862423,
+          "F1": 16.52053530226119
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 1193,
+          "TP": 136,
+          "P": 11.399832355406538,
+          "R": 13.963039014373717,
+          "F1": 12.551915089986156
+        }
+      },
+      "sources": [
+        {
+          "path": "outputs\\traditional_5seeds_outputs\\seed_45\\pred_test.jsonl",
+          "sha256": "c1b23ccaf4154040b56f043173901947e1e413e0eb2c622ea216d7cf7f0a8029"
+        }
+      ]
+    },
+    {
+      "model": "PL-Marker",
+      "seed": 46,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1623,
+          "TP": 1173,
+          "P": 72.2735674676525,
+          "R": 69.61424332344214,
+          "F1": 70.91898428053204
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 928,
+          "TP": 492,
+          "P": 53.01724137931034,
+          "R": 50.51334702258727,
+          "F1": 51.73501577287066
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 928,
+          "TP": 379,
+          "P": 40.84051724137931,
+          "R": 38.91170431211499,
+          "F1": 39.8527865404837
+        }
+      },
+      "sources": [
+        {
+          "path": "outputs\\plmarker_5seeds42_46_outputs\\plmarker_seeds42_46\\ner_models\\seed_46\\ent_pred_test.json",
+          "sha256": "46576d7594c8f8d8b368a08dab07811abc595a95ba01142ea92cc68ca0565489"
+        },
+        {
+          "path": "outputs\\plmarker_5seeds42_46_outputs\\plmarker_seeds42_46\\inference\\re_models\\seed_46\\pred_results.json",
+          "sha256": "86fd37b9db24f4b7cb10a3b61a7e8e812712b84ac33de59b942147ec1ec7a405"
+        }
+      ]
+    },
+    {
+      "model": "HGERE",
+      "seed": 46,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1664,
+          "TP": 1235,
+          "P": 74.21875,
+          "R": 73.29376854599407,
+          "F1": 73.75335921170499
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 896,
+          "TP": 511,
+          "P": 57.03125,
+          "R": 52.46406570841889,
+          "F1": 54.6524064171123
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 896,
+          "TP": 390,
+          "P": 43.526785714285715,
+          "R": 40.04106776180698,
+          "F1": 41.711229946524064
+        }
+      },
+      "sources": [
+        {
+          "path": "outputs\\hgere_5seeds_outputs\\scierc_scibert\\seed_46\\pred_ent_pred_test.json",
+          "sha256": "4fb876762d6593bd7108389f049e9adb03d48235a3186eb4915ca2b2cde64915"
+        }
+      ]
+    },
+    {
+      "model": "Traditional",
+      "seed": 46,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1361,
+          "TP": 667,
+          "P": 49.008082292432036,
+          "R": 39.58456973293769,
+          "F1": 43.79514116874589
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 667,
+          "TP": 120,
+          "P": 17.991004497751124,
+          "R": 12.320328542094456,
+          "F1": 14.625228519195613
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 667,
+          "TP": 99,
+          "P": 14.842578710644677,
+          "R": 10.164271047227926,
+          "F1": 12.06581352833638
+        }
+      },
+      "sources": [
+        {
+          "path": "outputs\\traditional_5seeds_outputs\\seed_46\\pred_test.jsonl",
+          "sha256": "efe558bd55575777f0e39decd509d9eae764546492d35636be97773a7b57ef47"
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "HGERE gold-dependent candidate export remains unresolved; scorer does not repair input protocol.",
+    "Original dev checkpoint selection retained; no run selected using test.",
+    "HGERE phase2 seeds share selected pruner46."
+  ]
+}

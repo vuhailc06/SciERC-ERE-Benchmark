@@ -1,0 +1,172 @@
+{
+  "summary": {
+    "PURE": {
+      "NER": {
+        "mean": 68.8579,
+        "std_sample": 0.38575546658472765,
+        "paper": 68.9,
+        "delta": -0.04210000000000491
+      },
+      "Rel": {
+        "mean": 49.75778,
+        "std_sample": 0.7483484429061098,
+        "paper": 50.1,
+        "delta": -0.34222000000000463
+      },
+      "Rel+": {
+        "mean": 37.625119999999995,
+        "std_sample": 1.146354518462766,
+        "paper": 36.8,
+        "delta": 0.8251199999999983
+      }
+    },
+    "PL-Marker": {
+      "NER": {
+        "mean": 70.0359264360648,
+        "std_sample": 0.6094548352624076,
+        "paper": 69.9,
+        "delta": 0.1359264360647927
+      },
+      "Rel": {
+        "mean": 52.44293085601915,
+        "std_sample": 0.7747492811863098,
+        "paper": 53.2,
+        "delta": -0.7570691439808499
+      },
+      "Rel+": {
+        "mean": 41.13174773950216,
+        "std_sample": 0.9851064110480972,
+        "paper": 41.6,
+        "delta": -0.46825226049784163
+      }
+    },
+    "HGERE": {
+      "NER": {
+        "mean": 73.59208,
+        "std_sample": 0.21079223657430954,
+        "paper": 74.9,
+        "delta": -1.30792000000001
+      },
+      "Rel": {
+        "mean": 54.153620000000004,
+        "std_sample": 0.816043020924756,
+        "paper": 55.7,
+        "delta": -1.5463799999999992
+      },
+      "Rel+": {
+        "mean": 41.0286,
+        "std_sample": 1.0232795732349993,
+        "paper": 43.6,
+        "delta": -2.571400000000004
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "model": "PURE",
+      "seed": 0,
+      "NER": 68.2602,
+      "Rel": 49.2275,
+      "Rel+": 36.1215
+    },
+    {
+      "model": "PURE",
+      "seed": 1,
+      "NER": 69.2262,
+      "Rel": 50.739999999999995,
+      "Rel+": 38.2664
+    },
+    {
+      "model": "PURE",
+      "seed": 2,
+      "NER": 69.10079999999999,
+      "Rel": 50.0,
+      "Rel+": 39.1121
+    },
+    {
+      "model": "PURE",
+      "seed": 3,
+      "NER": 68.7041,
+      "Rel": 50.0,
+      "Rel+": 37.0143
+    },
+    {
+      "model": "PURE",
+      "seed": 4,
+      "NER": 68.9982,
+      "Rel": 48.8214,
+      "Rel+": 37.6113
+    },
+    {
+      "model": "PL-Marker",
+      "seed": 42,
+      "NER": 69.86873508353223,
+      "Rel": 51.743929359823404,
+      "Rel+": 41.32450331125828
+    },
+    {
+      "model": "HGERE",
+      "seed": 42,
+      "NER": 73.2975,
+      "Rel": 53.473,
+      "Rel+": 40.4631
+    },
+    {
+      "model": "PL-Marker",
+      "seed": 43,
+      "NER": 69.98820754716981,
+      "Rel": 51.9369944657301,
+      "Rel+": 39.84674329501915
+    },
+    {
+      "model": "HGERE",
+      "seed": 43,
+      "NER": 73.7996,
+      "Rel": 54.3562,
+      "Rel+": 40.0
+    },
+    {
+      "model": "PL-Marker",
+      "seed": 44,
+      "NER": 70.17751479289942,
+      "Rel": 52.401010951979785,
+      "Rel+": 42.12299915754002
+    },
+    {
+      "model": "HGERE",
+      "seed": 44,
+      "NER": 73.4572,
+      "Rel": 53.1659,
+      "Rel+": 40.5022
+    },
+    {
+      "model": "PL-Marker",
+      "seed": 45,
+      "NER": 69.22619047619048,
+      "Rel": 52.404058226731365,
+      "Rel+": 40.4058226731363
+    },
+    {
+      "model": "HGERE",
+      "seed": 45,
+      "NER": 73.6527,
+      "Rel": 55.1206,
+      "Rel+": 42.4665
+    },
+    {
+      "model": "PL-Marker",
+      "seed": 46,
+      "NER": 70.91898428053206,
+      "Rel": 53.728661275831094,
+      "Rel+": 41.95867026055706
+    },
+    {
+      "model": "HGERE",
+      "seed": 46,
+      "NER": 73.7534,
+      "Rel": 54.6524,
+      "Rel+": 41.7112
+    }
+  ],
+  "note": "PURE F1 parsed from original run_info rounded to six decimals; HGERE exported report rounded to four decimals in percent. Original conventions differ across models; use common scorer for cross-system claims."
+}

@@ -1,0 +1,6 @@
+experiment,dataset,backbone,run_id,dev_f1_with_ner,ner_p,ner_r,ner_f1,rel_p,rel_r,rel_f1,rel_p_plus,rel_r_plus,rel_f1_plus
+scierc_scibert,SciERC,SciBERT,seed_42,46.6513,73.7823,72.819,73.2975,57.7381,49.7947,53.473,43.6905,37.6797,40.4631
+scierc_scibert,SciERC,SciBERT,seed_43,46.6439,73.7123,73.8872,73.7996,58.2844,50.924,54.3562,42.8907,37.4743,40.0
+scierc_scibert,SciERC,SciBERT,seed_44,46.765,74.1682,72.7596,73.4572,56.7599,50.0,53.1659,43.2401,38.0903,40.5022
+scierc_scibert,SciERC,SciBERT,seed_45,49.3989,74.3202,72.997,73.6527,57.688,52.7721,55.1206,44.4444,40.6571,42.4665
+scierc_scibert,SciERC,SciBERT,seed_46,47.0325,74.2188,73.2938,73.7534,57.0312,52.4641,54.6524,43.5268,40.0411,41.7112

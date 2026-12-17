@@ -1,0 +1,131 @@
+{
+  "train": {
+    "total": 5598,
+    "longer_than_8": 41,
+    "percent": 0.7324044301536263,
+    "length_histogram": {
+      "1": 1771,
+      "2": 2029,
+      "3": 907,
+      "4": 412,
+      "5": 220,
+      "6": 128,
+      "7": 64,
+      "8": 26,
+      "9": 22,
+      "10": 6,
+      "11": 5,
+      "12": 7,
+      "13": 1
+    },
+    "long_types": {
+      "Method": 17,
+      "Task": 17,
+      "OtherScientificTerm": 6,
+      "Material": 1
+    }
+  },
+  "dev": {
+    "total": 811,
+    "longer_than_8": 5,
+    "percent": 0.6165228113440198,
+    "length_histogram": {
+      "1": 256,
+      "2": 275,
+      "3": 138,
+      "4": 66,
+      "5": 31,
+      "6": 16,
+      "7": 16,
+      "8": 8,
+      "10": 2,
+      "11": 1,
+      "12": 2
+    },
+    "long_types": {
+      "Task": 2,
+      "Method": 3
+    }
+  },
+  "test": {
+    "total": 1685,
+    "longer_than_8": 11,
+    "percent": 0.6528189910979229,
+    "length_histogram": {
+      "1": 506,
+      "2": 635,
+      "3": 280,
+      "4": 119,
+      "5": 66,
+      "6": 36,
+      "7": 21,
+      "8": 11,
+      "9": 5,
+      "10": 3,
+      "11": 2,
+      "13": 1
+    },
+    "long_types": {
+      "Task": 5,
+      "Method": 4,
+      "Material": 2
+    }
+  },
+  "train_dev": {
+    "total": 6409,
+    "longer_than_8": 46,
+    "percent": 0.7177406771727258
+  },
+  "examples": [
+    {
+      "split": "train",
+      "doc_key": "CVPR_2004_21_abs",
+      "span": [
+        16,
+        25,
+        "Method"
+      ],
+      "text": "fusion of measurement information with system dynamics and shape priors"
+    },
+    {
+      "split": "train",
+      "doc_key": "NIPS_2003_18_abs",
+      "span": [
+        6,
+        14,
+        "Task"
+      ],
+      "text": "learning the time-varying shape of a non-rigid 3D object"
+    },
+    {
+      "split": "train",
+      "doc_key": "H90-1060",
+      "span": [
+        21,
+        32,
+        "Task"
+      ],
+      "text": "speaker-independent -LRB- SI -RRB- training of hidden Markov models -LRB- HMM -RRB-"
+    },
+    {
+      "split": "train",
+      "doc_key": "ICML_1995_30_abs",
+      "span": [
+        31,
+        42,
+        "Task"
+      ],
+      "text": "symmetric and asym-metric instances of the traveling salesman problem -LRB- TSP -RRB-"
+    },
+    {
+      "split": "train",
+      "doc_key": "H92-1003",
+      "span": [
+        82,
+        92,
+        "Task"
+      ],
+      "text": "multi-site common evaluation of speech , natural language and spoken language"
+    }
+  ]
+}

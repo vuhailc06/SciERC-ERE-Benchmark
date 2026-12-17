@@ -1,0 +1,674 @@
+{
+  "train": {
+    "rules": {
+      "baseline": {
+        "candidates_before": 14887,
+        "candidates_after": 14887,
+        "gold": 5598,
+        "gold_before": 5573,
+        "gold_after": 5573,
+        "removed_false": 0,
+        "removed_gold": 0,
+        "pairs_before": 114598,
+        "pairs_after": 114598,
+        "relations": 3219,
+        "relations_before": 3212,
+        "relations_after": 3212,
+        "entity_recall_pct": 99.55341193283316,
+        "relation_coverage_pct": 99.78254116185151,
+        "candidate_reduction_pct": 0.0,
+        "pair_reduction_pct": 0.0,
+        "lost_gold_examples": []
+      },
+      "punctuation_only": {
+        "candidates_before": 14887,
+        "candidates_after": 14836,
+        "gold": 5598,
+        "gold_before": 5573,
+        "gold_after": 5573,
+        "removed_false": 51,
+        "removed_gold": 0,
+        "pairs_before": 114598,
+        "pairs_after": 114042,
+        "relations": 3219,
+        "relations_before": 3212,
+        "relations_after": 3212,
+        "entity_recall_pct": 99.55341193283316,
+        "relation_coverage_pct": 99.78254116185151,
+        "candidate_reduction_pct": 0.3425807751729737,
+        "pair_reduction_pct": 0.4851742613309118,
+        "lost_gold_examples": []
+      },
+      "function_boundary": {
+        "candidates_before": 14887,
+        "candidates_after": 14206,
+        "gold": 5598,
+        "gold_before": 5573,
+        "gold_after": 5556,
+        "removed_false": 664,
+        "removed_gold": 17,
+        "pairs_before": 114598,
+        "pairs_after": 104828,
+        "relations": 3219,
+        "relations_before": 3212,
+        "relations_after": 3190,
+        "entity_recall_pct": 99.2497320471597,
+        "relation_coverage_pct": 99.09909909909909,
+        "candidate_reduction_pct": 4.574460939074365,
+        "pair_reduction_pct": 8.525454196408312,
+        "lost_gold_examples": [
+          {
+            "text": "those",
+            "type": "Generic",
+            "doc_key": "W03-2907"
+          },
+          {
+            "text": "that",
+            "type": "Generic",
+            "doc_key": "I05-2021"
+          },
+          {
+            "text": "that",
+            "type": "Generic",
+            "doc_key": "I05-2021"
+          },
+          {
+            "text": "that",
+            "type": "Generic",
+            "doc_key": "P03-2036"
+          },
+          {
+            "text": "these",
+            "type": "Generic",
+            "doc_key": "INTERSPEECH_2006_31_abs"
+          },
+          {
+            "text": "the proposed method",
+            "type": "Method",
+            "doc_key": "CVPR_2012_10_abs"
+          },
+          {
+            "text": "these techniques",
+            "type": "Generic",
+            "doc_key": "A92-1026"
+          },
+          {
+            "text": "this",
+            "type": "Generic",
+            "doc_key": "N03-3010"
+          }
+        ]
+      },
+      "contains_coordination": {
+        "candidates_before": 14887,
+        "candidates_after": 14392,
+        "gold": 5598,
+        "gold_before": 5573,
+        "gold_after": 5374,
+        "removed_false": 296,
+        "removed_gold": 199,
+        "pairs_before": 114598,
+        "pairs_after": 107128,
+        "relations": 3219,
+        "relations_before": 3212,
+        "relations_after": 2996,
+        "entity_recall_pct": 95.99857091818507,
+        "relation_coverage_pct": 93.07238272755514,
+        "candidate_reduction_pct": 3.325048700208233,
+        "pair_reduction_pct": 6.518438367161727,
+        "lost_gold_examples": [
+          {
+            "text": "dimensionality reduction and density estimation algorithm",
+            "type": "Method",
+            "doc_key": "CVPR_2003_18_abs"
+          },
+          {
+            "text": "NAM and electrolaryngeal speech",
+            "type": "Material",
+            "doc_key": "INTERSPEECH_2013_31_abs"
+          },
+          {
+            "text": "internal lexical and syntactical variation",
+            "type": "Metric",
+            "doc_key": "I05-5008"
+          },
+          {
+            "text": "video browsing and retrieval",
+            "type": "Task",
+            "doc_key": "CVPR_1998_10_abs"
+          },
+          {
+            "text": "oscillation between different scene interpretations and poor registration",
+            "type": "OtherScientificTerm",
+            "doc_key": "CVPR_1998_10_abs"
+          },
+          {
+            "text": "semantic and syntactic information",
+            "type": "OtherScientificTerm",
+            "doc_key": "H90-1011"
+          },
+          {
+            "text": "second language and cognitive skill acquisition",
+            "type": "Task",
+            "doc_key": "W99-0408"
+          },
+          {
+            "text": "fusion of measurement information with system dynamics and shape priors",
+            "type": "Method",
+            "doc_key": "CVPR_2004_21_abs"
+          }
+        ]
+      },
+      "contains_comma": {
+        "candidates_before": 14887,
+        "candidates_after": 14725,
+        "gold": 5598,
+        "gold_before": 5573,
+        "gold_after": 5543,
+        "removed_false": 132,
+        "removed_gold": 30,
+        "pairs_before": 114598,
+        "pairs_after": 112156,
+        "relations": 3219,
+        "relations_before": 3212,
+        "relations_after": 3180,
+        "entity_recall_pct": 99.01750625223293,
+        "relation_coverage_pct": 98.78844361602982,
+        "candidate_reduction_pct": 1.0881977564317857,
+        "pair_reduction_pct": 2.1309272413131075,
+        "lost_gold_examples": [
+          {
+            "text": "synthesizing complex , photo-realistic facade images",
+            "type": "Task",
+            "doc_key": "ICCV_2013_36_abs"
+          },
+          {
+            "text": "generic , indicative summaries",
+            "type": "OtherScientificTerm",
+            "doc_key": "X98-1022"
+          },
+          {
+            "text": "English , Arabic and Spanish lexicons",
+            "type": "OtherScientificTerm",
+            "doc_key": "A97-1021"
+          },
+          {
+            "text": "exotic , grammatically correct input",
+            "type": "OtherScientificTerm",
+            "doc_key": "P81-1032"
+          },
+          {
+            "text": "multi-site common evaluation of speech , natural language and spoken language",
+            "type": "Task",
+            "doc_key": "H92-1003"
+          },
+          {
+            "text": "Monolingual , unannotated text",
+            "type": "Material",
+            "doc_key": "P03-1050"
+          },
+          {
+            "text": "multilingual , multimedia data",
+            "type": "Material",
+            "doc_key": "N03-4004"
+          },
+          {
+            "text": "stochastic , graph-based method",
+            "type": "Method",
+            "doc_key": "H05-1115"
+          }
+        ]
+      },
+      "length_gt8": {
+        "candidates_before": 14887,
+        "candidates_after": 14783,
+        "gold": 5598,
+        "gold_before": 5573,
+        "gold_after": 5534,
+        "removed_false": 65,
+        "removed_gold": 39,
+        "pairs_before": 114598,
+        "pairs_after": 113138,
+        "relations": 3219,
+        "relations_before": 3212,
+        "relations_after": 3167,
+        "entity_recall_pct": 98.85673454805287,
+        "relation_coverage_pct": 98.38459148803976,
+        "candidate_reduction_pct": 0.6985960905487976,
+        "pair_reduction_pct": 1.2740187437826123,
+        "lost_gold_examples": [
+          {
+            "text": "fusion of measurement information with system dynamics and shape priors",
+            "type": "Method",
+            "doc_key": "CVPR_2004_21_abs"
+          },
+          {
+            "text": "learning the time-varying shape of a non-rigid 3D object",
+            "type": "Task",
+            "doc_key": "NIPS_2003_18_abs"
+          },
+          {
+            "text": "speaker-independent -LRB- SI -RRB- training of hidden Markov models -LRB- HMM -RRB-",
+            "type": "Task",
+            "doc_key": "H90-1060"
+          },
+          {
+            "text": "symmetric and asym-metric instances of the traveling salesman problem -LRB- TSP -RRB-",
+            "type": "Task",
+            "doc_key": "ICML_1995_30_abs"
+          },
+          {
+            "text": "multi-site common evaluation of speech , natural language and spoken language",
+            "type": "Task",
+            "doc_key": "H92-1003"
+          },
+          {
+            "text": "Hidden Conditional Ordinal Random Field -LRB- H-CORF -RRB- framework",
+            "type": "Method",
+            "doc_key": "CVPR_2012_10_abs"
+          },
+          {
+            "text": "named entity -LRB- NE -RRB- recognition -LRB- NER -RRB- system",
+            "type": "Method",
+            "doc_key": "P02-1060"
+          },
+          {
+            "text": "joint problem of non-rigid image registration and depth estimation",
+            "type": "Task",
+            "doc_key": "ECCV_2016_205_abs"
+          }
+        ]
+      },
+      "single_token": {
+        "candidates_before": 14887,
+        "candidates_after": 8080,
+        "gold": 5598,
+        "gold_before": 5573,
+        "gold_after": 3804,
+        "removed_false": 5038,
+        "removed_gold": 1769,
+        "pairs_before": 114598,
+        "pairs_after": 34718,
+        "relations": 3219,
+        "relations_before": 3212,
+        "relations_after": 1509,
+        "entity_recall_pct": 67.95284030010718,
+        "relation_coverage_pct": 46.87791239515377,
+        "candidate_reduction_pct": 45.724457580439314,
+        "pair_reduction_pct": 69.70453236531178,
+        "lost_gold_examples": [
+          {
+            "text": "English",
+            "type": "Material",
+            "doc_key": "J87-1003"
+          },
+          {
+            "text": "coordinations",
+            "type": "OtherScientificTerm",
+            "doc_key": "J87-1003"
+          },
+          {
+            "text": "agreement",
+            "type": "Generic",
+            "doc_key": "J87-1003"
+          },
+          {
+            "text": "nouns",
+            "type": "OtherScientificTerm",
+            "doc_key": "J87-1003"
+          },
+          {
+            "text": "English",
+            "type": "Material",
+            "doc_key": "J87-1003"
+          },
+          {
+            "text": "languages",
+            "type": "Material",
+            "doc_key": "J87-1003"
+          },
+          {
+            "text": "French",
+            "type": "Material",
+            "doc_key": "J87-1003"
+          },
+          {
+            "text": "English",
+            "type": "Material",
+            "doc_key": "J87-1003"
+          }
+        ]
+      }
+    },
+    "candidate_label_matches_gold_or_nil": 14887,
+    "candidate_labels_total": 14887,
+    "entity_types": {
+      "Material": 542,
+      "OtherScientificTerm": 1536,
+      "Generic": 950,
+      "Method": 1445,
+      "Task": 894,
+      "Metric": 231
+    },
+    "relation_types": {
+      "CONJUNCTION": 400,
+      "FEATURE-OF": 173,
+      "HYPONYM-OF": 298,
+      "USED-FOR": 1690,
+      "PART-OF": 179,
+      "COMPARE": 166,
+      "EVALUATE-FOR": 313
+    }
+  },
+  "dev": {
+    "rules": {
+      "baseline": {
+        "candidates_before": 2161,
+        "candidates_after": 2161,
+        "gold": 811,
+        "gold_before": 805,
+        "gold_after": 805,
+        "removed_false": 0,
+        "removed_gold": 0,
+        "pairs_before": 16466,
+        "pairs_after": 16466,
+        "relations": 455,
+        "relations_before": 449,
+        "relations_after": 449,
+        "entity_recall_pct": 99.26017262638717,
+        "relation_coverage_pct": 98.68131868131869,
+        "candidate_reduction_pct": 0.0,
+        "pair_reduction_pct": 0.0,
+        "lost_gold_examples": []
+      },
+      "punctuation_only": {
+        "candidates_before": 2161,
+        "candidates_after": 2152,
+        "gold": 811,
+        "gold_before": 805,
+        "gold_after": 805,
+        "removed_false": 9,
+        "removed_gold": 0,
+        "pairs_before": 16466,
+        "pairs_after": 16380,
+        "relations": 455,
+        "relations_before": 449,
+        "relations_after": 449,
+        "entity_recall_pct": 99.26017262638717,
+        "relation_coverage_pct": 98.68131868131869,
+        "candidate_reduction_pct": 0.41647385469689713,
+        "pair_reduction_pct": 0.5222883517551291,
+        "lost_gold_examples": []
+      },
+      "function_boundary": {
+        "candidates_before": 2161,
+        "candidates_after": 2074,
+        "gold": 811,
+        "gold_before": 805,
+        "gold_after": 801,
+        "removed_false": 83,
+        "removed_gold": 4,
+        "pairs_before": 16466,
+        "pairs_after": 15246,
+        "relations": 455,
+        "relations_before": 449,
+        "relations_after": 446,
+        "entity_recall_pct": 98.76695437731196,
+        "relation_coverage_pct": 98.02197802197803,
+        "candidate_reduction_pct": 4.02591392873669,
+        "pair_reduction_pct": 7.409206850479777,
+        "lost_gold_examples": [
+          {
+            "text": "this",
+            "type": "Generic",
+            "doc_key": "P84-1047"
+          },
+          {
+            "text": "this",
+            "type": "Generic",
+            "doc_key": "ICCV_2009_47_abs"
+          },
+          {
+            "text": "those",
+            "type": "Generic",
+            "doc_key": "C90-3014"
+          },
+          {
+            "text": "those",
+            "type": "Generic",
+            "doc_key": "E99-1034"
+          }
+        ]
+      },
+      "contains_coordination": {
+        "candidates_before": 2161,
+        "candidates_after": 2097,
+        "gold": 811,
+        "gold_before": 805,
+        "gold_after": 776,
+        "removed_false": 35,
+        "removed_gold": 29,
+        "pairs_before": 16466,
+        "pairs_after": 15492,
+        "relations": 455,
+        "relations_before": 449,
+        "relations_after": 423,
+        "entity_recall_pct": 95.68434032059186,
+        "relation_coverage_pct": 92.96703296703296,
+        "candidate_reduction_pct": 2.961591855622392,
+        "pair_reduction_pct": 5.915219239645331,
+        "lost_gold_examples": [
+          {
+            "text": "computing optical flow , shape , motion , lighting , and albedo",
+            "type": "Task",
+            "doc_key": "ICCV_2003_158_abs"
+          },
+          {
+            "text": "spatial and temporal intensity variation",
+            "type": "OtherScientificTerm",
+            "doc_key": "ICCV_2003_158_abs"
+          },
+          {
+            "text": "dense reconstruction of both textured and texture-less surfaces",
+            "type": "Task",
+            "doc_key": "ICCV_2003_158_abs"
+          },
+          {
+            "text": "estimating affine camera parameters , illumination , shape , and albedo",
+            "type": "Method",
+            "doc_key": "ICCV_2003_158_abs"
+          },
+          {
+            "text": "structure and surface representation of domain entities",
+            "type": "OtherScientificTerm",
+            "doc_key": "P84-1047"
+          },
+          {
+            "text": "task-oriented and goal-directed dialogs",
+            "type": "Material",
+            "doc_key": "C80-1073"
+          },
+          {
+            "text": "on-line encyclopedias and dictionaries",
+            "type": "Material",
+            "doc_key": "H05-1041"
+          },
+          {
+            "text": "positive and negative definition examples",
+            "type": "Material",
+            "doc_key": "H05-1041"
+          }
+        ]
+      },
+      "contains_comma": {
+        "candidates_before": 2161,
+        "candidates_after": 2139,
+        "gold": 811,
+        "gold_before": 805,
+        "gold_after": 800,
+        "removed_false": 17,
+        "removed_gold": 5,
+        "pairs_before": 16466,
+        "pairs_after": 16112,
+        "relations": 455,
+        "relations_before": 449,
+        "relations_after": 441,
+        "entity_recall_pct": 98.64364981504316,
+        "relation_coverage_pct": 96.92307692307692,
+        "candidate_reduction_pct": 1.018047200370198,
+        "pair_reduction_pct": 2.149884610712982,
+        "lost_gold_examples": [
+          {
+            "text": "computing optical flow , shape , motion , lighting , and albedo",
+            "type": "Task",
+            "doc_key": "ICCV_2003_158_abs"
+          },
+          {
+            "text": "estimating affine camera parameters , illumination , shape , and albedo",
+            "type": "Method",
+            "doc_key": "ICCV_2003_158_abs"
+          },
+          {
+            "text": "acoustic , n-gram , and parser probabilities",
+            "type": "OtherScientificTerm",
+            "doc_key": "P04-1030"
+          },
+          {
+            "text": "arbitrary , overlapping features",
+            "type": "OtherScientificTerm",
+            "doc_key": "N04-4028"
+          },
+          {
+            "text": "concise , modular architecture",
+            "type": "Method",
+            "doc_key": "P05-3001"
+          }
+        ]
+      },
+      "length_gt8": {
+        "candidates_before": 2161,
+        "candidates_after": 2146,
+        "gold": 811,
+        "gold_before": 805,
+        "gold_after": 800,
+        "removed_false": 10,
+        "removed_gold": 5,
+        "pairs_before": 16466,
+        "pairs_after": 16256,
+        "relations": 455,
+        "relations_before": 449,
+        "relations_after": 444,
+        "entity_recall_pct": 98.64364981504316,
+        "relation_coverage_pct": 97.58241758241758,
+        "candidate_reduction_pct": 0.6941230911615026,
+        "pair_reduction_pct": 1.275355277541601,
+        "lost_gold_examples": [
+          {
+            "text": "computing optical flow , shape , motion , lighting , and albedo",
+            "type": "Task",
+            "doc_key": "ICCV_2003_158_abs"
+          },
+          {
+            "text": "estimating affine camera parameters , illumination , shape , and albedo",
+            "type": "Method",
+            "doc_key": "ICCV_2003_158_abs"
+          },
+          {
+            "text": "CCLINC -LRB- Common Coalition Language System at Lincoln Laboratory -RRB-",
+            "type": "Method",
+            "doc_key": "H01-1041"
+          },
+          {
+            "text": "one-dimensional -LRB- 1-D -RRB- discrete Fourier transform -LRB- DFT -RRB-",
+            "type": "Method",
+            "doc_key": "CVPR_2003_11_abs"
+          },
+          {
+            "text": "estimates of both scene illuminants and object color -LRB- surface reflectance -RRB-",
+            "type": "Task",
+            "doc_key": "CVPR_2011_293_abs"
+          }
+        ]
+      },
+      "single_token": {
+        "candidates_before": 2161,
+        "candidates_after": 1198,
+        "gold": 811,
+        "gold_before": 805,
+        "gold_after": 550,
+        "removed_false": 708,
+        "removed_gold": 255,
+        "pairs_before": 16466,
+        "pairs_after": 5296,
+        "relations": 455,
+        "relations_before": 449,
+        "relations_after": 208,
+        "entity_recall_pct": 67.81750924784217,
+        "relation_coverage_pct": 45.714285714285715,
+        "candidate_reduction_pct": 44.56270245256826,
+        "pair_reduction_pct": 67.83675452447467,
+        "lost_gold_examples": [
+          {
+            "text": "algorithm",
+            "type": "Generic",
+            "doc_key": "ICCV_2003_158_abs"
+          },
+          {
+            "text": "problem",
+            "type": "Generic",
+            "doc_key": "ICCV_2003_158_abs"
+          },
+          {
+            "text": "motion",
+            "type": "Material",
+            "doc_key": "ICCV_2003_158_abs"
+          },
+          {
+            "text": "algorithm",
+            "type": "Generic",
+            "doc_key": "ICCV_2003_158_abs"
+          },
+          {
+            "text": "cues",
+            "type": "Generic",
+            "doc_key": "ICCV_2003_158_abs"
+          },
+          {
+            "text": "former",
+            "type": "Generic",
+            "doc_key": "ICCV_2003_158_abs"
+          },
+          {
+            "text": "flow",
+            "type": "OtherScientificTerm",
+            "doc_key": "ICCV_2003_158_abs"
+          },
+          {
+            "text": "latter",
+            "type": "Generic",
+            "doc_key": "ICCV_2003_158_abs"
+          }
+        ]
+      }
+    },
+    "candidate_label_matches_gold_or_nil": 2161,
+    "candidate_labels_total": 2161,
+    "entity_types": {
+      "Generic": 147,
+      "Task": 127,
+      "Material": 71,
+      "OtherScientificTerm": 212,
+      "Method": 216,
+      "Metric": 38
+    },
+    "relation_types": {
+      "USED-FOR": 214,
+      "FEATURE-OF": 32,
+      "CONJUNCTION": 59,
+      "HYPONYM-OF": 44,
+      "PART-OF": 27,
+      "EVALUATE-FOR": 50,
+      "COMPARE": 29
+    }
+  }
+}

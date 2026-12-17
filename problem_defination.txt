@@ -1,0 +1,31 @@
+Đề bài tập lớn môn Xử lý ngôn ngữ tự nhiên
+1. Gợi ý bài toán
+Danh sách dưới chỉ là gợi ý, không bắt buộc. Nhóm có thể tự đề xuất một bài toán NLP khác, miễn là đủ lớn để so sánh 2–3 phương pháp, có dữ liệu công khai và được giảng viên duyệt.
+- Phân loại: phân loại chủ đề văn bản, phân tích cảm xúc, phát hiện ngôn từ độc hại, suy luận ngôn ngữ tự nhiên (NLI), độ tương đồng ngữ nghĩa.
+- Gán nhãn chuỗi: tách từ, gán nhãn từ loại (POS), nhận dạng thực thể có tên (NER).
+- Trích xuất thông tin: trích xuất quan hệ, phân tích cảm xúc theo khía cạnh (ABSA).
+- Truy hồi: truy hồi thông tin, tìm kiếm ngữ nghĩa, hỏi đáp (đọc hiểu, miền mở, RAG).
+- Sinh văn bản: tóm tắt văn bản, dịch máy, sửa lỗi chính tả và ngữ pháp, hội thoại.
+
+3. Yêu cầu thực hiện
+- Chọn bài toán. Đăng ký một bài toán, lấy từ gợi ý ở mục 2 hoặc tự đề xuất.
+- Chọn 2–3 paper SOTA trong bài toán đấy có mã nguồn, đại diện cho các thế hệ phương pháp khác nhau, public sau 2020
+- Nộp danh sách paper để giảng viên duyệt trước khi bắt đầu cài đặt, kèm lý do chọn và đường dẫn mã nguồn.
+- Dựng lại (reproduce). Chạy mã nguồn trên bộ dữ liệu mà paper đã dùng (hoặc một phần nếu tài nguyên hạn chế). Ghi lại kết quả đạt được so với kết quả công bố và giải thích chênh lệch.
+- So sánh các phương pháp trên cùng một bộ dữ liệu (cả các phương pháp truyền thống nhắc đến trong paper), cùng cách chia train/dev/test và cùng độ đo. Ghi thêm thời gian huấn luyện, số tham số và phần cứng sử dụng.
+- Phân tích lỗi và giải thích vì sao từng phương pháp mắc lỗi đó.
+- (Điểm cộng) đề xuất một cải tiến nhỏ, hoặc làm demo (Streamlit, Gradio). Được dùng mã nguồn của tác giả hoặc bản cài lại công khai, nhưng phải ghi rõ nguồn và chỉ ra phần nhóm tự viết hoặc chỉnh sửa.
+4. Tiêu chí chọn paper
+Paper được chấp nhận khi đáp ứng đủ các điều kiện sau:
+- Đăng tại hội nghị hoặc tạp chí uy tín (bảng dưới).
+	Hội nghị: 
+	ACL, EMNLP, NAACL
+	EACL, COLING, AACL-IJCNLP, Findings of ACL/EMNLP, CoNLL
+	NeurIPS, ICML, ICLR, AAAI, IJCAI
+	Tạp chí
+	TACL, Computational Linguistics, IEEE/ACM TASLP, JAIR, Natural Language Engineering
+	Cách kiểm tra mức uy tín
+	+ Hội nghị: tra hạng trên CORE Ranking (ưu tiên hạng A*, A).
+	+ Tạp chí: tra Scimago (SJR), ưu tiên Q1, Q2.
+	+ Tham khảo thêm: Google Scholar Metrics.
+- Có mã nguồn công khai, ưu tiên mã chính thức được dẫn trong paper (GitHub, Hugging Face).

@@ -1,0 +1,22 @@
+[
+  {
+    "directory": "methods/HGERE-original",
+    "commit": "d9ebc8bc8c429e872fcc8e4622f1244970313cbd",
+    "origin": "https://github.com/yanzhh/HGERE.git"
+  },
+  {
+    "directory": "methods/HGERE-reproduce",
+    "commit": "a911f3387003f2fba13a23ad1f167d1f67aa1e70",
+    "origin": "https://github.com/ThanhTran220906/HGERE/"
+  },
+  {
+    "directory": "methods/PL-Marker-original",
+    "commit": "dd19a854abec018fd38b0b42312a0c233aef64e2",
+    "origin": "https://github.com/thunlp/PL-Marker.git"
+  },
+  {
+    "directory": "methods/PURE-original",
+    "commit": "b1e9cad39bec10eb3c355dc5a8e4e75dd0afebf5",
+    "origin": "https://github.com/princeton-nlp/PURE.git"
+  }
+]

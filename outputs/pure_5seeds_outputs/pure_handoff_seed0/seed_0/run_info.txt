@@ -1,0 +1,27 @@
+Repo: https://github.com/princeton-nlp/PURE (commit b1e9cad39bec10eb3c355dc5a8e4e75dd0afebf5)
+Env: Kaggle (Offline), GPU NVIDIA RTX PRO 6000 Blackwell Server Edition x1, PyTorch 2.11.0+cu130, Transformers 5.20.2
+Seed: 0 (reused_from_dataset=False)
+Config NER: allenai/scibert_scivocab_uncased (local), ctx=300, bs=16, lr=1e-5, task_lr=5e-4, epochs=100
+Config RE: allenai/scibert_scivocab_uncased (local), ctx=100, max_seq=256, bs=32, lr=2e-5, epochs=10, exact (run_relation.py)
+Params NER: 110196571 | Params RE: 109933832
+Timings (seconds): {"ner_train_dev_s": 949.306606054306, "ner_eval_test_s": 10.646988868713379, "re_train_test_e2e_s": 787.3736021518707, "re_eval_dev_e2e_s": 8.672380447387695, "re_eval_dev_gold_s": 8.860082387924194}
+Patches (transformers 5.x): thay allennlp bằng entity/allen_util.py; AdamW -> torch.optim.AdamW (bỏ correct_bias); init_weights() -> post_init(); self.bert(...)[0]; định nghĩa lại hằng số file_utils.
+
+--- Test E2E (predictions_e2e_test.json) ---
+Evaluation result /kaggle/working/handoff_seed0/seed_0/predictions_e2e_test.json
+NER - P: 0.696296, R: 0.669436, F1: 0.682602
+REL - P: 0.511628, R: 0.474333, F1: 0.492275
+REL (strict) - P: 0.375415, R: 0.348049, F1: 0.361215
+
+--- Dev E2E (predictions_e2e_dev.json) ---
+Evaluation result /kaggle/working/handoff_seed0/seed_0/predictions_e2e_dev.json
+NER - P: 0.732587, R: 0.726264, F1: 0.729412
+REL - P: 0.525424, R: 0.476923, F1: 0.500000
+REL (strict) - P: 0.455206, R: 0.413187, F1: 0.433180
+
+--- Dev Gold (predictions_gold_dev.json — chỉ dùng cột REL để đo lỗi lan truyền) ---
+Evaluation result /kaggle/working/handoff_seed0/seed_0/predictions_gold_dev.json
+NER - P: 0.732587, R: 0.726264, F1: 0.729412
+REL - P: 0.685144, R: 0.679121, F1: 0.682119
+REL (strict) - P: 0.416851, R: 0.413187, F1: 0.415011
+

@@ -1,0 +1,490 @@
+--- PL-Marker\run_acener.py
++++ PL-Marker-reproduce\run_acener.py
+@@ -17,6 +17,10 @@
+ 
+ from __future__ import absolute_import, division, print_function
+ 
++import sys
++from pathlib import Path
++sys.path.insert(0, str(Path(__file__).resolve().parent / 'transformers' / 'src'))
++from compat_utils import timed
+ import argparse
+ import glob
+ import logging
+@@ -173,9 +177,7 @@
+             # if len(self.data) > 5:
+             #     break
+ 
+-            if self.args.output_dir.find('test')!=-1:
+-                if len(self.data) > 5:
+-                    break
++
+ 
+             sentences = data['sentences']
+             for i in range(len(sentences)):
+@@ -455,6 +457,7 @@
+         logger.info("Deleting older checkpoint [{}] due to args.save_total_limit".format(checkpoint))
+         shutil.rmtree(checkpoint)
+ 
++@timed
+ def train(args, model, tokenizer):
+     """ Train the model """
+     if args.local_rank in [-1, 0]:
+@@ -466,7 +469,7 @@
+     train_dataset = ACEDatasetNER(tokenizer=tokenizer, args=args)
+                             
+     train_sampler = RandomSampler(train_dataset) if args.local_rank == -1 else DistributedSampler(train_dataset)
+-    train_dataloader = DataLoader(train_dataset, sampler=train_sampler, batch_size=args.train_batch_size, num_workers=2*int(args.output_dir.find('test')==-1))
++    train_dataloader = DataLoader(train_dataset, sampler=train_sampler, batch_size=args.train_batch_size, num_workers=0)
+ 
+     if args.max_steps > 0:
+         t_total = args.max_steps
+@@ -491,15 +494,12 @@
+             optimizer, num_warmup_steps=args.warmup_steps, num_training_steps=t_total
+         )
+ 
+-    if args.fp16:
+-        try:
+-            from apex import amp
+-        except ImportError:
+-            raise ImportError("Please install apex from https://www.github.com/nvidia/apex to use fp16 training.")
+-        model, optimizer = amp.initialize(model, optimizer, opt_level=args.fp16_opt_level)
++    scaler = torch.amp.GradScaler('cuda', enabled=args.fp16)
++    if args.fp16 and args.device.type != 'cuda':
++        raise ValueError('--fp16 requires CUDA PyTorch and a GPU session')
+     # ori_model = model
+     # multi-gpu training (should be after apex fp16 initialization)
+-    if args.n_gpu > 1:
++    if args.n_gpu > 1 and os.environ.get('PLMARKER_USE_DATAPARALLEL') == '1':
+         model = torch.nn.DataParallel(model)
+ 
+     # Distributed training (should be after apex fp16 initialization)
+@@ -531,7 +531,7 @@
+         #     train_dataset.initialize()
+         #     if args.group_edge:
+         #         train_sampler = RandomSampler(train_dataset) if args.local_rank == -1 else DistributedSampler(train_dataset)
+-        #         train_dataloader = DataLoader(train_dataset, sampler=train_sampler, batch_size=args.train_batch_size, num_workers=2*int(args.output_dir.find('test')==-1))
++        #         train_dataloader = DataLoader(train_dataset, sampler=train_sampler, batch_size=args.train_batch_size, num_workers=0)
+ 
+         epoch_iterator = tqdm(train_dataloader, desc="Iteration", disable=args.local_rank not in [-1, 0])
+         for step, batch in enumerate(epoch_iterator):
+@@ -550,38 +550,37 @@
+             if args.use_full_layer!=-1:
+                 inputs['full_attention_mask']= batch[5]
+ 
+-            outputs = model(**inputs)
++            with torch.autocast(device_type=args.device.type, dtype=torch.float16, enabled=args.fp16):
++                outputs = model(**inputs)
+             loss = outputs[0]  # model outputs are always tuple in pytorch-transformers (see doc)
+   
+             if args.n_gpu > 1:
+-                loss = loss.mean() # mean() to average on multi-gpu parallel training
++                loss = loss.mean()
+             if args.gradient_accumulation_steps > 1:
+                 loss = loss / args.gradient_accumulation_steps
+ 
+-            if args.fp16:
+-                with amp.scale_loss(loss, optimizer) as scaled_loss:
+-                    scaled_loss.backward()
+-            else:
+-                loss.backward()
++            if not torch.isfinite(loss):
++                raise FloatingPointError(f'Nonfinite loss at step {global_step}')
++            scaler.scale(loss).backward()
+ 
+             tr_loss += loss.item()
+ 
+ 
+             if (step + 1) % args.gradient_accumulation_steps == 0:
++                scaler.unscale_(optimizer)
+                 if args.max_grad_norm > 0:
+-                    if args.fp16:
+-                        torch.nn.utils.clip_grad_norm_(amp.master_params(optimizer), args.max_grad_norm)
+-                    else:
+-                        torch.nn.utils.clip_grad_norm_(model.parameters(), args.max_grad_norm)
+-
+-                optimizer.step()
+-                scheduler.step()  # Update learning rate schedule
++                    torch.nn.utils.clip_grad_norm_(model.parameters(), args.max_grad_norm)
++                previous_scale = scaler.get_scale()
++                scaler.step(optimizer)
++                scaler.update()
++                if scaler.get_scale() >= previous_scale:
++                    scheduler.step()  # Skip scheduler if AMP skipped optimizer
+                 model.zero_grad()
+                 global_step += 1
+ 
+                 if args.local_rank in [-1, 0] and args.logging_steps > 0 and global_step % args.logging_steps == 0:
+                     # Log metrics
+-                    tb_writer.add_scalar('lr', scheduler.get_lr()[0], global_step)
++                    tb_writer.add_scalar('lr', scheduler.get_last_lr()[0], global_step)
+                     tb_writer.add_scalar('loss', (tr_loss - logging_loss)/args.logging_steps, global_step)
+                     logging_loss = tr_loss
+ 
+@@ -627,6 +626,7 @@
+     return global_step, tr_loss / global_step, best_f1
+ 
+ 
++@timed
+ def evaluate(args, model, tokenizer, prefix="", do_test=False):
+ 
+     eval_output_dir = args.output_dir
+@@ -644,7 +644,7 @@
+ 
+     eval_sampler = SequentialSampler(eval_dataset) 
+ 
+-    eval_dataloader = DataLoader(eval_dataset, sampler=eval_sampler, batch_size=args.eval_batch_size,  collate_fn=ACEDatasetNER.collate_fn, num_workers=4*int(args.output_dir.find('test')==-1))
++    eval_dataloader = DataLoader(eval_dataset, sampler=eval_sampler, batch_size=args.eval_batch_size,  collate_fn=ACEDatasetNER.collate_fn, num_workers=0)
+ 
+     # Eval!
+     logger.info("***** Running evaluation {} *****".format(prefix))
+@@ -676,7 +676,8 @@
+             if args.use_full_layer!=-1:
+                 inputs['full_attention_mask']= batch[5]
+ 
+-            outputs = model(**inputs)
++            with torch.autocast(device_type=args.device.type, dtype=torch.float16, enabled=args.fp16):
++                outputs = model(**inputs)
+ 
+             ner_logits = outputs[0]
+             ner_logits = torch.nn.functional.softmax(ner_logits, dim=-1)
+@@ -1003,6 +1004,8 @@
+     if args.local_rank == 0:
+         torch.distributed.barrier()  # Make sure only the first process in distributed training will download model & vocab
+ 
++    if os.environ.get('PLMARKER_GRADIENT_CHECKPOINTING') == '1':
++        model.bert.encoder.gradient_checkpointing = True
+     model.to(args.device)
+ 
+     logger.info("Training/evaluation parameters %s", args)
+--- PL-Marker\run_re.py
++++ PL-Marker-reproduce\run_re.py
+@@ -17,6 +17,10 @@
+ 
+ from __future__ import absolute_import, division, print_function
+ 
++import sys
++from pathlib import Path
++sys.path.insert(0, str(Path(__file__).resolve().parent / 'transformers' / 'src'))
++from compat_utils import timed
+ import argparse
+ import glob
+ import logging
+@@ -187,9 +191,7 @@
+         for l_idx, line in enumerate(f):
+             data = json.loads(line)
+ 
+-            if self.args.output_dir.find('test')!=-1:
+-                if len(self.data) > 100:
+-                    break
++
+ 
+             sentences = data['sentences']
+             if 'predicted_ner' in data:       # e2e predict
+@@ -494,6 +496,7 @@
+         logger.info("Deleting older checkpoint [{}] due to args.save_total_limit".format(checkpoint))
+         shutil.rmtree(checkpoint)
+ 
++@timed
+ def train(args, model, tokenizer):
+     """ Train the model """
+     if args.local_rank in [-1, 0]:
+@@ -504,7 +507,7 @@
+     train_dataset = ACEDataset(tokenizer=tokenizer, args=args, max_pair_length=args.max_pair_length)
+ 
+     train_sampler = RandomSampler(train_dataset) if args.local_rank == -1 else DistributedSampler(train_dataset)
+-    train_dataloader = DataLoader(train_dataset, sampler=train_sampler, batch_size=args.train_batch_size, num_workers=4*int(args.output_dir.find('test')==-1))
++    train_dataloader = DataLoader(train_dataset, sampler=train_sampler, batch_size=args.train_batch_size, num_workers=0)
+ 
+     if args.max_steps > 0:
+         t_total = args.max_steps
+@@ -529,15 +532,12 @@
+             optimizer, num_warmup_steps=args.warmup_steps, num_training_steps=t_total
+         )
+ 
+-    if args.fp16:
+-        try:
+-            from apex import amp
+-        except ImportError:
+-            raise ImportError("Please install apex from https://www.github.com/nvidia/apex to use fp16 training.")
+-        model, optimizer = amp.initialize(model, optimizer, opt_level=args.fp16_opt_level)
++    scaler = torch.amp.GradScaler('cuda', enabled=args.fp16)
++    if args.fp16 and args.device.type != 'cuda':
++        raise ValueError('--fp16 requires CUDA PyTorch and a GPU session')
+     # ori_model = model
+     # multi-gpu training (should be after apex fp16 initialization)
+-    if args.n_gpu > 1:
++    if args.n_gpu > 1 and os.environ.get('PLMARKER_USE_DATAPARALLEL') == '1':
+         model = torch.nn.DataParallel(model)
+ 
+     # Distributed training (should be after apex fp16 initialization)
+@@ -591,7 +591,8 @@
+             if args.model_type.endswith('bertonedropoutnersub'):
+                 inputs['sub_ner_labels'] = batch[7]
+ 
+-            outputs = model(**inputs)
++            with torch.autocast(device_type=args.device.type, dtype=torch.float16, enabled=args.fp16):
++                outputs = model(**inputs)
+             loss = outputs[0]  # model outputs are always tuple in pytorch-transformers (see doc)
+             re_loss = outputs[1]
+             ner_loss = outputs[2]
+@@ -603,11 +604,9 @@
+                 re_loss = re_loss / args.gradient_accumulation_steps
+                 ner_loss = ner_loss / args.gradient_accumulation_steps
+ 
+-            if args.fp16:
+-                with amp.scale_loss(loss, optimizer) as scaled_loss:
+-                    scaled_loss.backward()
+-            else:
+-                loss.backward()
++            if not torch.isfinite(loss):
++                raise FloatingPointError(f'Nonfinite loss at step {global_step}')
++            scaler.scale(loss).backward()
+ 
+             tr_loss += loss.item()
+             if re_loss > 0:
+@@ -617,14 +616,14 @@
+ 
+ 
+             if (step + 1) % args.gradient_accumulation_steps == 0:
++                scaler.unscale_(optimizer)
+                 if args.max_grad_norm > 0:
+-                    if args.fp16:
+-                        torch.nn.utils.clip_grad_norm_(amp.master_params(optimizer), args.max_grad_norm)
+-                    else:
+-                        torch.nn.utils.clip_grad_norm_(model.parameters(), args.max_grad_norm)
+-
+-                optimizer.step()
+-                scheduler.step()  # Update learning rate schedule
++                    torch.nn.utils.clip_grad_norm_(model.parameters(), args.max_grad_norm)
++                previous_scale = scaler.get_scale()
++                scaler.step(optimizer)
++                scaler.update()
++                if scaler.get_scale() >= previous_scale:
++                    scheduler.step()  # Skip scheduler if AMP skipped optimizer
+                 model.zero_grad()
+                 global_step += 1
+ 
+@@ -633,7 +632,7 @@
+ 
+                 if args.local_rank in [-1, 0] and args.logging_steps > 0 and global_step % args.logging_steps == 0:
+                     # Log metrics
+-                    tb_writer.add_scalar('lr', scheduler.get_lr()[0], global_step)
++                    tb_writer.add_scalar('lr', scheduler.get_last_lr()[0], global_step)
+                     tb_writer.add_scalar('loss', (tr_loss - logging_loss)/args.logging_steps, global_step)
+                     logging_loss = tr_loss
+ 
+@@ -688,6 +687,7 @@
+ def to_list(tensor):
+     return tensor.detach().cpu().tolist()
+ 
++@timed
+ def evaluate(args, model, tokenizer, prefix="", do_test=False):
+ 
+     eval_output_dir = args.output_dir
+@@ -716,7 +716,7 @@
+     model.eval()
+ 
+     eval_sampler = SequentialSampler(eval_dataset) 
+-    eval_dataloader = DataLoader(eval_dataset, sampler=eval_sampler, batch_size=args.eval_batch_size,  collate_fn=ACEDataset.collate_fn, num_workers=4*int(args.output_dir.find('test')==-1))
++    eval_dataloader = DataLoader(eval_dataset, sampler=eval_sampler, batch_size=args.eval_batch_size,  collate_fn=ACEDataset.collate_fn, num_workers=0)
+ 
+     # Eval!
+     logger.info("  Num examples = %d", len(eval_dataset))
+@@ -743,7 +743,8 @@
+             if args.model_type.find('span')!=-1:
+                 inputs['mention_pos'] = batch[4]
+ 
+-            outputs = model(**inputs)
++            with torch.autocast(device_type=args.device.type, dtype=torch.float16, enabled=args.fp16):
++                outputs = model(**inputs)
+ 
+             logits = outputs[0]
+ 
+@@ -1251,6 +1252,8 @@
+     if args.local_rank == 0:
+         torch.distributed.barrier()  # Make sure only the first process in distributed training will download model & vocab
+ 
++    if os.environ.get('PLMARKER_GRADIENT_CHECKPOINTING') == '1':
++        model.bert.encoder.gradient_checkpointing = True
+     model.to(args.device)
+ 
+     logger.info("Training/evaluation parameters %s", args)
+--- PL-Marker\transformers\src\transformers\modeling_bert.py
++++ PL-Marker-reproduce\transformers\src\transformers\modeling_bert.py
+@@ -21,6 +21,7 @@
+ import os
+ 
+ import torch
++from torch.utils.checkpoint import checkpoint
+ from torch import nn
+ from torch.nn import CrossEntropyLoss, MSELoss, BCEWithLogitsLoss
+ 
+@@ -412,9 +413,11 @@
+             if self.output_hidden_states:
+                 all_hidden_states = all_hidden_states + (hidden_states,)
+ 
+-            layer_outputs = layer_module(
+-                hidden_states, attention_mask, head_mask[i], encoder_hidden_states, encoder_attention_mask
+-            )
++            layer_args = (hidden_states, attention_mask, head_mask[i], encoder_hidden_states, encoder_attention_mask)
++            if getattr(self, 'gradient_checkpointing', False) and self.training:
++                layer_outputs = checkpoint(layer_module, *layer_args, use_reentrant=False, preserve_rng_state=True)
++            else:
++                layer_outputs = layer_module(*layer_args)
+             hidden_states = layer_outputs[0]
+ 
+             if self.output_attentions:
+@@ -743,7 +746,7 @@
+         # positions we want to attend and -10000.0 for masked positions.
+         # Since we are adding it to the raw scores before the softmax, this is
+         # effectively the same as removing these entirely.
+-        extended_attention_mask = extended_attention_mask.to(dtype=next(self.parameters()).dtype)  # fp16 compatibility
++        extended_attention_mask = extended_attention_mask.to(dtype=next(self.encoder.layer.parameters()).dtype)  # fp16 compatibility
+         extended_attention_mask = (1.0 - extended_attention_mask) * -10000.0
+ 
+         # If a 2D ou 3D attention mask is provided for the cross-attention
+@@ -766,7 +769,7 @@
+                 )
+ 
+             encoder_extended_attention_mask = encoder_extended_attention_mask.to(
+-                dtype=next(self.parameters()).dtype
++                dtype=next(self.encoder.layer.parameters()).dtype
+             )  # fp16 compatibility
+             encoder_extended_attention_mask = (1.0 - encoder_extended_attention_mask) * -10000.0
+         else:
+@@ -786,7 +789,7 @@
+                     head_mask.unsqueeze(1).unsqueeze(-1).unsqueeze(-1)
+                 )  # We can specify head_mask for each layer
+             head_mask = head_mask.to(
+-                dtype=next(self.parameters()).dtype
++                dtype=next(self.encoder.layer.parameters()).dtype
+             )  # switch to fload if need + fp16 compatibility
+         else:
+             head_mask = [None] * self.config.num_hidden_layers
+@@ -878,6 +881,7 @@
+ 
+         from transformers import BertTokenizer, BertForPreTraining
+         import torch
++from torch.utils.checkpoint import checkpoint
+ 
+         tokenizer = BertTokenizer.from_pretrained('bert-base-uncased')
+         model = BertForPreTraining.from_pretrained('bert-base-uncased')
+@@ -978,6 +982,7 @@
+ 
+             from transformers import BertTokenizer, BertForMaskedLM
+             import torch
++from torch.utils.checkpoint import checkpoint
+ 
+             tokenizer = BertTokenizer.from_pretrained('bert-base-uncased')
+             model = BertForMaskedLM.from_pretrained('bert-base-uncased')
+@@ -1079,6 +1084,7 @@
+ 
+         from transformers import BertTokenizer, BertForNextSentencePrediction
+         import torch
++from torch.utils.checkpoint import checkpoint
+ 
+         tokenizer = BertTokenizer.from_pretrained('bert-base-uncased')
+         model = BertForNextSentencePrediction.from_pretrained('bert-base-uncased')
+@@ -1168,6 +1174,7 @@
+ 
+         from transformers import BertTokenizer, BertForSequenceClassification
+         import torch
++from torch.utils.checkpoint import checkpoint
+ 
+         tokenizer = BertTokenizer.from_pretrained('bert-base-uncased')
+         model = BertForSequenceClassification.from_pretrained('bert-base-uncased')
+@@ -1338,6 +1345,7 @@
+ 
+         from transformers import BertTokenizer, BertForMultipleChoice
+         import torch
++from torch.utils.checkpoint import checkpoint
+ 
+         tokenizer = BertTokenizer.from_pretrained('bert-base-uncased')
+         model = BertForMultipleChoice.from_pretrained('bert-base-uncased')
+@@ -1436,6 +1444,7 @@
+ 
+         from transformers import BertTokenizer, BertForTokenClassification
+         import torch
++from torch.utils.checkpoint import checkpoint
+ 
+         tokenizer = BertTokenizer.from_pretrained('bert-base-uncased')
+         model = BertForTokenClassification.from_pretrained('bert-base-uncased')
+@@ -1539,6 +1548,7 @@
+ 
+         from transformers import BertTokenizer, BertForQuestionAnswering
+         import torch
++from torch.utils.checkpoint import checkpoint
+ 
+         tokenizer = BertTokenizer.from_pretrained('bert-base-uncased')
+         model = BertForQuestionAnswering.from_pretrained('bert-large-uncased-whole-word-masking-finetuned-squad')
+@@ -3026,7 +3036,7 @@
+         
+     
+         extended_attention_mask = attention_mask.unsqueeze(1).unsqueeze(2)
+-        extended_attention_mask = extended_attention_mask.to(dtype=next(self.parameters()).dtype) # fp16 compatibility
++        extended_attention_mask = extended_attention_mask.to(dtype=next(self.bert.parameters()).dtype) # fp16 compatibility
+         extended_attention_mask = (1.0 - extended_attention_mask) * -10000.0
+         sequence_output = self.origin_layer(sequence_output_0, extended_attention_mask)[0]
+ 
+--- PL-Marker\transformers\src\transformers\modeling_utils.py
++++ PL-Marker-reproduce\transformers\src\transformers\modeling_utils.py
+@@ -471,7 +471,7 @@
+ 
+         if state_dict is None and not from_tf:
+             try:
+-                state_dict = torch.load(resolved_archive_file, map_location="cpu")
++                state_dict = torch.load(resolved_archive_file, map_location="cpu", weights_only=True)
+             except Exception:
+                 raise OSError(
+                     "Unable to load weights from pytorch checkpoint file. "
+--- PL-Marker\transformers\src\transformers\optimization.py
++++ PL-Marker-reproduce\transformers\src\transformers\optimization.py
+@@ -152,8 +152,8 @@
+ 
+                 # Decay the first and second moment running average coefficient
+                 # In-place operations to update the averages at the same time
+-                exp_avg.mul_(beta1).add_(1.0 - beta1, grad)
+-                exp_avg_sq.mul_(beta2).addcmul_(1.0 - beta2, grad, grad)
++                exp_avg.mul_(beta1).add_(grad, alpha=1.0 - beta1)
++                exp_avg_sq.mul_(beta2).addcmul_(grad, grad, value=1.0 - beta2)
+                 denom = exp_avg_sq.sqrt().add_(group["eps"])
+ 
+                 step_size = group["lr"]
+@@ -162,7 +162,7 @@
+                     bias_correction2 = 1.0 - beta2 ** state["step"]
+                     step_size = step_size * math.sqrt(bias_correction2) / bias_correction1
+ 
+-                p.data.addcdiv_(-step_size, exp_avg, denom)
++                p.data.addcdiv_(exp_avg, denom, value=-step_size)
+ 
+                 # Just adding the square of the weights to the loss function is *not*
+                 # the correct way of using L2 regularization/weight decay with Adam,
+@@ -173,6 +173,6 @@
+                 # of the weights to the loss with plain (non-momentum) SGD.
+                 # Add weight decay at the end (fixed version)
+                 if group["weight_decay"] > 0.0:
+-                    p.data.add_(-group["lr"] * group["weight_decay"], p.data)
++                    p.data.add_(p.data, alpha=-group["lr"] * group["weight_decay"])
+ 
+         return loss
+--- PL-Marker\transformers\src\transformers\tokenization_transfo_xl.py
++++ PL-Marker-reproduce\transformers\src\transformers\tokenization_transfo_xl.py
+@@ -116,7 +116,7 @@
+         self.delimiter = delimiter
+         self.vocab_file = vocab_file
+         self.never_split = never_split
+-        self.punctuation_symbols = '!"#$%&()*+,-./\:;<=>?@[\\]^_`{|}~'  # noqa: W605
++        self.punctuation_symbols = r'!"#$%&()*+,-./\:;<=>?@[\\]^_`{|}~'  # noqa: W605
+         self.punction_without_space_before_pattern = re.compile(r"[^\s][{}]".format(self.punctuation_symbols))
+         self.punctuation_with_space_around_pattern = self._compile_space_around_punctuation_pattern()
+ 
+@@ -143,7 +143,7 @@
+ 
+     def _compile_space_around_punctuation_pattern(self):
+         look_ahead_for_special_token = "(?=[{}])".format(self.punctuation_symbols)
+-        look_ahead_to_match_all_except_space = "(?=[^\s])"  # noqa: W605
++        look_ahead_to_match_all_except_space = r"(?=[^\s])"  # noqa: W605
+         return re.compile(r"" + look_ahead_for_special_token + look_ahead_to_match_all_except_space)
+ 
+     def count_file(self, path, verbose=False, add_eos=False):

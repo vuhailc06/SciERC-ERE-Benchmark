@@ -1,0 +1,2456 @@
+{
+  "seed": 100,
+  "timings_sec": {
+    "crf_train": 40.335,
+    "crf_oof_5fold": 157.664,
+    "crf_dev_inf": 0.319,
+    "crf_test_inf": 0.671,
+    "svm_gold_train": 5.044,
+    "svm_gold_dev_inf": 0.301,
+    "svm_gold_test_inf": 0.576,
+    "svm_pred_train": 3.006,
+    "svm_pred_dev_inf": 0.205,
+    "svm_pred_test_inf": 0.432,
+    "total_train_e2e": 201.006,
+    "total_test_inf_e2e": 1.103
+  },
+  "oof_train_ner_f1": 51.6054,
+  "candidate_counts": {
+    "train_gold_pairs": 8436,
+    "train_oof_pred_pairs": 5781,
+    "test_gold_pairs": 2531,
+    "test_crf_pred_pairs": 1823
+  },
+  "dev_gold_setting": {
+    "ner_p": 100.0,
+    "ner_r": 100.0,
+    "ner_f1": 100.0,
+    "rel_p": 55.5556,
+    "rel_r": 58.2418,
+    "rel_f1": 56.867,
+    "rel_p_plus": 55.5556,
+    "rel_r_plus": 58.2418,
+    "rel_f1_plus": 56.867,
+    "counts": {
+      "ent": {
+        "p": 100.0,
+        "r": 100.0,
+        "f1": 100.0,
+        "tp": 811,
+        "pred": 811,
+        "gold": 811
+      },
+      "rel": {
+        "p": 55.5556,
+        "r": 58.2418,
+        "f1": 56.867,
+        "tp": 265,
+        "pred": 477,
+        "gold": 455
+      },
+      "rel_plus": {
+        "p": 55.5556,
+        "r": 58.2418,
+        "f1": 56.867,
+        "tp": 265,
+        "pred": 477,
+        "gold": 455
+      }
+    },
+    "per_entity_class": {
+      "Method": {
+        "p": 100.0,
+        "r": 100.0,
+        "f1": 100.0,
+        "tp": 216,
+        "pred": 216,
+        "gold": 216
+      },
+      "OtherScientificTerm": {
+        "p": 100.0,
+        "r": 100.0,
+        "f1": 100.0,
+        "tp": 212,
+        "pred": 212,
+        "gold": 212
+      },
+      "Task": {
+        "p": 100.0,
+        "r": 100.0,
+        "f1": 100.0,
+        "tp": 127,
+        "pred": 127,
+        "gold": 127
+      },
+      "Generic": {
+        "p": 100.0,
+        "r": 100.0,
+        "f1": 100.0,
+        "tp": 147,
+        "pred": 147,
+        "gold": 147
+      },
+      "Material": {
+        "p": 100.0,
+        "r": 100.0,
+        "f1": 100.0,
+        "tp": 71,
+        "pred": 71,
+        "gold": 71
+      },
+      "Metric": {
+        "p": 100.0,
+        "r": 100.0,
+        "f1": 100.0,
+        "tp": 38,
+        "pred": 38,
+        "gold": 38
+      }
+    },
+    "per_relation_class_rel": {
+      "CONJUNCTION": {
+        "p": 68.4932,
+        "r": 84.7458,
+        "f1": 75.7576,
+        "tp": 50,
+        "pred": 73,
+        "gold": 59
+      },
+      "COMPARE": {
+        "p": 68.1818,
+        "r": 51.7241,
+        "f1": 58.8235,
+        "tp": 15,
+        "pred": 22,
+        "gold": 29
+      },
+      "USED-FOR": {
+        "p": 51.5873,
+        "r": 60.7477,
+        "f1": 55.794,
+        "tp": 130,
+        "pred": 252,
+        "gold": 214
+      },
+      "FEATURE-OF": {
+        "p": 56.0,
+        "r": 43.75,
+        "f1": 49.1228,
+        "tp": 14,
+        "pred": 25,
+        "gold": 32
+      },
+      "HYPONYM-OF": {
+        "p": 63.6364,
+        "r": 63.6364,
+        "f1": 63.6364,
+        "tp": 28,
+        "pred": 44,
+        "gold": 44
+      },
+      "PART-OF": {
+        "p": 25.0,
+        "r": 22.2222,
+        "f1": 23.5294,
+        "tp": 6,
+        "pred": 24,
+        "gold": 27
+      },
+      "EVALUATE-FOR": {
+        "p": 59.4595,
+        "r": 44.0,
+        "f1": 50.5747,
+        "tp": 22,
+        "pred": 37,
+        "gold": 50
+      }
+    },
+    "per_relation_class_rel_plus": {
+      "CONJUNCTION": {
+        "p": 68.4932,
+        "r": 84.7458,
+        "f1": 75.7576,
+        "tp": 50,
+        "pred": 73,
+        "gold": 59
+      },
+      "COMPARE": {
+        "p": 68.1818,
+        "r": 51.7241,
+        "f1": 58.8235,
+        "tp": 15,
+        "pred": 22,
+        "gold": 29
+      },
+      "USED-FOR": {
+        "p": 51.5873,
+        "r": 60.7477,
+        "f1": 55.794,
+        "tp": 130,
+        "pred": 252,
+        "gold": 214
+      },
+      "FEATURE-OF": {
+        "p": 56.0,
+        "r": 43.75,
+        "f1": 49.1228,
+        "tp": 14,
+        "pred": 25,
+        "gold": 32
+      },
+      "HYPONYM-OF": {
+        "p": 63.6364,
+        "r": 63.6364,
+        "f1": 63.6364,
+        "tp": 28,
+        "pred": 44,
+        "gold": 44
+      },
+      "PART-OF": {
+        "p": 25.0,
+        "r": 22.2222,
+        "f1": 23.5294,
+        "tp": 6,
+        "pred": 24,
+        "gold": 27
+      },
+      "EVALUATE-FOR": {
+        "p": 59.4595,
+        "r": 44.0,
+        "f1": 50.5747,
+        "tp": 22,
+        "pred": 37,
+        "gold": 50
+      }
+    },
+    "distance_buckets": {
+      "0-2": {
+        "rel": {
+          "p": 63.7931,
+          "r": 76.2887,
+          "f1": 69.4836,
+          "tp": 148,
+          "pred": 232,
+          "gold": 194
+        },
+        "rel_plus": {
+          "p": 63.7931,
+          "r": 76.2887,
+          "f1": 69.4836,
+          "tp": 148,
+          "pred": 232,
+          "gold": 194
+        }
+      },
+      "3-5": {
+        "rel": {
+          "p": 53.8462,
+          "r": 57.2727,
+          "f1": 55.5066,
+          "tp": 63,
+          "pred": 117,
+          "gold": 110
+        },
+        "rel_plus": {
+          "p": 53.8462,
+          "r": 57.2727,
+          "f1": 55.5066,
+          "tp": 63,
+          "pred": 117,
+          "gold": 110
+        }
+      },
+      "6-10": {
+        "rel": {
+          "p": 43.299,
+          "r": 45.6522,
+          "f1": 44.4444,
+          "tp": 42,
+          "pred": 97,
+          "gold": 92
+        },
+        "rel_plus": {
+          "p": 43.299,
+          "r": 45.6522,
+          "f1": 44.4444,
+          "tp": 42,
+          "pred": 97,
+          "gold": 92
+        }
+      },
+      "11-15": {
+        "rel": {
+          "p": 30.4348,
+          "r": 23.3333,
+          "f1": 26.4151,
+          "tp": 7,
+          "pred": 23,
+          "gold": 30
+        },
+        "rel_plus": {
+          "p": 30.4348,
+          "r": 23.3333,
+          "f1": 26.4151,
+          "tp": 7,
+          "pred": 23,
+          "gold": 30
+        }
+      },
+      "16+": {
+        "rel": {
+          "p": 62.5,
+          "r": 17.2414,
+          "f1": 27.027,
+          "tp": 5,
+          "pred": 8,
+          "gold": 29
+        },
+        "rel_plus": {
+          "p": 62.5,
+          "r": 17.2414,
+          "f1": 27.027,
+          "tp": 5,
+          "pred": 8,
+          "gold": 29
+        }
+      }
+    },
+    "ner_error_taxonomy": {
+      "exact_tp": 811
+    },
+    "ner_oov_breakdown": {
+      "in_vocab_recall": 100.0,
+      "in_vocab_counts": "539/539",
+      "oov_recall": 100.0,
+      "oov_counts": "272/272"
+    },
+    "top_ner_type_confusions": [],
+    "rel_fn_attribution": {
+      "missed_by_svm_classifier": 190,
+      "rel_plus_tp": 265
+    },
+    "top_rel_confusions": [
+      {
+        "gold_or_source": "NONE",
+        "pred": "USED-FOR",
+        "count": 76
+      },
+      {
+        "gold_or_source": "NONE",
+        "pred": "CONJUNCTION",
+        "count": 19
+      },
+      {
+        "gold_or_source": "USED-FOR_REV",
+        "pred": "USED-FOR",
+        "count": 15
+      },
+      {
+        "gold_or_source": "NONE",
+        "pred": "EVALUATE-FOR",
+        "count": 10
+      },
+      {
+        "gold_or_source": "NONE",
+        "pred": "HYPONYM-OF",
+        "count": 10
+      },
+      {
+        "gold_or_source": "NONE",
+        "pred": "PART-OF",
+        "count": 9
+      },
+      {
+        "gold_or_source": "EVALUATE-FOR_REV",
+        "pred": "USED-FOR",
+        "count": 6
+      },
+      {
+        "gold_or_source": "NONE",
+        "pred": "COMPARE",
+        "count": 5
+      },
+      {
+        "gold_or_source": "FEATURE-OF_REV",
+        "pred": "USED-FOR",
+        "count": 5
+      },
+      {
+        "gold_or_source": "PART-OF_REV",
+        "pred": "USED-FOR",
+        "count": 4
+      },
+      {
+        "gold_or_source": "USED-FOR_REV",
+        "pred": "PART-OF",
+        "count": 3
+      },
+      {
+        "gold_or_source": "USED-FOR_REV",
+        "pred": "HYPONYM-OF",
+        "count": 3
+      },
+      {
+        "gold_or_source": "FEATURE-OF_REV",
+        "pred": "FEATURE-OF",
+        "count": 3
+      },
+      {
+        "gold_or_source": "HYPONYM-OF",
+        "pred": "USED-FOR",
+        "count": 3
+      },
+      {
+        "gold_or_source": "FEATURE-OF",
+        "pred": "PART-OF",
+        "count": 3
+      }
+    ]
+  },
+  "test_gold_setting": {
+    "ner_p": 100.0,
+    "ner_r": 100.0,
+    "ner_f1": 100.0,
+    "rel_p": 59.1189,
+    "rel_r": 59.2402,
+    "rel_f1": 59.1795,
+    "rel_p_plus": 59.1189,
+    "rel_r_plus": 59.2402,
+    "rel_f1_plus": 59.1795,
+    "counts": {
+      "ent": {
+        "p": 100.0,
+        "r": 100.0,
+        "f1": 100.0,
+        "tp": 1685,
+        "pred": 1685,
+        "gold": 1685
+      },
+      "rel": {
+        "p": 59.1189,
+        "r": 59.2402,
+        "f1": 59.1795,
+        "tp": 577,
+        "pred": 976,
+        "gold": 974
+      },
+      "rel_plus": {
+        "p": 59.1189,
+        "r": 59.2402,
+        "f1": 59.1795,
+        "tp": 577,
+        "pred": 976,
+        "gold": 974
+      }
+    },
+    "per_entity_class": {
+      "Method": {
+        "p": 100.0,
+        "r": 100.0,
+        "f1": 100.0,
+        "tp": 430,
+        "pred": 430,
+        "gold": 430
+      },
+      "OtherScientificTerm": {
+        "p": 100.0,
+        "r": 100.0,
+        "f1": 100.0,
+        "tp": 522,
+        "pred": 522,
+        "gold": 522
+      },
+      "Task": {
+        "p": 100.0,
+        "r": 100.0,
+        "f1": 100.0,
+        "tp": 263,
+        "pred": 263,
+        "gold": 263
+      },
+      "Generic": {
+        "p": 100.0,
+        "r": 100.0,
+        "f1": 100.0,
+        "tp": 241,
+        "pred": 241,
+        "gold": 241
+      },
+      "Material": {
+        "p": 100.0,
+        "r": 100.0,
+        "f1": 100.0,
+        "tp": 158,
+        "pred": 158,
+        "gold": 158
+      },
+      "Metric": {
+        "p": 100.0,
+        "r": 100.0,
+        "f1": 100.0,
+        "tp": 71,
+        "pred": 71,
+        "gold": 71
+      }
+    },
+    "per_relation_class_rel": {
+      "CONJUNCTION": {
+        "p": 70.922,
+        "r": 81.3008,
+        "f1": 75.7576,
+        "tp": 100,
+        "pred": 141,
+        "gold": 123
+      },
+      "COMPARE": {
+        "p": 51.5152,
+        "r": 44.7368,
+        "f1": 47.8873,
+        "tp": 17,
+        "pred": 33,
+        "gold": 38
+      },
+      "USED-FOR": {
+        "p": 60.2637,
+        "r": 60.0375,
+        "f1": 60.1504,
+        "tp": 320,
+        "pred": 531,
+        "gold": 533
+      },
+      "FEATURE-OF": {
+        "p": 38.0952,
+        "r": 40.678,
+        "f1": 39.3443,
+        "tp": 24,
+        "pred": 63,
+        "gold": 59
+      },
+      "HYPONYM-OF": {
+        "p": 60.6742,
+        "r": 80.597,
+        "f1": 69.2308,
+        "tp": 54,
+        "pred": 89,
+        "gold": 67
+      },
+      "PART-OF": {
+        "p": 46.6667,
+        "r": 22.2222,
+        "f1": 30.1075,
+        "tp": 14,
+        "pred": 30,
+        "gold": 63
+      },
+      "EVALUATE-FOR": {
+        "p": 53.9326,
+        "r": 52.7473,
+        "f1": 53.3333,
+        "tp": 48,
+        "pred": 89,
+        "gold": 91
+      }
+    },
+    "per_relation_class_rel_plus": {
+      "CONJUNCTION": {
+        "p": 70.922,
+        "r": 81.3008,
+        "f1": 75.7576,
+        "tp": 100,
+        "pred": 141,
+        "gold": 123
+      },
+      "COMPARE": {
+        "p": 51.5152,
+        "r": 44.7368,
+        "f1": 47.8873,
+        "tp": 17,
+        "pred": 33,
+        "gold": 38
+      },
+      "USED-FOR": {
+        "p": 60.2637,
+        "r": 60.0375,
+        "f1": 60.1504,
+        "tp": 320,
+        "pred": 531,
+        "gold": 533
+      },
+      "FEATURE-OF": {
+        "p": 38.0952,
+        "r": 40.678,
+        "f1": 39.3443,
+        "tp": 24,
+        "pred": 63,
+        "gold": 59
+      },
+      "HYPONYM-OF": {
+        "p": 60.6742,
+        "r": 80.597,
+        "f1": 69.2308,
+        "tp": 54,
+        "pred": 89,
+        "gold": 67
+      },
+      "PART-OF": {
+        "p": 46.6667,
+        "r": 22.2222,
+        "f1": 30.1075,
+        "tp": 14,
+        "pred": 30,
+        "gold": 63
+      },
+      "EVALUATE-FOR": {
+        "p": 53.9326,
+        "r": 52.7473,
+        "f1": 53.3333,
+        "tp": 48,
+        "pred": 89,
+        "gold": 91
+      }
+    },
+    "distance_buckets": {
+      "0-2": {
+        "rel": {
+          "p": 65.0104,
+          "r": 74.7619,
+          "f1": 69.546,
+          "tp": 314,
+          "pred": 483,
+          "gold": 420
+        },
+        "rel_plus": {
+          "p": 65.0104,
+          "r": 74.7619,
+          "f1": 69.546,
+          "tp": 314,
+          "pred": 483,
+          "gold": 420
+        }
+      },
+      "3-5": {
+        "rel": {
+          "p": 54.2636,
+          "r": 61.674,
+          "f1": 57.732,
+          "tp": 140,
+          "pred": 258,
+          "gold": 227
+        },
+        "rel_plus": {
+          "p": 54.2636,
+          "r": 61.674,
+          "f1": 57.732,
+          "tp": 140,
+          "pred": 258,
+          "gold": 227
+        }
+      },
+      "6-10": {
+        "rel": {
+          "p": 49.7143,
+          "r": 45.3125,
+          "f1": 47.4114,
+          "tp": 87,
+          "pred": 175,
+          "gold": 192
+        },
+        "rel_plus": {
+          "p": 49.7143,
+          "r": 45.3125,
+          "f1": 47.4114,
+          "tp": 87,
+          "pred": 175,
+          "gold": 192
+        }
+      },
+      "11-15": {
+        "rel": {
+          "p": 63.8298,
+          "r": 37.5,
+          "f1": 47.2441,
+          "tp": 30,
+          "pred": 47,
+          "gold": 80
+        },
+        "rel_plus": {
+          "p": 63.8298,
+          "r": 37.5,
+          "f1": 47.2441,
+          "tp": 30,
+          "pred": 47,
+          "gold": 80
+        }
+      },
+      "16+": {
+        "rel": {
+          "p": 46.1538,
+          "r": 10.9091,
+          "f1": 17.6471,
+          "tp": 6,
+          "pred": 13,
+          "gold": 55
+        },
+        "rel_plus": {
+          "p": 46.1538,
+          "r": 10.9091,
+          "f1": 17.6471,
+          "tp": 6,
+          "pred": 13,
+          "gold": 55
+        }
+      }
+    },
+    "ner_error_taxonomy": {
+      "exact_tp": 1685
+    },
+    "ner_oov_breakdown": {
+      "in_vocab_recall": 100.0,
+      "in_vocab_counts": "1123/1123",
+      "oov_recall": 100.0,
+      "oov_counts": "562/562"
+    },
+    "top_ner_type_confusions": [],
+    "rel_fn_attribution": {
+      "rel_plus_tp": 577,
+      "missed_by_svm_classifier": 397
+    },
+    "top_rel_confusions": [
+      {
+        "gold_or_source": "NONE",
+        "pred": "USED-FOR",
+        "count": 142
+      },
+      {
+        "gold_or_source": "NONE",
+        "pred": "CONJUNCTION",
+        "count": 27
+      },
+      {
+        "gold_or_source": "NONE",
+        "pred": "EVALUATE-FOR",
+        "count": 26
+      },
+      {
+        "gold_or_source": "NONE",
+        "pred": "HYPONYM-OF",
+        "count": 23
+      },
+      {
+        "gold_or_source": "NONE",
+        "pred": "FEATURE-OF",
+        "count": 23
+      },
+      {
+        "gold_or_source": "USED-FOR_REV",
+        "pred": "USED-FOR",
+        "count": 20
+      },
+      {
+        "gold_or_source": "EVALUATE-FOR",
+        "pred": "USED-FOR",
+        "count": 10
+      },
+      {
+        "gold_or_source": "NONE",
+        "pred": "COMPARE",
+        "count": 10
+      },
+      {
+        "gold_or_source": "USED-FOR",
+        "pred": "FEATURE-OF",
+        "count": 7
+      },
+      {
+        "gold_or_source": "PART-OF_REV",
+        "pred": "USED-FOR",
+        "count": 7
+      },
+      {
+        "gold_or_source": "COMPARE",
+        "pred": "CONJUNCTION",
+        "count": 7
+      },
+      {
+        "gold_or_source": "USED-FOR_REV",
+        "pred": "EVALUATE-FOR",
+        "count": 7
+      },
+      {
+        "gold_or_source": "FEATURE-OF",
+        "pred": "USED-FOR",
+        "count": 6
+      },
+      {
+        "gold_or_source": "CONJUNCTION",
+        "pred": "USED-FOR",
+        "count": 6
+      },
+      {
+        "gold_or_source": "NONE",
+        "pred": "PART-OF",
+        "count": 6
+      }
+    ]
+  },
+  "dev_predicted_setting": {
+    "ner_p": 58.8402,
+    "ner_r": 51.2947,
+    "ner_f1": 54.809,
+    "rel_p": 35.5932,
+    "rel_r": 13.8462,
+    "rel_f1": 19.9367,
+    "rel_p_plus": 27.1186,
+    "rel_r_plus": 10.5495,
+    "rel_f1_plus": 15.1899,
+    "counts": {
+      "ent": {
+        "p": 58.8402,
+        "r": 51.2947,
+        "f1": 54.809,
+        "tp": 416,
+        "pred": 707,
+        "gold": 811
+      },
+      "rel": {
+        "p": 35.5932,
+        "r": 13.8462,
+        "f1": 19.9367,
+        "tp": 63,
+        "pred": 177,
+        "gold": 455
+      },
+      "rel_plus": {
+        "p": 27.1186,
+        "r": 10.5495,
+        "f1": 15.1899,
+        "tp": 48,
+        "pred": 177,
+        "gold": 455
+      }
+    },
+    "per_entity_class": {
+      "Method": {
+        "p": 68.2927,
+        "r": 64.8148,
+        "f1": 66.5083,
+        "tp": 140,
+        "pred": 205,
+        "gold": 216
+      },
+      "OtherScientificTerm": {
+        "p": 45.1456,
+        "r": 43.8679,
+        "f1": 44.4976,
+        "tp": 93,
+        "pred": 206,
+        "gold": 212
+      },
+      "Task": {
+        "p": 46.789,
+        "r": 40.1575,
+        "f1": 43.2203,
+        "tp": 51,
+        "pred": 109,
+        "gold": 127
+      },
+      "Generic": {
+        "p": 78.6885,
+        "r": 65.3061,
+        "f1": 71.3755,
+        "tp": 96,
+        "pred": 122,
+        "gold": 147
+      },
+      "Material": {
+        "p": 47.8261,
+        "r": 30.9859,
+        "f1": 37.6068,
+        "tp": 22,
+        "pred": 46,
+        "gold": 71
+      },
+      "Metric": {
+        "p": 73.6842,
+        "r": 36.8421,
+        "f1": 49.1228,
+        "tp": 14,
+        "pred": 19,
+        "gold": 38
+      }
+    },
+    "per_relation_class_rel": {
+      "CONJUNCTION": {
+        "p": 34.375,
+        "r": 18.6441,
+        "f1": 24.1758,
+        "tp": 11,
+        "pred": 32,
+        "gold": 59
+      },
+      "COMPARE": {
+        "p": 50.0,
+        "r": 17.2414,
+        "f1": 25.641,
+        "tp": 5,
+        "pred": 10,
+        "gold": 29
+      },
+      "USED-FOR": {
+        "p": 36.0825,
+        "r": 16.3551,
+        "f1": 22.508,
+        "tp": 35,
+        "pred": 97,
+        "gold": 214
+      },
+      "FEATURE-OF": {
+        "p": 40.0,
+        "r": 6.25,
+        "f1": 10.8108,
+        "tp": 2,
+        "pred": 5,
+        "gold": 32
+      },
+      "HYPONYM-OF": {
+        "p": 30.0,
+        "r": 6.8182,
+        "f1": 11.1111,
+        "tp": 3,
+        "pred": 10,
+        "gold": 44
+      },
+      "PART-OF": {
+        "p": 14.2857,
+        "r": 3.7037,
+        "f1": 5.8824,
+        "tp": 1,
+        "pred": 7,
+        "gold": 27
+      },
+      "EVALUATE-FOR": {
+        "p": 37.5,
+        "r": 12.0,
+        "f1": 18.1818,
+        "tp": 6,
+        "pred": 16,
+        "gold": 50
+      }
+    },
+    "per_relation_class_rel_plus": {
+      "CONJUNCTION": {
+        "p": 18.75,
+        "r": 10.1695,
+        "f1": 13.1868,
+        "tp": 6,
+        "pred": 32,
+        "gold": 59
+      },
+      "COMPARE": {
+        "p": 50.0,
+        "r": 17.2414,
+        "f1": 25.641,
+        "tp": 5,
+        "pred": 10,
+        "gold": 29
+      },
+      "USED-FOR": {
+        "p": 28.866,
+        "r": 13.0841,
+        "f1": 18.0064,
+        "tp": 28,
+        "pred": 97,
+        "gold": 214
+      },
+      "FEATURE-OF": {
+        "p": 20.0,
+        "r": 3.125,
+        "f1": 5.4054,
+        "tp": 1,
+        "pred": 5,
+        "gold": 32
+      },
+      "HYPONYM-OF": {
+        "p": 20.0,
+        "r": 4.5455,
+        "f1": 7.4074,
+        "tp": 2,
+        "pred": 10,
+        "gold": 44
+      },
+      "PART-OF": {
+        "p": 14.2857,
+        "r": 3.7037,
+        "f1": 5.8824,
+        "tp": 1,
+        "pred": 7,
+        "gold": 27
+      },
+      "EVALUATE-FOR": {
+        "p": 31.25,
+        "r": 10.0,
+        "f1": 15.1515,
+        "tp": 5,
+        "pred": 16,
+        "gold": 50
+      }
+    },
+    "distance_buckets": {
+      "0-2": {
+        "rel": {
+          "p": 39.2857,
+          "r": 22.6804,
+          "f1": 28.7582,
+          "tp": 44,
+          "pred": 112,
+          "gold": 194
+        },
+        "rel_plus": {
+          "p": 30.3571,
+          "r": 17.5258,
+          "f1": 22.2222,
+          "tp": 34,
+          "pred": 112,
+          "gold": 194
+        }
+      },
+      "3-5": {
+        "rel": {
+          "p": 35.7143,
+          "r": 13.6364,
+          "f1": 19.7368,
+          "tp": 15,
+          "pred": 42,
+          "gold": 110
+        },
+        "rel_plus": {
+          "p": 28.5714,
+          "r": 10.9091,
+          "f1": 15.7895,
+          "tp": 12,
+          "pred": 42,
+          "gold": 110
+        }
+      },
+      "6-10": {
+        "rel": {
+          "p": 25.0,
+          "r": 4.3478,
+          "f1": 7.4074,
+          "tp": 4,
+          "pred": 16,
+          "gold": 92
+        },
+        "rel_plus": {
+          "p": 12.5,
+          "r": 2.1739,
+          "f1": 3.7037,
+          "tp": 2,
+          "pred": 16,
+          "gold": 92
+        }
+      },
+      "11-15": {
+        "rel": {
+          "p": 0.0,
+          "r": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 7,
+          "gold": 30
+        },
+        "rel_plus": {
+          "p": 0.0,
+          "r": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 7,
+          "gold": 30
+        }
+      },
+      "16+": {
+        "rel": {
+          "p": 0.0,
+          "r": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 0,
+          "gold": 29
+        },
+        "rel_plus": {
+          "p": 0.0,
+          "r": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 0,
+          "gold": 29
+        }
+      }
+    },
+    "ner_error_taxonomy": {
+      "exact_tp": 416,
+      "boundary_error_fn": 161,
+      "boundary_error_fp": 143,
+      "type_error": 93,
+      "missed_fn": 141,
+      "spurious_fp": 55
+    },
+    "ner_oov_breakdown": {
+      "in_vocab_recall": 56.96,
+      "in_vocab_counts": "307/539",
+      "oov_recall": 40.07,
+      "oov_counts": "109/272"
+    },
+    "top_ner_type_confusions": [
+      {
+        "gold": "Method",
+        "pred": "OtherScientificTerm",
+        "count": 13
+      },
+      {
+        "gold": "OtherScientificTerm",
+        "pred": "Method",
+        "count": 11
+      },
+      {
+        "gold": "Method",
+        "pred": "Task",
+        "count": 10
+      },
+      {
+        "gold": "Task",
+        "pred": "OtherScientificTerm",
+        "count": 9
+      },
+      {
+        "gold": "Task",
+        "pred": "Method",
+        "count": 8
+      },
+      {
+        "gold": "Material",
+        "pred": "OtherScientificTerm",
+        "count": 6
+      },
+      {
+        "gold": "OtherScientificTerm",
+        "pred": "Task",
+        "count": 6
+      },
+      {
+        "gold": "Task",
+        "pred": "Material",
+        "count": 6
+      },
+      {
+        "gold": "Material",
+        "pred": "Task",
+        "count": 6
+      },
+      {
+        "gold": "Method",
+        "pred": "Generic",
+        "count": 4
+      },
+      {
+        "gold": "Metric",
+        "pred": "OtherScientificTerm",
+        "count": 3
+      },
+      {
+        "gold": "OtherScientificTerm",
+        "pred": "Material",
+        "count": 2
+      }
+    ],
+    "rel_fn_attribution": {
+      "missed_due_to_ner_span_error": 270,
+      "missed_by_svm_classifier": 122,
+      "rel_tp_lost_to_ner_type": 15,
+      "rel_plus_tp": 48
+    },
+    "top_rel_confusions": [
+      {
+        "gold_or_source": "BAD_NER_SPAN",
+        "pred": "USED-FOR",
+        "count": 37
+      },
+      {
+        "gold_or_source": "NONE",
+        "pred": "USED-FOR",
+        "count": 14
+      },
+      {
+        "gold_or_source": "BAD_NER_SPAN",
+        "pred": "CONJUNCTION",
+        "count": 13
+      },
+      {
+        "gold_or_source": "NONE",
+        "pred": "CONJUNCTION",
+        "count": 6
+      },
+      {
+        "gold_or_source": "BAD_NER_SPAN",
+        "pred": "HYPONYM-OF",
+        "count": 5
+      },
+      {
+        "gold_or_source": "BAD_NER_SPAN",
+        "pred": "EVALUATE-FOR",
+        "count": 4
+      },
+      {
+        "gold_or_source": "NONE",
+        "pred": "EVALUATE-FOR",
+        "count": 3
+      },
+      {
+        "gold_or_source": "BAD_NER_SPAN",
+        "pred": "PART-OF",
+        "count": 3
+      },
+      {
+        "gold_or_source": "BAD_NER_SPAN",
+        "pred": "FEATURE-OF",
+        "count": 3
+      },
+      {
+        "gold_or_source": "NONE",
+        "pred": "COMPARE",
+        "count": 3
+      },
+      {
+        "gold_or_source": "PART-OF_REV",
+        "pred": "USED-FOR",
+        "count": 2
+      },
+      {
+        "gold_or_source": "CONJUNCTION",
+        "pred": "USED-FOR",
+        "count": 2
+      },
+      {
+        "gold_or_source": "USED-FOR_REV",
+        "pred": "USED-FOR",
+        "count": 2
+      },
+      {
+        "gold_or_source": "USED-FOR_REV",
+        "pred": "CONJUNCTION",
+        "count": 2
+      },
+      {
+        "gold_or_source": "EVALUATE-FOR_REV",
+        "pred": "EVALUATE-FOR",
+        "count": 1
+      }
+    ]
+  },
+  "test_predicted_setting": {
+    "ner_p": 56.9134,
+    "ner_r": 48.368,
+    "ner_f1": 52.2939,
+    "rel_p": 41.369,
+    "rel_r": 14.271,
+    "rel_f1": 21.2214,
+    "rel_p_plus": 26.1905,
+    "rel_r_plus": 9.0349,
+    "rel_f1_plus": 13.4351,
+    "counts": {
+      "ent": {
+        "p": 56.9134,
+        "r": 48.368,
+        "f1": 52.2939,
+        "tp": 815,
+        "pred": 1432,
+        "gold": 1685
+      },
+      "rel": {
+        "p": 41.369,
+        "r": 14.271,
+        "f1": 21.2214,
+        "tp": 139,
+        "pred": 336,
+        "gold": 974
+      },
+      "rel_plus": {
+        "p": 26.1905,
+        "r": 9.0349,
+        "f1": 13.4351,
+        "tp": 88,
+        "pred": 336,
+        "gold": 974
+      }
+    },
+    "per_entity_class": {
+      "Method": {
+        "p": 62.9834,
+        "r": 53.0233,
+        "f1": 57.5758,
+        "tp": 228,
+        "pred": 362,
+        "gold": 430
+      },
+      "OtherScientificTerm": {
+        "p": 51.5766,
+        "r": 43.8697,
+        "f1": 47.412,
+        "tp": 229,
+        "pred": 444,
+        "gold": 522
+      },
+      "Task": {
+        "p": 47.0356,
+        "r": 45.2471,
+        "f1": 46.124,
+        "tp": 119,
+        "pred": 253,
+        "gold": 263
+      },
+      "Generic": {
+        "p": 68.9655,
+        "r": 58.0913,
+        "f1": 63.0631,
+        "tp": 140,
+        "pred": 203,
+        "gold": 241
+      },
+      "Material": {
+        "p": 58.871,
+        "r": 46.2025,
+        "f1": 51.773,
+        "tp": 73,
+        "pred": 124,
+        "gold": 158
+      },
+      "Metric": {
+        "p": 56.5217,
+        "r": 36.6197,
+        "f1": 44.4444,
+        "tp": 26,
+        "pred": 46,
+        "gold": 71
+      }
+    },
+    "per_relation_class_rel": {
+      "CONJUNCTION": {
+        "p": 50.0,
+        "r": 24.3902,
+        "f1": 32.7869,
+        "tp": 30,
+        "pred": 60,
+        "gold": 123
+      },
+      "COMPARE": {
+        "p": 23.8095,
+        "r": 13.1579,
+        "f1": 16.9492,
+        "tp": 5,
+        "pred": 21,
+        "gold": 38
+      },
+      "USED-FOR": {
+        "p": 41.9355,
+        "r": 14.6341,
+        "f1": 21.6968,
+        "tp": 78,
+        "pred": 186,
+        "gold": 533
+      },
+      "FEATURE-OF": {
+        "p": 33.3333,
+        "r": 3.3898,
+        "f1": 6.1538,
+        "tp": 2,
+        "pred": 6,
+        "gold": 59
+      },
+      "HYPONYM-OF": {
+        "p": 54.5455,
+        "r": 17.9104,
+        "f1": 26.9663,
+        "tp": 12,
+        "pred": 22,
+        "gold": 67
+      },
+      "PART-OF": {
+        "p": 36.3636,
+        "r": 6.3492,
+        "f1": 10.8108,
+        "tp": 4,
+        "pred": 11,
+        "gold": 63
+      },
+      "EVALUATE-FOR": {
+        "p": 26.6667,
+        "r": 8.7912,
+        "f1": 13.2231,
+        "tp": 8,
+        "pred": 30,
+        "gold": 91
+      }
+    },
+    "per_relation_class_rel_plus": {
+      "CONJUNCTION": {
+        "p": 28.3333,
+        "r": 13.8211,
+        "f1": 18.5792,
+        "tp": 17,
+        "pred": 60,
+        "gold": 123
+      },
+      "COMPARE": {
+        "p": 19.0476,
+        "r": 10.5263,
+        "f1": 13.5593,
+        "tp": 4,
+        "pred": 21,
+        "gold": 38
+      },
+      "USED-FOR": {
+        "p": 27.957,
+        "r": 9.7561,
+        "f1": 14.4645,
+        "tp": 52,
+        "pred": 186,
+        "gold": 533
+      },
+      "FEATURE-OF": {
+        "p": 16.6667,
+        "r": 1.6949,
+        "f1": 3.0769,
+        "tp": 1,
+        "pred": 6,
+        "gold": 59
+      },
+      "HYPONYM-OF": {
+        "p": 27.2727,
+        "r": 8.9552,
+        "f1": 13.4831,
+        "tp": 6,
+        "pred": 22,
+        "gold": 67
+      },
+      "PART-OF": {
+        "p": 18.1818,
+        "r": 3.1746,
+        "f1": 5.4054,
+        "tp": 2,
+        "pred": 11,
+        "gold": 63
+      },
+      "EVALUATE-FOR": {
+        "p": 20.0,
+        "r": 6.5934,
+        "f1": 9.9174,
+        "tp": 6,
+        "pred": 30,
+        "gold": 91
+      }
+    },
+    "distance_buckets": {
+      "0-2": {
+        "rel": {
+          "p": 48.7047,
+          "r": 22.381,
+          "f1": 30.6688,
+          "tp": 94,
+          "pred": 193,
+          "gold": 420
+        },
+        "rel_plus": {
+          "p": 30.0518,
+          "r": 13.8095,
+          "f1": 18.9233,
+          "tp": 58,
+          "pred": 193,
+          "gold": 420
+        }
+      },
+      "3-5": {
+        "rel": {
+          "p": 39.3258,
+          "r": 15.4185,
+          "f1": 22.1519,
+          "tp": 35,
+          "pred": 89,
+          "gold": 227
+        },
+        "rel_plus": {
+          "p": 24.7191,
+          "r": 9.6916,
+          "f1": 13.9241,
+          "tp": 22,
+          "pred": 89,
+          "gold": 227
+        }
+      },
+      "6-10": {
+        "rel": {
+          "p": 24.3902,
+          "r": 5.2083,
+          "f1": 8.5837,
+          "tp": 10,
+          "pred": 41,
+          "gold": 192
+        },
+        "rel_plus": {
+          "p": 19.5122,
+          "r": 4.1667,
+          "f1": 6.867,
+          "tp": 8,
+          "pred": 41,
+          "gold": 192
+        }
+      },
+      "11-15": {
+        "rel": {
+          "p": 0.0,
+          "r": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 11,
+          "gold": 80
+        },
+        "rel_plus": {
+          "p": 0.0,
+          "r": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 11,
+          "gold": 80
+        }
+      },
+      "16+": {
+        "rel": {
+          "p": 0.0,
+          "r": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 2,
+          "gold": 55
+        },
+        "rel_plus": {
+          "p": 0.0,
+          "r": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "pred": 2,
+          "gold": 55
+        }
+      }
+    },
+    "ner_error_taxonomy": {
+      "exact_tp": 815,
+      "boundary_error_fn": 319,
+      "type_error": 196,
+      "boundary_error_fp": 283,
+      "missed_fn": 355,
+      "spurious_fp": 138
+    },
+    "ner_oov_breakdown": {
+      "in_vocab_recall": 52.54,
+      "in_vocab_counts": "590/1123",
+      "oov_recall": 40.04,
+      "oov_counts": "225/562"
+    },
+    "top_ner_type_confusions": [
+      {
+        "gold": "Method",
+        "pred": "Task",
+        "count": 33
+      },
+      {
+        "gold": "Method",
+        "pred": "OtherScientificTerm",
+        "count": 27
+      },
+      {
+        "gold": "OtherScientificTerm",
+        "pred": "Method",
+        "count": 25
+      },
+      {
+        "gold": "Task",
+        "pred": "Method",
+        "count": 20
+      },
+      {
+        "gold": "Task",
+        "pred": "OtherScientificTerm",
+        "count": 19
+      },
+      {
+        "gold": "OtherScientificTerm",
+        "pred": "Material",
+        "count": 11
+      },
+      {
+        "gold": "OtherScientificTerm",
+        "pred": "Task",
+        "count": 11
+      },
+      {
+        "gold": "Material",
+        "pred": "OtherScientificTerm",
+        "count": 11
+      },
+      {
+        "gold": "Metric",
+        "pred": "OtherScientificTerm",
+        "count": 6
+      },
+      {
+        "gold": "Generic",
+        "pred": "Method",
+        "count": 6
+      },
+      {
+        "gold": "Task",
+        "pred": "Material",
+        "count": 4
+      },
+      {
+        "gold": "OtherScientificTerm",
+        "pred": "Metric",
+        "count": 4
+      }
+    ],
+    "rel_fn_attribution": {
+      "missed_due_to_ner_span_error": 593,
+      "missed_by_svm_classifier": 242,
+      "rel_plus_tp": 88,
+      "rel_tp_lost_to_ner_type": 51
+    },
+    "top_rel_confusions": [
+      {
+        "gold_or_source": "BAD_NER_SPAN",
+        "pred": "USED-FOR",
+        "count": 67
+      },
+      {
+        "gold_or_source": "NONE",
+        "pred": "USED-FOR",
+        "count": 27
+      },
+      {
+        "gold_or_source": "BAD_NER_SPAN",
+        "pred": "CONJUNCTION",
+        "count": 20
+      },
+      {
+        "gold_or_source": "BAD_NER_SPAN",
+        "pred": "EVALUATE-FOR",
+        "count": 14
+      },
+      {
+        "gold_or_source": "BAD_NER_SPAN",
+        "pred": "COMPARE",
+        "count": 10
+      },
+      {
+        "gold_or_source": "NONE",
+        "pred": "CONJUNCTION",
+        "count": 7
+      },
+      {
+        "gold_or_source": "BAD_NER_SPAN",
+        "pred": "HYPONYM-OF",
+        "count": 5
+      },
+      {
+        "gold_or_source": "EVALUATE-FOR",
+        "pred": "USED-FOR",
+        "count": 4
+      },
+      {
+        "gold_or_source": "NONE",
+        "pred": "HYPONYM-OF",
+        "count": 4
+      },
+      {
+        "gold_or_source": "BAD_NER_SPAN",
+        "pred": "PART-OF",
+        "count": 4
+      },
+      {
+        "gold_or_source": "USED-FOR",
+        "pred": "EVALUATE-FOR",
+        "count": 4
+      },
+      {
+        "gold_or_source": "COMPARE",
+        "pred": "CONJUNCTION",
+        "count": 3
+      },
+      {
+        "gold_or_source": "USED-FOR_REV",
+        "pred": "EVALUATE-FOR",
+        "count": 3
+      },
+      {
+        "gold_or_source": "BAD_NER_SPAN",
+        "pred": "FEATURE-OF",
+        "count": 3
+      },
+      {
+        "gold_or_source": "USED-FOR_REV",
+        "pred": "USED-FOR",
+        "count": 2
+      }
+    ]
+  },
+  "crf_top_features": {
+    "top_positive_state": [
+      [
+        "tok.suf1:.",
+        "O",
+        2.684536
+      ],
+      [
+        "bg[0,+1].pos:VBN_IN",
+        "O",
+        2.657943
+      ],
+      [
+        "tok.pre3:imp",
+        "O",
+        2.187837
+      ],
+      [
+        "tok.suf4:ious",
+        "O",
+        2.109658
+      ],
+      [
+        "tok.lemma:paraphrase",
+        "B-OtherScientificTerm",
+        2.087503
+      ],
+      [
+        "ctx[-2].lemma:task",
+        "B-Task",
+        2.00885
+      ],
+      [
+        "tok.len_bin:len_1",
+        "O",
+        2.00381
+      ],
+      [
+        "tok.lemma:classifier",
+        "B-Method",
+        1.957678
+      ],
+      [
+        "ctx[-1].lemma:be",
+        "O",
+        1.883172
+      ],
+      [
+        "tok.lemma:be",
+        "O",
+        1.848446
+      ],
+      [
+        "tok.pre4:perf",
+        "O",
+        1.829507
+      ],
+      [
+        "ctx[+1].lemma:result",
+        "B-Task",
+        1.812584
+      ],
+      [
+        "bg[0,+1].lower:domain_.",
+        "B-OtherScientificTerm",
+        1.812505
+      ],
+      [
+        "ctx[+2].lower:only",
+        "O",
+        1.743357
+      ],
+      [
+        "ctx[+2].lemma:only",
+        "O",
+        1.743357
+      ],
+      [
+        "bg[-1,0].lower:the_task",
+        "O",
+        1.720629
+      ],
+      [
+        "tok.lemma:component",
+        "I-Method",
+        1.717753
+      ],
+      [
+        "bg[-1,0].lower:this_corpus",
+        "B-Generic",
+        1.713648
+      ],
+      [
+        "ctx[-2].shape:X-x",
+        "B-OtherScientificTerm",
+        1.690315
+      ],
+      [
+        "tok.pre4:stat",
+        "B-Generic",
+        1.67049
+      ]
+    ],
+    "top_negative_state": [
+      [
+        "tok.pre4:pars",
+        "O",
+        -2.226185
+      ],
+      [
+        "tok.suf4:iers",
+        "O",
+        -2.155351
+      ],
+      [
+        "bg[-2,-1].pos:(_NNP",
+        "O",
+        -1.688533
+      ],
+      [
+        "tok.pre2:ra",
+        "O",
+        -1.658651
+      ],
+      [
+        "tok.pre2:ag",
+        "O",
+        -1.654027
+      ],
+      [
+        "tok.pre3:pol",
+        "O",
+        -1.621489
+      ],
+      [
+        "ctx[-2].lemma:apply",
+        "O",
+        -1.607621
+      ],
+      [
+        "ctx[-2].lemma:cause",
+        "O",
+        -1.519781
+      ],
+      [
+        "bg[0,+1].lower:algorithm_can",
+        "B-Generic",
+        -1.518351
+      ],
+      [
+        "bg[0,+1].pos:VBG_,",
+        "O",
+        -1.51778
+      ],
+      [
+        "tok.pos:NNP",
+        "B-Generic",
+        -1.497051
+      ],
+      [
+        "tok.short_shape:X-x",
+        "O",
+        -1.454234
+      ],
+      [
+        "ctx[-1].lemma:evaluation",
+        "I-Method",
+        -1.442952
+      ],
+      [
+        "tok.pre4:tree",
+        "O",
+        -1.442453
+      ],
+      [
+        "tok.pre2:ed",
+        "O",
+        -1.429131
+      ],
+      [
+        "bg[-1,0].lower:constraints_.",
+        "O",
+        -1.41843
+      ],
+      [
+        "bg[-1,0].pos:VBZ_VBG",
+        "O",
+        -1.406612
+      ],
+      [
+        "ctx[-2].oob:BOS",
+        "I-Method",
+        -1.40553
+      ],
+      [
+        "tok.pre1:o",
+        "B-Method",
+        -1.401843
+      ],
+      [
+        "bg[0,+1].pos:,_JJ",
+        "O",
+        -1.390303
+      ]
+    ],
+    "top_transitions": [
+      [
+        "B-Task",
+        "I-Task",
+        9.442792
+      ],
+      [
+        "B-OtherScientificTerm",
+        "I-OtherScientificTerm",
+        9.206461
+      ],
+      [
+        "I-OtherScientificTerm",
+        "I-OtherScientificTerm",
+        9.12416
+      ],
+      [
+        "I-Task",
+        "I-Task",
+        8.8515
+      ],
+      [
+        "B-Material",
+        "I-Material",
+        8.755102
+      ],
+      [
+        "B-Method",
+        "I-Method",
+        8.460778
+      ],
+      [
+        "I-Material",
+        "I-Material",
+        8.215365
+      ],
+      [
+        "I-Metric",
+        "I-Metric",
+        7.489466
+      ],
+      [
+        "I-Method",
+        "I-Method",
+        7.481899
+      ],
+      [
+        "B-Metric",
+        "I-Metric",
+        6.938896
+      ],
+      [
+        "B-Generic",
+        "I-Generic",
+        6.759139
+      ],
+      [
+        "O",
+        "B-Generic",
+        2.907582
+      ],
+      [
+        "I-Generic",
+        "I-Generic",
+        2.809424
+      ],
+      [
+        "O",
+        "O",
+        2.478687
+      ],
+      [
+        "O",
+        "B-Method",
+        2.431063
+      ],
+      [
+        "O",
+        "B-Metric",
+        2.110422
+      ],
+      [
+        "O",
+        "B-Material",
+        1.943728
+      ],
+      [
+        "O",
+        "B-OtherScientificTerm",
+        1.879321
+      ],
+      [
+        "O",
+        "B-Task",
+        1.345737
+      ],
+      [
+        "B-Generic",
+        "O",
+        0.613158
+      ]
+    ]
+  },
+  "svm_top_features": {
+    "COMPARE": [
+      [
+        "dict::ctx.e1_L-2_w=compare",
+        0.1976
+      ],
+      [
+        "dict::ctx.e1_L-1_w=compare",
+        0.181
+      ],
+      [
+        "dict::lex.head_pair=model__model",
+        0.1747
+      ],
+      [
+        "dict::lex.e2_first=baseline",
+        0.1726
+      ],
+      [
+        "dict::ctx.e2_L-1_w=than",
+        0.1536
+      ],
+      [
+        "dict::ctx.e1_L-2_pos=VBP",
+        0.15
+      ],
+      [
+        "dict::ctx.e2_L-2_w=over",
+        0.1464
+      ],
+      [
+        "dict::lex.bet_lm=outperform",
+        0.1424
+      ]
+    ],
+    "CONJUNCTION": [
+      [
+        "dict::syn.bet_pos_exact=CC_DT",
+        0.2545
+      ],
+      [
+        "dict::syn.type_prep=Method_with_Method",
+        0.1902
+      ],
+      [
+        "dict::cue.type_bet=Method_with_Method",
+        0.1898
+      ],
+      [
+        "dict::ctx.e2_L-2_pos=NNS",
+        0.1884
+      ],
+      [
+        "dict::ctx.e1_L-1_w=,",
+        0.1758
+      ],
+      [
+        "dict::ctx.e1_L-1_pos=,",
+        0.1758
+      ],
+      [
+        "dict::ent.type_pair=Material__Material",
+        0.1698
+      ],
+      [
+        "dict::lex.t1_head1=Method_)",
+        0.1623
+      ]
+    ],
+    "EVALUATE-FOR": [
+      [
+        "dict::ctx.e1_L-2_pos=VBZ",
+        0.2154
+      ],
+      [
+        "dict::ent.t1=Metric",
+        0.1928
+      ],
+      [
+        "dict::ctx.e2_L-2_w=of",
+        0.1485
+      ],
+      [
+        "dict::lex.head_pair=accuracy__method",
+        0.1485
+      ],
+      [
+        "dict::ent.type_pair=Metric__Method",
+        0.1289
+      ],
+      [
+        "dict::ctx.e2_R+1_w=over",
+        0.1254
+      ],
+      [
+        "dict::lex.e2_head_lemma=system",
+        0.1254
+      ],
+      [
+        "dict::ctx.e2_L-2_w=rate",
+        0.1132
+      ]
+    ],
+    "EVALUATE-FOR_REV": [
+      [
+        "dict::ent.t2=Metric",
+        0.2251
+      ],
+      [
+        "dict::ctx.e1_R+1_w=on",
+        0.2008
+      ],
+      [
+        "dict::ent.type_pair=Generic__Metric",
+        0.1887
+      ],
+      [
+        "dict::ctx.e1_L-2_w=outperforms",
+        0.168
+      ],
+      [
+        "dict::ctx.e2_L-1_w=%",
+        0.1552
+      ],
+      [
+        "bet_tfidf::on",
+        0.149
+      ],
+      [
+        "dict::ctx.e1_L-2_w=that",
+        0.1404
+      ],
+      [
+        "dict::syn.bet_verb=evaluate",
+        0.14
+      ]
+    ],
+    "FEATURE-OF": [
+      [
+        "dict::lex.bet_bg=about_the",
+        0.1033
+      ],
+      [
+        "dict::ctx.e2_L-2_w=about",
+        0.0989
+      ],
+      [
+        "dict::ctx.e1_L-2_w=and",
+        0.0964
+      ],
+      [
+        "dict::lex.e2_head=histogram",
+        0.0953
+      ],
+      [
+        "dict::lex.head_pair=non-uniformity__histogram",
+        0.0953
+      ],
+      [
+        "dict::lex.e2_head_lemma=histogram",
+        0.0953
+      ],
+      [
+        "dict::lex.e2_first=hough",
+        0.0953
+      ],
+      [
+        "dict::lex.e2_surface=hough_histogram",
+        0.0953
+      ]
+    ],
+    "FEATURE-OF_REV": [
+      [
+        "dict::ctx.e1_L-2_pos=VBG",
+        0.1489
+      ],
+      [
+        "dict::syn.type_betpos=OtherScientificTerm->IN_DT->OtherScientificTerm",
+        0.1379
+      ],
+      [
+        "dict::ctx.e1_R+1_w=about",
+        0.1336
+      ],
+      [
+        "dict::lex.e1_first=mobile",
+        0.1317
+      ],
+      [
+        "dict::lex.e1_surface=mobile_speech_application",
+        0.1317
+      ],
+      [
+        "dict::syn.type_betpos=Method->IN->OtherScientificTerm",
+        0.1309
+      ],
+      [
+        "dict::lex.bet_exact=in_the",
+        0.1301
+      ],
+      [
+        "dict::ctx.e1_R+2_w=speaker",
+        0.1283
+      ]
+    ],
+    "HYPONYM-OF": [
+      [
+        "dict::syn.type_verb=Task_be_Method",
+        0.1476
+      ],
+      [
+        "dict::ctx.e2_R+1_pos=VBN",
+        0.1227
+      ],
+      [
+        "dict::syn.type_betpos=Method->,_DT->Material",
+        0.1225
+      ],
+      [
+        "dict::ctx.e1_L-1_oob",
+        0.115
+      ],
+      [
+        "bet_tfidf::, a",
+        0.1072
+      ],
+      [
+        "dict::lex.bet_exact=,_a",
+        0.1069
+      ],
+      [
+        "dict::ctx.e1_R+2_w=a",
+        0.1053
+      ],
+      [
+        "dict::lex.t2_head2=Task_task",
+        0.1049
+      ]
+    ],
+    "HYPONYM-OF_REV": [
+      [
+        "dict::syn.type_verb=Method_call_Method",
+        0.1903
+      ],
+      [
+        "dict::lex.e1_first=evaluation",
+        0.1593
+      ],
+      [
+        "dict::lex.bet_exact=,_like",
+        0.1546
+      ],
+      [
+        "dict::ctx.e1_L-1_w=of",
+        0.1346
+      ],
+      [
+        "dict::ctx.e1_L-1_w=a",
+        0.1339
+      ],
+      [
+        "dict::ctx.e1_R+2_w=e.g.",
+        0.1294
+      ],
+      [
+        "dict::syn.bet_pos_exact=,_RB",
+        0.1233
+      ],
+      [
+        "dict::syn.type_betpos=OtherScientificTerm->,_IN->OtherScientificTerm",
+        0.1228
+      ]
+    ],
+    "NONE": [
+      [
+        "dict::ctx.e1_R+2_pos=NNS",
+        0.1646
+      ],
+      [
+        "dict::ctx.e2_R+1_w=of",
+        0.1565
+      ],
+      [
+        "dict::syn.bet_pos=NNS",
+        0.1418
+      ],
+      [
+        "dict::ctx.e1_R+2_pos=VBG",
+        0.1397
+      ],
+      [
+        "dict::ctx.e1_L-2_w=in",
+        0.1392
+      ],
+      [
+        "dict::syn.bet_pos=VB",
+        0.138
+      ],
+      [
+        "dict::syn.bet_pos=NN",
+        0.1354
+      ],
+      [
+        "dict::ctx.e1_R+1_w=and",
+        0.1329
+      ]
+    ],
+    "PART-OF": [
+      [
+        "dict::ctx.e2_L-2_w=in",
+        0.1683
+      ],
+      [
+        "dict::syn.type_prep=OtherScientificTerm_of_Task",
+        0.1296
+      ],
+      [
+        "dict::cue.type_bet=OtherScientificTerm_of_Task",
+        0.1296
+      ],
+      [
+        "dict::ent.type_pair=OtherScientificTerm__Task",
+        0.1282
+      ],
+      [
+        "dict::ent.pos_e1=late",
+        0.1278
+      ],
+      [
+        "dict::lex.e2_first=machine",
+        0.1252
+      ],
+      [
+        "dict::ctx.e2_L-2_w=into",
+        0.1237
+      ],
+      [
+        "dict::lex.bet_bg=in_our",
+        0.1227
+      ]
+    ],
+    "PART-OF_REV": [
+      [
+        "dict::lex.bet_lm=include",
+        0.1516
+      ],
+      [
+        "dict::lex.e2_surface=unsupervised_training",
+        0.1334
+      ],
+      [
+        "dict::lex.bet_w=involves",
+        0.128
+      ],
+      [
+        "dict::lex.bet_lm=involve",
+        0.1271
+      ],
+      [
+        "dict::syn.bet_verb=involve",
+        0.1271
+      ],
+      [
+        "dict::syn.head_pos_pair=NN__NN",
+        0.1202
+      ],
+      [
+        "dict::syn.bet_verb=include",
+        0.1169
+      ],
+      [
+        "dict::ctx.e1_R+2_w=unsupervised",
+        0.1162
+      ]
+    ],
+    "USED-FOR": [
+      [
+        "dict::ctx.e2_L-2_w=for",
+        0.2524
+      ],
+      [
+        "dict::syn.bet_pos_exact=TO_VB_DT",
+        0.2449
+      ],
+      [
+        "dict::ctx.e2_L-2_w=used",
+        0.2046
+      ],
+      [
+        "dict::ctx.e2_L-2_w=model",
+        0.1998
+      ],
+      [
+        "dict::ctx.e1_L-2_w=that",
+        0.199
+      ],
+      [
+        "dict::ctx.e2_L-2_pos=VB",
+        0.18
+      ],
+      [
+        "dict::ctx.e2_L-1_w=for",
+        0.176
+      ],
+      [
+        "dict::lex.head_pair=model__recognition",
+        0.175
+      ]
+    ],
+    "USED-FOR_REV": [
+      [
+        "dict::lex.bet_w=parsing",
+        0.204
+      ],
+      [
+        "dict::lex.bet_w=uses",
+        0.2039
+      ],
+      [
+        "dict::ctx.e1_L-2_w=train",
+        0.1997
+      ],
+      [
+        "dict::ent.type_pair=Method__Material",
+        0.1977
+      ],
+      [
+        "dict::lex.head_pair=problem__method",
+        0.185
+      ],
+      [
+        "dict::syn.type_verb=Generic_use_OtherScientificTerm",
+        0.1818
+      ],
+      [
+        "dict::ctx.e1_L-2_w=a",
+        0.1791
+      ],
+      [
+        "dict::lex.bet_exact=as_a",
+        0.1732
+      ]
+    ]
+  }
+}

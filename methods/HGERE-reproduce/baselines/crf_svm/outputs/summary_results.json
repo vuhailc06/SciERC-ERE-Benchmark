@@ -1,0 +1,723 @@
+{
+  "config": {
+    "dataset": "scierc",
+    "seeds": [
+      13,
+      21,
+      42,
+      87,
+      100
+    ],
+    "crf": {
+      "c1": 0.1,
+      "c2": 0.1,
+      "max_iterations": 100,
+      "all_possible_transitions": true,
+      "min_freq": 1,
+      "context_window": 2
+    },
+    "svm": {
+      "c": 0.05,
+      "class_weight": "balanced",
+      "max_iter": 5000,
+      "tol": 0.0001,
+      "use_tfidf": true,
+      "tfidf_min_df": 2,
+      "tfidf_max_features_between": 10000,
+      "tfidf_max_features_sentence": 10000
+    },
+    "n_oof_folds": 5
+  },
+  "overall_mean_std": {
+    "oof_train_ner_f1": {
+      "mean": 52.13,
+      "std": 0.4
+    },
+    "dev_ner_f1": {
+      "mean": 54.81,
+      "std": 0.0
+    },
+    "dev_pred_rel_f1": {
+      "mean": 20.63,
+      "std": 0.78
+    },
+    "dev_pred_rel_plus_f1": {
+      "mean": 15.13,
+      "std": 0.2
+    },
+    "dev_gold_rel_f1": {
+      "mean": 56.87,
+      "std": 0.0
+    },
+    "test_ner_p": {
+      "mean": 56.91,
+      "std": 0.0
+    },
+    "test_ner_r": {
+      "mean": 48.37,
+      "std": 0.0
+    },
+    "test_ner_f1": {
+      "mean": 52.29,
+      "std": 0.0
+    },
+    "test_pred_rel_p": {
+      "mean": 39.69,
+      "std": 1.68
+    },
+    "test_pred_rel_r": {
+      "mean": 14.25,
+      "std": 0.63
+    },
+    "test_pred_rel_f1": {
+      "mean": 20.97,
+      "std": 0.89
+    },
+    "test_pred_rel_plus_p": {
+      "mean": 25.33,
+      "std": 1.29
+    },
+    "test_pred_rel_plus_r": {
+      "mean": 9.1,
+      "std": 0.47
+    },
+    "test_pred_rel_plus_f1": {
+      "mean": 13.39,
+      "std": 0.67
+    },
+    "test_gold_rel_p": {
+      "mean": 59.12,
+      "std": 0.0
+    },
+    "test_gold_rel_r": {
+      "mean": 59.24,
+      "std": 0.0
+    },
+    "test_gold_rel_f1": {
+      "mean": 59.18,
+      "std": 0.0
+    },
+    "crf_train_sec": {
+      "mean": 43.29,
+      "std": 5.7
+    },
+    "crf_oof_sec": {
+      "mean": 174.55,
+      "std": 28.15
+    },
+    "svm_pred_train_sec": {
+      "mean": 3.43,
+      "std": 0.74
+    },
+    "svm_gold_train_sec": {
+      "mean": 5.89,
+      "std": 1.51
+    },
+    "total_train_e2e_sec": {
+      "mean": 221.27,
+      "std": 27.98
+    },
+    "crf_test_inf_sec": {
+      "mean": 0.66,
+      "std": 0.04
+    },
+    "svm_pred_test_inf_sec": {
+      "mean": 0.49,
+      "std": 0.12
+    },
+    "total_test_inf_e2e_sec": {
+      "mean": 1.15,
+      "std": 0.11
+    }
+  },
+  "per_entity_class_test": {
+    "Method": {
+      "p": {
+        "mean": 62.98,
+        "std": 0.0
+      },
+      "r": {
+        "mean": 53.02,
+        "std": 0.0
+      },
+      "f1": {
+        "mean": 57.58,
+        "std": 0.0
+      }
+    },
+    "OtherScientificTerm": {
+      "p": {
+        "mean": 51.58,
+        "std": 0.0
+      },
+      "r": {
+        "mean": 43.87,
+        "std": 0.0
+      },
+      "f1": {
+        "mean": 47.41,
+        "std": 0.0
+      }
+    },
+    "Task": {
+      "p": {
+        "mean": 47.04,
+        "std": 0.0
+      },
+      "r": {
+        "mean": 45.25,
+        "std": 0.0
+      },
+      "f1": {
+        "mean": 46.12,
+        "std": 0.0
+      }
+    },
+    "Generic": {
+      "p": {
+        "mean": 68.97,
+        "std": 0.0
+      },
+      "r": {
+        "mean": 58.09,
+        "std": 0.0
+      },
+      "f1": {
+        "mean": 63.06,
+        "std": 0.0
+      }
+    },
+    "Material": {
+      "p": {
+        "mean": 58.87,
+        "std": 0.0
+      },
+      "r": {
+        "mean": 46.2,
+        "std": 0.0
+      },
+      "f1": {
+        "mean": 51.77,
+        "std": 0.0
+      }
+    },
+    "Metric": {
+      "p": {
+        "mean": 56.52,
+        "std": 0.0
+      },
+      "r": {
+        "mean": 36.62,
+        "std": 0.0
+      },
+      "f1": {
+        "mean": 44.44,
+        "std": 0.0
+      }
+    }
+  },
+  "per_relation_class_gold_test": {
+    "CONJUNCTION": {
+      "p": {
+        "mean": 70.92,
+        "std": 0.0
+      },
+      "r": {
+        "mean": 81.3,
+        "std": 0.0
+      },
+      "f1": {
+        "mean": 75.76,
+        "std": 0.0
+      }
+    },
+    "COMPARE": {
+      "p": {
+        "mean": 51.52,
+        "std": 0.0
+      },
+      "r": {
+        "mean": 44.74,
+        "std": 0.0
+      },
+      "f1": {
+        "mean": 47.89,
+        "std": 0.0
+      }
+    },
+    "USED-FOR": {
+      "p": {
+        "mean": 60.26,
+        "std": 0.0
+      },
+      "r": {
+        "mean": 60.04,
+        "std": 0.0
+      },
+      "f1": {
+        "mean": 60.15,
+        "std": 0.0
+      }
+    },
+    "FEATURE-OF": {
+      "p": {
+        "mean": 38.1,
+        "std": 0.0
+      },
+      "r": {
+        "mean": 40.68,
+        "std": 0.0
+      },
+      "f1": {
+        "mean": 39.34,
+        "std": 0.0
+      }
+    },
+    "HYPONYM-OF": {
+      "p": {
+        "mean": 60.67,
+        "std": 0.0
+      },
+      "r": {
+        "mean": 80.6,
+        "std": 0.0
+      },
+      "f1": {
+        "mean": 69.23,
+        "std": 0.0
+      }
+    },
+    "PART-OF": {
+      "p": {
+        "mean": 46.67,
+        "std": 0.0
+      },
+      "r": {
+        "mean": 22.22,
+        "std": 0.0
+      },
+      "f1": {
+        "mean": 30.11,
+        "std": 0.0
+      }
+    },
+    "EVALUATE-FOR": {
+      "p": {
+        "mean": 53.93,
+        "std": 0.0
+      },
+      "r": {
+        "mean": 52.75,
+        "std": 0.0
+      },
+      "f1": {
+        "mean": 53.33,
+        "std": 0.0
+      }
+    }
+  },
+  "per_relation_class_pred_rel_test": {
+    "CONJUNCTION": {
+      "p": {
+        "mean": 45.48,
+        "std": 2.68
+      },
+      "r": {
+        "mean": 24.07,
+        "std": 0.93
+      },
+      "f1": {
+        "mean": 31.46,
+        "std": 1.22
+      }
+    },
+    "COMPARE": {
+      "p": {
+        "mean": 22.94,
+        "std": 3.44
+      },
+      "r": {
+        "mean": 12.11,
+        "std": 1.44
+      },
+      "f1": {
+        "mean": 15.82,
+        "std": 1.92
+      }
+    },
+    "USED-FOR": {
+      "p": {
+        "mean": 40.37,
+        "std": 2.37
+      },
+      "r": {
+        "mean": 15.2,
+        "std": 1.24
+      },
+      "f1": {
+        "mean": 22.07,
+        "std": 1.6
+      }
+    },
+    "FEATURE-OF": {
+      "p": {
+        "mean": 30.28,
+        "std": 6.39
+      },
+      "r": {
+        "mean": 3.39,
+        "std": 1.2
+      },
+      "f1": {
+        "mean": 6.04,
+        "std": 2.03
+      }
+    },
+    "HYPONYM-OF": {
+      "p": {
+        "mean": 54.07,
+        "std": 7.41
+      },
+      "r": {
+        "mean": 16.42,
+        "std": 1.49
+      },
+      "f1": {
+        "mean": 25.11,
+        "std": 2.12
+      }
+    },
+    "PART-OF": {
+      "p": {
+        "mean": 39.77,
+        "std": 12.77
+      },
+      "r": {
+        "mean": 6.03,
+        "std": 2.07
+      },
+      "f1": {
+        "mean": 10.37,
+        "std": 3.36
+      }
+    },
+    "EVALUATE-FOR": {
+      "p": {
+        "mean": 25.5,
+        "std": 3.16
+      },
+      "r": {
+        "mean": 7.47,
+        "std": 1.2
+      },
+      "f1": {
+        "mean": 11.55,
+        "std": 1.73
+      }
+    }
+  },
+  "per_relation_class_pred_rel_plus_test": {
+    "CONJUNCTION": {
+      "p": {
+        "mean": 26.11,
+        "std": 1.36
+      },
+      "r": {
+        "mean": 13.82,
+        "std": 0.57
+      },
+      "f1": {
+        "mean": 18.07,
+        "std": 0.68
+      }
+    },
+    "COMPARE": {
+      "p": {
+        "mean": 17.95,
+        "std": 3.15
+      },
+      "r": {
+        "mean": 9.47,
+        "std": 1.44
+      },
+      "f1": {
+        "mean": 12.38,
+        "std": 1.9
+      }
+    },
+    "USED-FOR": {
+      "p": {
+        "mean": 27.0,
+        "std": 1.72
+      },
+      "r": {
+        "mean": 10.17,
+        "std": 0.9
+      },
+      "f1": {
+        "mean": 14.77,
+        "std": 1.18
+      }
+    },
+    "FEATURE-OF": {
+      "p": {
+        "mean": 13.06,
+        "std": 9.09
+      },
+      "r": {
+        "mean": 1.69,
+        "std": 1.2
+      },
+      "f1": {
+        "mean": 2.99,
+        "std": 2.11
+      }
+    },
+    "HYPONYM-OF": {
+      "p": {
+        "mean": 27.47,
+        "std": 3.36
+      },
+      "r": {
+        "mean": 8.36,
+        "std": 0.82
+      },
+      "f1": {
+        "mean": 12.78,
+        "std": 1.09
+      }
+    },
+    "PART-OF": {
+      "p": {
+        "mean": 14.64,
+        "std": 9.22
+      },
+      "r": {
+        "mean": 2.22,
+        "std": 1.42
+      },
+      "f1": {
+        "mean": 3.81,
+        "std": 2.4
+      }
+    },
+    "EVALUATE-FOR": {
+      "p": {
+        "mean": 21.86,
+        "std": 1.81
+      },
+      "r": {
+        "mean": 6.37,
+        "std": 0.49
+      },
+      "f1": {
+        "mean": 9.86,
+        "std": 0.71
+      }
+    }
+  },
+  "distance_buckets_gold_test": {
+    "0-2": {
+      "gold_count": 420,
+      "rel_f1": {
+        "mean": 69.55,
+        "std": 0.0
+      },
+      "rel_r": {
+        "mean": 74.76,
+        "std": 0.0
+      },
+      "rel_plus_f1": {
+        "mean": 69.55,
+        "std": 0.0
+      }
+    },
+    "3-5": {
+      "gold_count": 227,
+      "rel_f1": {
+        "mean": 57.73,
+        "std": 0.0
+      },
+      "rel_r": {
+        "mean": 61.67,
+        "std": 0.0
+      },
+      "rel_plus_f1": {
+        "mean": 57.73,
+        "std": 0.0
+      }
+    },
+    "6-10": {
+      "gold_count": 192,
+      "rel_f1": {
+        "mean": 47.41,
+        "std": 0.0
+      },
+      "rel_r": {
+        "mean": 45.31,
+        "std": 0.0
+      },
+      "rel_plus_f1": {
+        "mean": 47.41,
+        "std": 0.0
+      }
+    },
+    "11-15": {
+      "gold_count": 80,
+      "rel_f1": {
+        "mean": 47.24,
+        "std": 0.0
+      },
+      "rel_r": {
+        "mean": 37.5,
+        "std": 0.0
+      },
+      "rel_plus_f1": {
+        "mean": 47.24,
+        "std": 0.0
+      }
+    },
+    "16+": {
+      "gold_count": 55,
+      "rel_f1": {
+        "mean": 17.65,
+        "std": 0.0
+      },
+      "rel_r": {
+        "mean": 10.91,
+        "std": 0.0
+      },
+      "rel_plus_f1": {
+        "mean": 17.65,
+        "std": 0.0
+      }
+    }
+  },
+  "distance_buckets_pred_test": {
+    "0-2": {
+      "gold_count": 420,
+      "rel_f1": {
+        "mean": 30.34,
+        "std": 0.76
+      },
+      "rel_r": {
+        "mean": 22.52,
+        "std": 0.55
+      },
+      "rel_plus_f1": {
+        "mean": 18.16,
+        "std": 0.99
+      }
+    },
+    "3-5": {
+      "gold_count": 227,
+      "rel_f1": {
+        "mean": 20.53,
+        "std": 1.46
+      },
+      "rel_r": {
+        "mean": 14.19,
+        "std": 1.14
+      },
+      "rel_plus_f1": {
+        "mean": 13.77,
+        "std": 1.07
+      }
+    },
+    "6-10": {
+      "gold_count": 192,
+      "rel_f1": {
+        "mean": 8.93,
+        "std": 1.82
+      },
+      "rel_r": {
+        "mean": 5.52,
+        "std": 1.2
+      },
+      "rel_plus_f1": {
+        "mean": 7.75,
+        "std": 1.69
+      }
+    },
+    "11-15": {
+      "gold_count": 80,
+      "rel_f1": {
+        "mean": 2.17,
+        "std": 2.17
+      },
+      "rel_r": {
+        "mean": 1.25,
+        "std": 1.25
+      },
+      "rel_plus_f1": {
+        "mean": 1.74,
+        "std": 1.82
+      }
+    },
+    "16+": {
+      "gold_count": 55,
+      "rel_f1": {
+        "mean": 1.33,
+        "std": 1.83
+      },
+      "rel_r": {
+        "mean": 0.73,
+        "std": 1.0
+      },
+      "rel_plus_f1": {
+        "mean": 1.33,
+        "std": 1.83
+      }
+    }
+  },
+  "ner_error_taxonomy_mean": {
+    "exact_tp": {
+      "mean": 815.0,
+      "std": 0.0
+    },
+    "boundary_error_fn": {
+      "mean": 319.0,
+      "std": 0.0
+    },
+    "type_error": {
+      "mean": 196.0,
+      "std": 0.0
+    },
+    "boundary_error_fp": {
+      "mean": 283.0,
+      "std": 0.0
+    },
+    "missed_fn": {
+      "mean": 355.0,
+      "std": 0.0
+    },
+    "spurious_fp": {
+      "mean": 138.0,
+      "std": 0.0
+    }
+  },
+  "ner_oov_breakdown_seed0": {
+    "in_vocab_recall": 52.54,
+    "in_vocab_counts": "590/1123",
+    "oov_recall": 40.04,
+    "oov_counts": "225/562"
+  },
+  "rel_fn_attribution_mean": {
+    "missed_due_to_ner_span_error": {
+      "mean": 593.0,
+      "std": 0.0
+    },
+    "missed_by_svm_classifier": {
+      "mean": 242.2,
+      "std": 6.18
+    },
+    "rel_plus_tp": {
+      "mean": 88.6,
+      "std": 4.62
+    },
+    "rel_tp_lost_to_ner_type": {
+      "mean": 50.2,
+      "std": 2.77
+    }
+  }
+}

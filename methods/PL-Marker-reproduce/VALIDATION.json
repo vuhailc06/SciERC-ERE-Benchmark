@@ -1,0 +1,21 @@
+{
+  "original_files_unchanged": 261,
+  "changed_author_files": [
+    "run_acener.py",
+    "run_re.py",
+    "transformers\\src\\transformers\\modeling_bert.py",
+    "transformers\\src\\transformers\\modeling_utils.py",
+    "transformers\\src\\transformers\\optimization.py"
+  ],
+  "new_notebook_code_cells": 4,
+  "checks": [
+    "CPU_CHECK.json",
+    "AUTHOR_PARITY.json",
+    "FLOW_CHECK.json"
+  ],
+  "limitations": [
+    "No local training or GPU execution",
+    "Kaggle Python 3.13 / torch 2.11 not executed locally",
+    "Full SciBERT weights and five-seed training not executed locally"
+  ]
+}

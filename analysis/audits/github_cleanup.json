@@ -1,0 +1,13 @@
+{
+  "included_files": 1738,
+  "included_MB": 119.05,
+  "ignored_files": 402,
+  "ignored_MB": 7498.55,
+  "large_files_over_100MiB": 0,
+  "nested_git_directories": 0,
+  "validated_runs_after_cleanup": 20,
+  "analysis_scripts_retained": 17,
+  "report": "docs/report/report.pdf",
+  "archive": "C:/Users/LENOVO/Desktop/NLP_finals_archive_20261217",
+  "locked_files_remaining": 0
+}

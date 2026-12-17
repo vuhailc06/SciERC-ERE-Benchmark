@@ -1,0 +1,593 @@
+{
+  "summary": {
+    "own_pruner": {
+      "NER": {
+        "mean": 73.59206983540139,
+        "std_sample": 0.2108044935841709
+      },
+      "Rel": {
+        "mean": 54.1536281938088,
+        "std_sample": 0.8160454265685986
+      },
+      "Rel+": {
+        "mean": 41.02859326758171,
+        "std_sample": 1.0232872922106584
+      },
+      "train_wall_minutes": {
+        "mean": 51.27376,
+        "std_sample": 0.4018258712151042
+      }
+    },
+    "author_candidates": {
+      "NER": {
+        "mean": 73.44826538133326,
+        "std_sample": 0.6478037944712113
+      },
+      "Rel": {
+        "mean": 53.942758781821205,
+        "std_sample": 1.139928895841477
+      },
+      "Rel+": {
+        "mean": 41.699167956236344,
+        "std_sample": 0.9789785655830958
+      },
+      "train_wall_minutes": {
+        "mean": 50.52200666666667,
+        "std_sample": 0.2339299056935157
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "variant": "own_pruner",
+      "seed": 42,
+      "NER": 73.29749103942652,
+      "Rel": 53.47298787210585,
+      "Rel+": 40.463065049614116,
+      "train_wall_minutes": 51.13505
+    },
+    {
+      "variant": "author_candidates",
+      "seed": 42,
+      "NER": 73.66863905325444,
+      "Rel": 54.88008923591746,
+      "Rel+": 42.94478527607362,
+      "train_wall_minutes": 50.10413333333334
+    },
+    {
+      "variant": "own_pruner",
+      "seed": 43,
+      "NER": 73.79964433906342,
+      "Rel": 54.35616438356164,
+      "Rel+": 40.0,
+      "train_wall_minutes": 51.362183333333334
+    },
+    {
+      "variant": "author_candidates",
+      "seed": 43,
+      "NER": 73.49144401080757,
+      "Rel": 53.458771444382954,
+      "Rel+": 41.062534587714445,
+      "train_wall_minutes": 50.624900000000004
+    },
+    {
+      "variant": "own_pruner",
+      "seed": 44,
+      "NER": 73.45715997603355,
+      "Rel": 53.16593886462882,
+      "Rel+": 40.50218340611354,
+      "train_wall_minutes": 51.54963333333333
+    },
+    {
+      "variant": "author_candidates",
+      "seed": 44,
+      "NER": 74.3505524037026,
+      "Rel": 55.42035398230089,
+      "Rel+": 42.14601769911504,
+      "train_wall_minutes": 50.63956666666666
+    },
+    {
+      "variant": "own_pruner",
+      "seed": 45,
+      "NER": 73.65269461077844,
+      "Rel": 55.120643431635386,
+      "Rel+": 42.466487935656836,
+      "train_wall_minutes": 50.65241666666667
+    },
+    {
+      "variant": "author_candidates",
+      "seed": 45,
+      "NER": 72.60606060606061,
+      "Rel": 53.11398354876616,
+      "Rel+": 40.42303172737955,
+      "train_wall_minutes": 50.6345
+    },
+    {
+      "variant": "own_pruner",
+      "seed": 46,
+      "NER": 73.75335921170499,
+      "Rel": 54.6524064171123,
+      "Rel+": 41.711229946524064,
+      "train_wall_minutes": 51.66951666666667
+    },
+    {
+      "variant": "author_candidates",
+      "seed": 46,
+      "NER": 73.1246308328411,
+      "Rel": 52.84059569773856,
+      "Rel+": 41.919470490899066,
+      "train_wall_minutes": 50.60693333333334
+    }
+  ],
+  "details": [
+    {
+      "variant": "own_pruner",
+      "seed": 42,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1663,
+          "TP": 1227,
+          "P": 73.78232110643415,
+          "R": 72.81899109792285,
+          "F1": 73.29749103942652
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 840,
+          "TP": 485,
+          "P": 57.73809523809524,
+          "R": 49.794661190965094,
+          "F1": 53.47298787210585
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 840,
+          "TP": 367,
+          "P": 43.69047619047619,
+          "R": 37.67967145790554,
+          "F1": 40.463065049614116
+        }
+      },
+      "source": "outputs\\hgere_5seeds_outputs\\scierc_scibert\\seed_42\\pred_ent_pred_test.json",
+      "sha256": "e35225b39dc156f2ccba63afde6e83772733e15dd5f25fe97015ed3fc7688ad4",
+      "candidate_dir_recorded": "/kaggle/working/hgere_outputs/pruner/scierc/seed_46",
+      "precision": "native BF16"
+    },
+    {
+      "variant": "author_candidates",
+      "seed": 42,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1695,
+          "TP": 1245,
+          "P": 73.45132743362832,
+          "R": 73.88724035608308,
+          "F1": 73.66863905325444
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 819,
+          "TP": 492,
+          "P": 60.07326007326007,
+          "R": 50.51334702258727,
+          "F1": 54.88008923591746
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 819,
+          "TP": 385,
+          "P": 47.00854700854701,
+          "R": 39.52772073921971,
+          "F1": 42.94478527607362
+        }
+      },
+      "source": "outputs\\hgere_non_prunner_outputs\\scierc_scibert\\seed_42\\pred_ent_pred_test.json",
+      "sha256": "628d851e2ab384a64bbabdf666b14762245252cc6e3ad7513b7ccea587e37c88",
+      "candidate_dir_recorded": "saves/sciner_models/pruner/biafencoder-spanlen12-rank768-hid768-span256-entnum3-18-lr2e-5/scierc-scibert-45",
+      "precision": "native BF16"
+    },
+    {
+      "variant": "own_pruner",
+      "seed": 43,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1689,
+          "TP": 1245,
+          "P": 73.71225577264654,
+          "R": 73.88724035608308,
+          "F1": 73.79964433906342
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 851,
+          "TP": 496,
+          "P": 58.28437132784959,
+          "R": 50.92402464065709,
+          "F1": 54.35616438356164
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 851,
+          "TP": 365,
+          "P": 42.890716803760284,
+          "R": 37.474332648870636,
+          "F1": 40.0
+        }
+      },
+      "source": "outputs\\hgere_5seeds_outputs\\scierc_scibert\\seed_43\\pred_ent_pred_test.json",
+      "sha256": "0a7830b4f7072c78be72d94ee6109c2f4c2d5540e0b80556ebd4a6bcd36419f4",
+      "candidate_dir_recorded": "/kaggle/working/hgere_outputs/pruner/scierc/seed_46",
+      "precision": "native BF16"
+    },
+    {
+      "variant": "author_candidates",
+      "seed": 43,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1646,
+          "TP": 1224,
+          "P": 74.36208991494532,
+          "R": 72.64094955489614,
+          "F1": 73.49144401080757
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 833,
+          "TP": 483,
+          "P": 57.983193277310924,
+          "R": 49.58932238193019,
+          "F1": 53.458771444382954
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 833,
+          "TP": 371,
+          "P": 44.53781512605042,
+          "R": 38.09034907597536,
+          "F1": 41.062534587714445
+        }
+      },
+      "source": "outputs\\hgere_non_prunner_outputs\\scierc_scibert\\seed_43\\pred_ent_pred_test.json",
+      "sha256": "de8525c7886b935d713149bbc57b06f0eac4224ca5b87e71a60213fa01323582",
+      "candidate_dir_recorded": "saves/sciner_models/pruner/biafencoder-spanlen12-rank768-hid768-span256-entnum3-18-lr2e-5/scierc-scibert-45",
+      "precision": "native BF16"
+    },
+    {
+      "variant": "own_pruner",
+      "seed": 44,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1653,
+          "TP": 1226,
+          "P": 74.16817906836056,
+          "R": 72.75964391691394,
+          "F1": 73.45715997603355
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 858,
+          "TP": 487,
+          "P": 56.75990675990676,
+          "R": 50.0,
+          "F1": 53.16593886462882
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 858,
+          "TP": 371,
+          "P": 43.24009324009324,
+          "R": 38.09034907597536,
+          "F1": 40.50218340611354
+        }
+      },
+      "source": "outputs\\hgere_5seeds_outputs\\scierc_scibert\\seed_44\\pred_ent_pred_test.json",
+      "sha256": "9e3fa3ae14be702eca387777ee9235be8e18916d469085b98b314a56fef1375c",
+      "candidate_dir_recorded": "/kaggle/working/hgere_outputs/pruner/scierc/seed_46",
+      "precision": "native BF16"
+    },
+    {
+      "variant": "author_candidates",
+      "seed": 44,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1664,
+          "TP": 1245,
+          "P": 74.81971153846153,
+          "R": 73.88724035608308,
+          "F1": 74.3505524037026
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 834,
+          "TP": 501,
+          "P": 60.07194244604317,
+          "R": 51.437371663244356,
+          "F1": 55.42035398230089
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 834,
+          "TP": 381,
+          "P": 45.68345323741007,
+          "R": 39.1170431211499,
+          "F1": 42.14601769911504
+        }
+      },
+      "source": "outputs\\hgere_non_prunner_outputs\\scierc_scibert\\seed_44\\pred_ent_pred_test.json",
+      "sha256": "1bf51e1ad42bdaaa879d39b8bd05335ac7b0cc616e8d20539061e16cc9abdc95",
+      "candidate_dir_recorded": "saves/sciner_models/pruner/biafencoder-spanlen12-rank768-hid768-span256-entnum3-18-lr2e-5/scierc-scibert-45",
+      "precision": "native BF16"
+    },
+    {
+      "variant": "own_pruner",
+      "seed": 45,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1655,
+          "TP": 1230,
+          "P": 74.3202416918429,
+          "R": 72.99703264094956,
+          "F1": 73.65269461077844
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 891,
+          "TP": 514,
+          "P": 57.68799102132436,
+          "R": 52.772073921971256,
+          "F1": 55.120643431635386
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 891,
+          "TP": 396,
+          "P": 44.44444444444444,
+          "R": 40.6570841889117,
+          "F1": 42.466487935656836
+        }
+      },
+      "source": "outputs\\hgere_5seeds_outputs\\scierc_scibert\\seed_45\\pred_ent_pred_test.json",
+      "sha256": "d9079d0ba9eca4ac32d46e36b137de58ff3f8ac2a33d5b1ee113aa38af022139",
+      "candidate_dir_recorded": "/kaggle/working/hgere_outputs/pruner/scierc/seed_46",
+      "precision": "native BF16"
+    },
+    {
+      "variant": "author_candidates",
+      "seed": 45,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1615,
+          "TP": 1198,
+          "P": 74.17956656346749,
+          "R": 71.0979228486647,
+          "F1": 72.60606060606061
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 728,
+          "TP": 452,
+          "P": 62.08791208791209,
+          "R": 46.40657084188912,
+          "F1": 53.11398354876616
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 728,
+          "TP": 344,
+          "P": 47.252747252747255,
+          "R": 35.318275154004105,
+          "F1": 40.42303172737955
+        }
+      },
+      "source": "outputs\\hgere_non_prunner_outputs\\scierc_scibert\\seed_45\\pred_ent_pred_test.json",
+      "sha256": "003e19d6201b0ecde26f49e10facf707fe33e473a142bb69b773f0f655835b3c",
+      "candidate_dir_recorded": "saves/sciner_models/pruner/biafencoder-spanlen12-rank768-hid768-span256-entnum3-18-lr2e-5/scierc-scibert-45",
+      "precision": "native BF16"
+    },
+    {
+      "variant": "own_pruner",
+      "seed": 46,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1664,
+          "TP": 1235,
+          "P": 74.21875,
+          "R": 73.29376854599407,
+          "F1": 73.75335921170499
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 896,
+          "TP": 511,
+          "P": 57.03125,
+          "R": 52.46406570841889,
+          "F1": 54.6524064171123
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 896,
+          "TP": 390,
+          "P": 43.526785714285715,
+          "R": 40.04106776180698,
+          "F1": 41.711229946524064
+        }
+      },
+      "source": "outputs\\hgere_5seeds_outputs\\scierc_scibert\\seed_46\\pred_ent_pred_test.json",
+      "sha256": "4fb876762d6593bd7108389f049e9adb03d48235a3186eb4915ca2b2cde64915",
+      "candidate_dir_recorded": "/kaggle/working/hgere_outputs/pruner/scierc/seed_46",
+      "precision": "native BF16"
+    },
+    {
+      "variant": "author_candidates",
+      "seed": 46,
+      "metrics": {
+        "NER": {
+          "gold": 1685,
+          "pred": 1701,
+          "TP": 1238,
+          "P": 72.78071722516167,
+          "R": 73.47181008902078,
+          "F1": 73.1246308328411
+        },
+        "Rel": {
+          "gold": 974,
+          "pred": 839,
+          "TP": 479,
+          "P": 57.091775923718714,
+          "R": 49.17864476386037,
+          "F1": 52.84059569773856
+        },
+        "Rel+": {
+          "gold": 974,
+          "pred": 839,
+          "TP": 380,
+          "P": 45.29201430274136,
+          "R": 39.01437371663244,
+          "F1": 41.919470490899066
+        }
+      },
+      "source": "outputs\\hgere_non_prunner_outputs\\scierc_scibert\\seed_46\\pred_ent_pred_test.json",
+      "sha256": "bd6581388e12c170d703f988ecb93e560dc8e284bdccb95efc5c2cba241671d6",
+      "candidate_dir_recorded": "saves/sciner_models/pruner/biafencoder-spanlen12-rank768-hid768-span256-entnum3-18-lr2e-5/scierc-scibert-45",
+      "precision": "native BF16"
+    }
+  ],
+  "config_comparison": [
+    {
+      "seed": 42,
+      "differences": {
+        "hostname": [
+          "e35305e6f45b",
+          "95465a2573e5"
+        ],
+        "ner_prediction_dir": [
+          "/kaggle/working/hgere_outputs/pruner/scierc/seed_46",
+          "saves/sciner_models/pruner/biafencoder-spanlen12-rank768-hid768-span256-entnum3-18-lr2e-5/scierc-scibert-45"
+        ]
+      }
+    },
+    {
+      "seed": 43,
+      "differences": {
+        "hostname": [
+          "e35305e6f45b",
+          "95465a2573e5"
+        ],
+        "ner_prediction_dir": [
+          "/kaggle/working/hgere_outputs/pruner/scierc/seed_46",
+          "saves/sciner_models/pruner/biafencoder-spanlen12-rank768-hid768-span256-entnum3-18-lr2e-5/scierc-scibert-45"
+        ]
+      }
+    },
+    {
+      "seed": 44,
+      "differences": {
+        "hostname": [
+          "e35305e6f45b",
+          "95465a2573e5"
+        ],
+        "ner_prediction_dir": [
+          "/kaggle/working/hgere_outputs/pruner/scierc/seed_46",
+          "saves/sciner_models/pruner/biafencoder-spanlen12-rank768-hid768-span256-entnum3-18-lr2e-5/scierc-scibert-45"
+        ]
+      }
+    },
+    {
+      "seed": 45,
+      "differences": {
+        "hostname": [
+          "e35305e6f45b",
+          "95465a2573e5"
+        ],
+        "ner_prediction_dir": [
+          "/kaggle/working/hgere_outputs/pruner/scierc/seed_46",
+          "saves/sciner_models/pruner/biafencoder-spanlen12-rank768-hid768-span256-entnum3-18-lr2e-5/scierc-scibert-45"
+        ]
+      }
+    },
+    {
+      "seed": 46,
+      "differences": {
+        "hostname": [
+          "e35305e6f45b",
+          "95465a2573e5"
+        ],
+        "ner_prediction_dir": [
+          "/kaggle/working/hgere_outputs/pruner/scierc/seed_46",
+          "saves/sciner_models/pruner/biafencoder-spanlen12-rank768-hid768-span256-entnum3-18-lr2e-5/scierc-scibert-45"
+        ]
+      }
+    }
+  ],
+  "candidate_stats": [
+    {
+      "variant": "own_pruner",
+      "split": "train",
+      "spans": 14887,
+      "directed_pairs": 114598,
+      "gold_boundary_recall": 99.55341193283316,
+      "relation_coverage": 99.78227060653188,
+      "candidate_sha256": "05497ffd187d989645ef09e48bf69c8e7544ddb30c5bd8adfd6fe7dedddbaaaa"
+    },
+    {
+      "variant": "author_candidates",
+      "split": "train",
+      "spans": 14639,
+      "directed_pairs": 111036,
+      "gold_boundary_recall": 99.2497320471597,
+      "relation_coverage": 98.81804043545878,
+      "candidate_sha256": "be6008e768d414736a6d46ed2ef5d6e7c49070f42597aee7bc0307fc32d3ea70"
+    },
+    {
+      "variant": "own_pruner",
+      "split": "dev",
+      "spans": 2161,
+      "directed_pairs": 16466,
+      "gold_boundary_recall": 99.26017262638717,
+      "relation_coverage": 98.68131868131869,
+      "candidate_sha256": "5f3ed319382fdfe919a1138c7da6d130528d21189552f98fa817680bdc033de2"
+    },
+    {
+      "variant": "author_candidates",
+      "split": "dev",
+      "spans": 2113,
+      "directed_pairs": 15664,
+      "gold_boundary_recall": 99.13686806411837,
+      "relation_coverage": 98.68131868131869,
+      "candidate_sha256": "fb3dcac71bfb501adf91b4d6f16eaa0fa23dd7b2592528981cc596b39b7107f0"
+    },
+    {
+      "variant": "own_pruner",
+      "split": "test",
+      "spans": 4392,
+      "directed_pairs": 33544,
+      "gold_boundary_recall": 98.69436201780415,
+      "relation_coverage": 98.04928131416838,
+      "candidate_sha256": "f9f02c24cde438ad5a97711ca915631b6b395e0453360e9b122e5b195174025d"
+    },
+    {
+      "variant": "author_candidates",
+      "split": "test",
+      "spans": 4319,
+      "directed_pairs": 32666,
+      "gold_boundary_recall": 99.22848664688428,
+      "relation_coverage": 98.870636550308,
+      "candidate_sha256": "0343d91e68719b826ea4bc5e3dc8a7d10d3840d7afd3089eab9964a41f3c848f"
+    }
+  ],
+  "caveats": [
+    "Folder name non_prunner means phase1 not retrained, not no-pruner model.",
+    "Repository candidate files matched by recorded path and available snapshot; historical hashes not logged by old runs.",
+    "Different hostnames/run dates; config match does not prove identical code/environment/numerics.",
+    "Inherited gold-dependent exporter caveat remains; this is not hypergraph ablation."
+  ]
+}

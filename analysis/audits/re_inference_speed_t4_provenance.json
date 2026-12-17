@@ -1,0 +1,11 @@
+{
+  "source": "Measurement results supplied by the user; latest hardware correction on 2026-12-17 specifies NVIDIA T4 on Kaggle instead of A100 or RTX PRO 6000.",
+  "raw_logs_located": false,
+  "uncertainty": "No individual seed identifiers, per-run timings, repetition count within a seed, precision, or standard deviations supplied; none inferred.",
+  "comparison_scope": "Separate RE inference benchmark on NVIDIA T4 (Kaggle), batch size 32, with shared PURE entity predictions; distinct from the saved RTX PRO 6000 timers.",
+  "included_models": [
+    "PURE (Full)",
+    "PL-Marker"
+  ],
+  "aggregation": "User confirmed both throughput values are means over five seeds on 2026-12-17."
+}

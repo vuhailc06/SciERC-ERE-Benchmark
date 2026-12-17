@@ -1,0 +1,16 @@
+Repo: https://github.com/princeton-nlp/PURE (commit b1e9cad39bec10eb3c355dc5a8e4e75dd0afebf5)
+Env: Kaggle (Offline), GPU NVIDIA RTX PRO 6000 Blackwell Server Edition x1, PyTorch 2.11.0+cu130, Transformers 5.20.2
+Seeds: [2] (1 runs)
+Config NER: allenai/scibert_scivocab_uncased (local), ctx=300, bs=16, lr=1e-5, task_lr=5e-4, epochs=100
+Config RE: allenai/scibert_scivocab_uncased (local), ctx=100, max_seq=256, bs=32, lr=2e-5, epochs=10, exact (run_relation.py)
+Params: NER=110196571, RE=109933832
+Patches (transformers 5.x): thay allennlp bằng entity/allen_util.py; AdamW -> torch.optim.AdamW (bỏ correct_bias); init_weights() -> post_init(); self.bert(...)[0]; định nghĩa lại hằng số file_utils.
+
+=== TỔNG HỢP MEAN ± STD (SEEDS: [2], %) ===
+Test E2E | Ent F1: 69.10 ± 0.00 | Rel F1: 50.00 ± 0.00 | Rel+ F1: 39.11 ± 0.00
+Dev E2E  | Ent F1: 72.20 ± 0.00 | Rel F1: 48.87 ± 0.00 | Rel+ F1: 43.24 ± 0.00
+Dev Gold | Rel F1: 67.91 ± 0.00 (Lưu ý: chỉ dùng cột Rel F1 của Dev Gold để đo lỗi lan truyền)
+Error Propagation Drop (Dev Gold Rel F1 - Dev E2E Rel F1): 19.04 ± 0.00 điểm F1
+
+=== CHI TIẾT TỪNG SEED (%) ===
+Seed 2: Test E2E (Ent=69.10, Rel=50.00, Rel+=39.11) | Dev E2E (Ent=72.20, Rel=48.87, Rel+=43.24) | Dev Gold (Rel=67.91) | Drop=19.04

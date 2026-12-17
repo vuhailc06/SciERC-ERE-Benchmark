@@ -1,0 +1,84 @@
+{
+  "dataset": {
+    "train": {
+      "documents": 350,
+      "sentences": 1861,
+      "gold_entity_rows": 5598,
+      "gold_relation_rows": 3219,
+      "sha256": "7be239b0ff1192dab050337382c48f5cda5341216af39fc21c094e393fbd9ac3"
+    },
+    "dev": {
+      "documents": 50,
+      "sentences": 275,
+      "gold_entity_rows": 811,
+      "gold_relation_rows": 455,
+      "sha256": "61f21b224129e580a654b036ee6fffeeb1a0311f1009a38ea931c13612db040e"
+    },
+    "test": {
+      "documents": 100,
+      "sentences": 551,
+      "gold_entity_rows": 1685,
+      "gold_relation_rows": 974,
+      "sha256": "7424da64e6214a90e39b09e47a74b3ded57dde86b4a7f848b3625d2c8ecdfbe1"
+    }
+  },
+  "split_comparison": [
+    {
+      "split": "train",
+      "path": "outputs\\plmarker_5seeds42_46_outputs\\plmarker_seeds42_46\\scierc\\train.json",
+      "matches_canonical": true
+    },
+    {
+      "split": "train",
+      "path": "methods\\PL-Marker-reproduce\\scierc dataset\\train.json",
+      "matches_canonical": true
+    },
+    {
+      "split": "dev",
+      "path": "outputs\\plmarker_5seeds42_46_outputs\\plmarker_seeds42_46\\scierc\\dev.json",
+      "matches_canonical": true
+    },
+    {
+      "split": "dev",
+      "path": "methods\\PL-Marker-reproduce\\scierc dataset\\dev.json",
+      "matches_canonical": true
+    },
+    {
+      "split": "test",
+      "path": "outputs\\plmarker_5seeds42_46_outputs\\plmarker_seeds42_46\\scierc\\test.json",
+      "matches_canonical": true
+    },
+    {
+      "split": "test",
+      "path": "methods\\PL-Marker-reproduce\\scierc dataset\\test.json",
+      "matches_canonical": true
+    }
+  ],
+  "output_inventory": {
+    "hgere_5seeds_outputs": {
+      "files": 89,
+      "bytes": 27674518,
+      "torch_checkpoint_files": 0,
+      "joblib_files": 0
+    },
+    "plmarker_5seeds42_46_outputs": {
+      "files": 224,
+      "bytes": 6608594510,
+      "torch_checkpoint_files": 15,
+      "joblib_files": 0
+    },
+    "pure_5seeds_outputs": {
+      "files": 55,
+      "bytes": 5906475,
+      "torch_checkpoint_files": 0,
+      "joblib_files": 0
+    },
+    "traditional_5seeds_outputs": {
+      "files": 48,
+      "bytes": 88320986,
+      "torch_checkpoint_files": 0,
+      "joblib_files": 10
+    }
+  },
+  "note": "Files inside ZIP archives not double-counted as analysis runs; canonical test validated against all20saved predictions separately."
+}

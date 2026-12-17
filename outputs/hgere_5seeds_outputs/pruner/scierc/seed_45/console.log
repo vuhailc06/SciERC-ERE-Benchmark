@@ -1,0 +1,3810 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797364050.617418    1447 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797364051.667314    1447 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797364051.667552    1447 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Experiment dir : /tmp/hgere_runs/pruner/scierc/seed_45
+2026-12-15 19:47:32,611 [MainThread  ] [INFO ]  
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-15 19:47:32,611 [MainThread  ] [WARNI]  Process rank: -1, device: cuda, n_gpu: 1, distributed training: False, 16-bits training: True
+2026-12-15 19:47:32,613 [MainThread  ] [INFO ]  loading configuration file pretrained_models/scibert_scivocab_uncased/config.json
+2026-12-15 19:47:32,613 [MainThread  ] [INFO ]  Model config BertConfig {
+  "architectures": null,
+  "attention_probs_dropout_prob": 0.1,
+  "bos_token_id": null,
+  "do_sample": false,
+  "eos_token_ids": null,
+  "finetuning_task": null,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "id2label": {
+    "0": "LABEL_0",
+    "1": "LABEL_1"
+  },
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "is_decoder": false,
+  "label2id": {
+    "LABEL_0": 0,
+    "LABEL_1": 1
+  },
+  "layer_norm_eps": 1e-12,
+  "length_penalty": 1.0,
+  "max_length": 20,
+  "max_position_embeddings": 512,
+  "model_type": "bert",
+  "num_attention_heads": 12,
+  "num_beams": 1,
+  "num_hidden_layers": 12,
+  "num_labels": 7,
+  "num_return_sequences": 1,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "output_past": true,
+  "pad_token_id": 0,
+  "pruned_heads": {},
+  "repetition_penalty": 1.0,
+  "temperature": 1.0,
+  "top_k": 50,
+  "top_p": 1.0,
+  "torchscript": false,
+  "type_vocab_size": 2,
+  "use_bfloat16": false,
+  "vocab_size": 31090
+}
+
+2026-12-15 19:47:32,614 [MainThread  ] [INFO ]  Model name 'pretrained_models/scibert_scivocab_uncased' not found in model shortcut name list (bert-base-uncased, bert-large-uncased, bert-base-cased, bert-large-cased, bert-base-multilingual-uncased, bert-base-multilingual-cased, bert-base-chinese, bert-base-german-cased, bert-large-uncased-whole-word-masking, bert-large-cased-whole-word-masking, bert-large-uncased-whole-word-masking-finetuned-squad, bert-large-cased-whole-word-masking-finetuned-squad, bert-base-cased-finetuned-mrpc, bert-base-german-dbmdz-cased, bert-base-german-dbmdz-uncased, bert-base-finnish-cased-v1, bert-base-finnish-uncased-v1, bert-base-dutch-cased). Assuming 'pretrained_models/scibert_scivocab_uncased' is a path, a model identifier, or url to a directory containing tokenizer files.
+2026-12-15 19:47:32,614 [MainThread  ] [INFO ]  Didn't find file pretrained_models/scibert_scivocab_uncased/added_tokens.json. We won't load it.
+2026-12-15 19:47:32,614 [MainThread  ] [INFO ]  Didn't find file pretrained_models/scibert_scivocab_uncased/special_tokens_map.json. We won't load it.
+2026-12-15 19:47:32,614 [MainThread  ] [INFO ]  Didn't find file pretrained_models/scibert_scivocab_uncased/tokenizer_config.json. We won't load it.
+2026-12-15 19:47:32,614 [MainThread  ] [INFO ]  loading file pretrained_models/scibert_scivocab_uncased/vocab.txt
+2026-12-15 19:47:32,614 [MainThread  ] [INFO ]  loading file None
+2026-12-15 19:47:32,614 [MainThread  ] [INFO ]  loading file None
+2026-12-15 19:47:32,614 [MainThread  ] [INFO ]  loading file None
+2026-12-15 19:47:32,853 [MainThread  ] [INFO ]  loading weights file pretrained_models/scibert_scivocab_uncased/pytorch_model.bin
+2026-12-15 19:47:34,313 [MainThread  ] [INFO ]  Weights of BertForSpanMarkerNerPruner not initialized from pretrained model: ['span_encoder.weight', 'span_encoder.bias', 'span_encoder.proj11.weight', 'span_encoder.proj11.bias', 'span_encoder.proj12.weight', 'span_encoder.proj12.bias', 'span_encoder.proj21.weight', 'span_encoder.proj21.bias', 'span_encoder.proj22.weight', 'span_encoder.proj22.bias', 'span_encoder.proj1.weight', 'span_encoder.proj1.bias', 'span_encoder.proj2.weight', 'span_encoder.proj2.bias', 'extra_encoder.proj.0.weight', 'extra_encoder.proj.0.bias', 'extra_encoder.attention_params.weight', 'extra_encoder.attention_params.bias', 'extra_encoder.output_proj.weight', 'extra_encoder.output_proj.bias', 'ner_classifier.weight', 'ner_classifier.bias']
+2026-12-15 19:47:34,314 [MainThread  ] [INFO ]  Weights from pretrained model not used in BertForSpanMarkerNerPruner: ['cls.predictions.bias', 'cls.predictions.transform.dense.weight', 'cls.predictions.transform.dense.bias', 'cls.predictions.transform.LayerNorm.weight', 'cls.predictions.transform.LayerNorm.bias', 'cls.predictions.decoder.weight', 'cls.predictions.decoder.bias', 'cls.seq_relationship.weight', 'cls.seq_relationship.bias']
+2026-12-15 19:47:34,314 [MainThread  ] [INFO ]  entity_id: 8494
+2026-12-15 19:47:34,314 [MainThread  ] [INFO ]  mask_id: 104
+2026-12-15 19:47:34,445 [MainThread  ] [INFO ]  Training/evaluation parameters Namespace(data_dir='/tmp/pruner_data/scierc', model_type='bertspanmarkerpruner', model_name_or_path='pretrained_models/scibert_scivocab_uncased', output_dir='/tmp/hgere_runs/pruner/scierc/seed_45', config_name='', tokenizer_name='', cache_dir='', max_seq_length=256, do_train=True, do_eval=False, do_test=False, evaluate_during_training=True, do_lower_case=True, per_gpu_train_batch_size=8, per_gpu_eval_batch_size=32, gradient_accumulation_steps=1, learning_rate=2e-05, learning_rate_span=-1, weight_decay=0.0, adam_epsilon=1e-08, max_grad_norm=1.0, num_train_epochs=5.0, max_steps=-1, warmup_steps=-1, logging_steps=5, save_steps=1000, eval_epochs=1, eval_all_checkpoints=True, no_cuda=False, overwrite_output_dir=True, overwrite_cache=False, seed=45, fp16=True, fp16_opt_level='O1', local_rank=-1, server_ip='', server_port='', save_total_limit=1, train_file='train.json', dev_file='dev.json', test_file='test.json', alpha=1, max_pair_length=64, max_mention_ori_length=12, lminit=True, norm_emb=False, output_results=True, onedropout=True, no_test=False, use_full_layer=-1, shuffle=False, group_edge=False, group_axis=-1, group_sort=False, nocross=True, topk_ratio=0.5, min_mentions_num=3, max_mentions_num=18, extra_repr='attn', biaf_span=True, biaf_factorize=False, biaf_mode=3, rank=768, span_hidden_size=768, span_size=256, hostname='e35305e6f45b', neg_inf=-10000.0, n_gpu=1, device=device(type='cuda'))
+2026-12-15 19:47:35,320 [MainThread  ] [INFO ]  maxL: 334
+2026-12-15 19:47:35,320 [MainThread  ] [INFO ]  maxR: 107
+2026-12-15 19:47:36,107 [MainThread  ] [INFO ]  Using native PyTorch AMP with dtype=torch.bfloat16
+2026-12-15 19:47:36,107 [MainThread  ] [INFO ]  ***** Running training *****
+2026-12-15 19:47:36,107 [MainThread  ] [INFO ]    Num examples = 7518
+2026-12-15 19:47:36,107 [MainThread  ] [INFO ]    Num Epochs = 5
+2026-12-15 19:47:36,107 [MainThread  ] [INFO ]    Instantaneous batch size per GPU = 8
+2026-12-15 19:47:36,107 [MainThread  ] [INFO ]    Total train batch size (w. parallel, distributed & accumulation) = 8
+2026-12-15 19:47:36,107 [MainThread  ] [INFO ]    Gradient Accumulation steps = 1
+2026-12-15 19:47:36,107 [MainThread  ] [INFO ]    Total optimization steps = 4700
+2026-12-15 19:47:36,107 [MainThread  ] [INFO ]    Eval steps = 940
+
+Epoch:   0%|          | 0/5 [00:00<?, ?it/s]2026-12-15 19:47:36,109 [MainThread  ] [INFO ]  ------------------Epoch 0 starts.-----------------
+
+
+Iteration:   0%|          | 0/940 [00:00<?, ?it/s][A2026-12-15 19:47:36,503 [MainThread  ] [INFO ]  Epoch 0 | step 1/940 | loss=0.7042 | 2.54 it/s
+
+
+Iteration:   0%|          | 1/940 [00:00<06:09,  2.54it/s][A
+
+Iteration:   0%|          | 4/940 [00:00<01:43,  9.06it/s][A
+
+Iteration:   1%|          | 7/940 [00:00<01:10, 13.23it/s][A
+
+Iteration:   1%|          | 10/940 [00:00<00:58, 16.03it/s][A
+
+Iteration:   1%|▏         | 13/940 [00:00<00:51, 17.94it/s][A
+
+Iteration:   2%|▏         | 16/940 [00:01<00:48, 19.24it/s][A
+
+Iteration:   2%|▏         | 19/940 [00:01<00:45, 20.15it/s][A
+
+Iteration:   2%|▏         | 22/940 [00:01<00:44, 20.78it/s][A
+
+Iteration:   3%|▎         | 25/940 [00:01<00:43, 21.20it/s][A
+
+Iteration:   3%|▎         | 28/940 [00:01<00:42, 21.47it/s][A
+
+Iteration:   3%|▎         | 31/940 [00:01<00:41, 21.68it/s][A
+
+Iteration:   4%|▎         | 34/940 [00:01<00:41, 21.81it/s][A
+
+Iteration:   4%|▍         | 37/940 [00:02<00:41, 21.91it/s][A
+
+Iteration:   4%|▍         | 40/940 [00:02<00:40, 21.99it/s][A
+
+Iteration:   5%|▍         | 43/940 [00:02<00:40, 22.06it/s][A
+
+Iteration:   5%|▍         | 46/940 [00:02<00:40, 22.11it/s][A
+
+Iteration:   5%|▌         | 49/940 [00:02<00:40, 22.13it/s][A
+
+Iteration:   6%|▌         | 52/940 [00:02<00:40, 22.13it/s][A
+
+Iteration:   6%|▌         | 55/940 [00:02<00:40, 22.12it/s][A
+
+Iteration:   6%|▌         | 58/940 [00:02<00:39, 22.10it/s][A
+
+Iteration:   6%|▋         | 61/940 [00:03<00:39, 22.11it/s][A
+
+Iteration:   7%|▋         | 64/940 [00:03<00:39, 22.14it/s][A
+
+Iteration:   7%|▋         | 67/940 [00:03<00:39, 22.16it/s][A
+
+Iteration:   7%|▋         | 70/940 [00:03<00:39, 22.17it/s][A
+
+Iteration:   8%|▊         | 73/940 [00:03<00:39, 22.17it/s][A
+
+Iteration:   8%|▊         | 76/940 [00:03<00:38, 22.16it/s][A
+
+Iteration:   8%|▊         | 79/940 [00:03<00:38, 22.17it/s][A
+
+Iteration:   9%|▊         | 82/940 [00:04<00:38, 22.14it/s][A
+
+Iteration:   9%|▉         | 85/940 [00:04<00:38, 22.15it/s][A
+
+Iteration:   9%|▉         | 88/940 [00:04<00:38, 22.16it/s][A
+
+Iteration:  10%|▉         | 91/940 [00:04<00:38, 22.18it/s][A
+
+Iteration:  10%|█         | 94/940 [00:04<00:38, 22.19it/s][A
+
+Iteration:  10%|█         | 97/940 [00:04<00:37, 22.19it/s][A2026-12-15 19:47:40,977 [MainThread  ] [INFO ]  Epoch 0 | step 100/940 | loss=0.0489 | 20.54 it/s
+
+
+Iteration:  11%|█         | 100/940 [00:04<00:38, 21.71it/s][A
+
+Iteration:  11%|█         | 103/940 [00:04<00:37, 22.20it/s][A
+
+Iteration:  11%|█▏        | 106/940 [00:05<00:37, 22.17it/s][A
+
+Iteration:  12%|█▏        | 109/940 [00:05<00:37, 22.16it/s][A
+
+Iteration:  12%|█▏        | 112/940 [00:05<00:37, 22.15it/s][A
+
+Iteration:  12%|█▏        | 115/940 [00:05<00:37, 22.16it/s][A
+
+Iteration:  13%|█▎        | 118/940 [00:05<00:37, 22.17it/s][A
+
+Iteration:  13%|█▎        | 121/940 [00:05<00:36, 22.17it/s][A
+
+Iteration:  13%|█▎        | 124/940 [00:05<00:36, 22.15it/s][A
+
+Iteration:  14%|█▎        | 127/940 [00:06<00:36, 22.16it/s][A
+
+Iteration:  14%|█▍        | 130/940 [00:06<00:36, 22.13it/s][A
+
+Iteration:  14%|█▍        | 133/940 [00:06<00:36, 22.13it/s][A
+
+Iteration:  14%|█▍        | 136/940 [00:06<00:36, 22.12it/s][A
+
+Iteration:  15%|█▍        | 139/940 [00:06<00:36, 22.13it/s][A
+
+Iteration:  15%|█▌        | 142/940 [00:06<00:36, 22.14it/s][A
+
+Iteration:  15%|█▌        | 145/940 [00:06<00:35, 22.14it/s][A
+
+Iteration:  16%|█▌        | 148/940 [00:07<00:35, 22.13it/s][A
+
+Iteration:  16%|█▌        | 151/940 [00:07<00:35, 22.12it/s][A
+
+Iteration:  16%|█▋        | 154/940 [00:07<00:35, 22.11it/s][A
+
+Iteration:  17%|█▋        | 157/940 [00:07<00:35, 22.11it/s][A
+
+Iteration:  17%|█▋        | 160/940 [00:07<00:35, 22.12it/s][A
+
+Iteration:  17%|█▋        | 163/940 [00:07<00:35, 22.14it/s][A
+
+Iteration:  18%|█▊        | 166/940 [00:07<00:34, 22.12it/s][A
+
+Iteration:  18%|█▊        | 169/940 [00:07<00:34, 22.14it/s][A
+
+Iteration:  18%|█▊        | 172/940 [00:08<00:34, 22.04it/s][A
+
+Iteration:  19%|█▊        | 175/940 [00:08<00:34, 22.08it/s][A
+
+Iteration:  19%|█▉        | 178/940 [00:08<00:34, 22.09it/s][A
+
+Iteration:  19%|█▉        | 181/940 [00:08<00:34, 22.10it/s][A
+
+Iteration:  20%|█▉        | 184/940 [00:08<00:34, 22.08it/s][A
+
+Iteration:  20%|█▉        | 187/940 [00:08<00:34, 22.08it/s][A
+
+Iteration:  20%|██        | 190/940 [00:08<00:33, 22.08it/s][A
+
+Iteration:  21%|██        | 193/940 [00:09<00:33, 22.11it/s][A
+
+Iteration:  21%|██        | 196/940 [00:09<00:33, 22.13it/s][A
+
+Iteration:  21%|██        | 199/940 [00:09<00:33, 22.13it/s][A2026-12-15 19:47:45,500 [MainThread  ] [INFO ]  Epoch 0 | step 200/940 | loss=0.0170 | 21.30 it/s
+
+
+Iteration:  21%|██▏       | 202/940 [00:09<00:33, 21.98it/s][A
+
+Iteration:  22%|██▏       | 205/940 [00:09<00:33, 22.01it/s][A
+
+Iteration:  22%|██▏       | 208/940 [00:09<00:33, 22.03it/s][A
+
+Iteration:  22%|██▏       | 211/940 [00:09<00:33, 22.05it/s][A
+
+Iteration:  23%|██▎       | 214/940 [00:10<00:32, 22.07it/s][A
+
+Iteration:  23%|██▎       | 217/940 [00:10<00:32, 22.09it/s][A
+
+Iteration:  23%|██▎       | 220/940 [00:10<00:32, 22.10it/s][A
+
+Iteration:  24%|██▎       | 223/940 [00:10<00:32, 22.11it/s][A
+
+Iteration:  24%|██▍       | 226/940 [00:10<00:32, 22.10it/s][A
+
+Iteration:  24%|██▍       | 229/940 [00:10<00:32, 22.10it/s][A
+
+Iteration:  25%|██▍       | 232/940 [00:10<00:32, 22.07it/s][A
+
+Iteration:  25%|██▌       | 235/940 [00:10<00:31, 22.08it/s][A
+
+Iteration:  25%|██▌       | 238/940 [00:11<00:31, 22.10it/s][A
+
+Iteration:  26%|██▌       | 241/940 [00:11<00:31, 22.11it/s][A
+
+Iteration:  26%|██▌       | 244/940 [00:11<00:31, 22.12it/s][A
+
+Iteration:  26%|██▋       | 247/940 [00:11<00:31, 22.12it/s][A
+
+Iteration:  27%|██▋       | 250/940 [00:11<00:31, 22.10it/s][A
+
+Iteration:  27%|██▋       | 253/940 [00:11<00:31, 22.09it/s][A
+
+Iteration:  27%|██▋       | 256/940 [00:11<00:31, 22.06it/s][A
+
+Iteration:  28%|██▊       | 259/940 [00:12<00:30, 22.09it/s][A
+
+Iteration:  28%|██▊       | 262/940 [00:12<00:30, 22.09it/s][A
+
+Iteration:  28%|██▊       | 265/940 [00:12<00:30, 22.11it/s][A
+
+Iteration:  29%|██▊       | 268/940 [00:12<00:30, 22.12it/s][A
+
+Iteration:  29%|██▉       | 271/940 [00:12<00:30, 22.12it/s][A
+
+Iteration:  29%|██▉       | 274/940 [00:12<00:30, 22.10it/s][A
+
+Iteration:  29%|██▉       | 277/940 [00:12<00:29, 22.10it/s][A
+
+Iteration:  30%|██▉       | 280/940 [00:13<00:29, 22.05it/s][A
+
+Iteration:  30%|███       | 283/940 [00:13<00:29, 22.06it/s][A
+
+Iteration:  30%|███       | 286/940 [00:13<00:29, 22.08it/s][A
+
+Iteration:  31%|███       | 289/940 [00:13<00:29, 22.09it/s][A
+
+Iteration:  31%|███       | 292/940 [00:13<00:29, 22.11it/s][A
+
+Iteration:  31%|███▏      | 295/940 [00:13<00:29, 22.11it/s][A
+
+Iteration:  32%|███▏      | 298/940 [00:13<00:29, 22.10it/s][A2026-12-15 19:47:50,028 [MainThread  ] [INFO ]  Epoch 0 | step 300/940 | loss=0.0309 | 21.55 it/s
+
+
+Iteration:  32%|███▏      | 301/940 [00:13<00:29, 21.99it/s][A
+
+Iteration:  32%|███▏      | 304/940 [00:14<00:28, 22.00it/s][A
+
+Iteration:  33%|███▎      | 307/940 [00:14<00:28, 22.02it/s][A
+
+Iteration:  33%|███▎      | 310/940 [00:14<00:28, 22.05it/s][A
+
+Iteration:  33%|███▎      | 313/940 [00:14<00:28, 22.07it/s][A
+
+Iteration:  34%|███▎      | 316/940 [00:14<00:28, 22.10it/s][A
+
+Iteration:  34%|███▍      | 319/940 [00:14<00:28, 22.10it/s][A
+
+Iteration:  34%|███▍      | 322/940 [00:14<00:27, 22.09it/s][A
+
+Iteration:  35%|███▍      | 325/940 [00:15<00:27, 22.09it/s][A
+
+Iteration:  35%|███▍      | 328/940 [00:15<00:27, 22.08it/s][A
+
+Iteration:  35%|███▌      | 331/940 [00:15<00:27, 22.08it/s][A
+
+Iteration:  36%|███▌      | 334/940 [00:15<00:27, 22.08it/s][A
+
+Iteration:  36%|███▌      | 337/940 [00:15<00:27, 22.10it/s][A
+
+Iteration:  36%|███▌      | 340/940 [00:15<00:27, 22.11it/s][A
+
+Iteration:  36%|███▋      | 343/940 [00:15<00:26, 22.12it/s][A
+
+Iteration:  37%|███▋      | 346/940 [00:15<00:26, 22.10it/s][A
+
+Iteration:  37%|███▋      | 349/940 [00:16<00:26, 22.12it/s][A
+
+Iteration:  37%|███▋      | 352/940 [00:16<00:26, 22.08it/s][A
+
+Iteration:  38%|███▊      | 355/940 [00:16<00:26, 22.08it/s][A
+
+Iteration:  38%|███▊      | 358/940 [00:16<00:26, 22.09it/s][A
+
+Iteration:  38%|███▊      | 361/940 [00:16<00:26, 22.10it/s][A
+
+Iteration:  39%|███▊      | 364/940 [00:16<00:26, 22.12it/s][A
+
+Iteration:  39%|███▉      | 367/940 [00:16<00:25, 22.12it/s][A
+
+Iteration:  39%|███▉      | 370/940 [00:17<00:25, 22.11it/s][A
+
+Iteration:  40%|███▉      | 373/940 [00:17<00:25, 22.11it/s][A
+
+Iteration:  40%|████      | 376/940 [00:17<00:25, 22.09it/s][A
+
+Iteration:  40%|████      | 379/940 [00:17<00:25, 22.09it/s][A
+
+Iteration:  41%|████      | 382/940 [00:17<00:25, 22.11it/s][A
+
+Iteration:  41%|████      | 385/940 [00:17<00:25, 22.10it/s][A
+
+Iteration:  41%|████▏     | 388/940 [00:17<00:24, 22.10it/s][A
+
+Iteration:  42%|████▏     | 391/940 [00:18<00:24, 22.11it/s][A
+
+Iteration:  42%|████▏     | 394/940 [00:18<00:24, 22.13it/s][A
+
+Iteration:  42%|████▏     | 397/940 [00:18<00:24, 22.13it/s][A2026-12-15 19:47:54,555 [MainThread  ] [INFO ]  Epoch 0 | step 400/940 | loss=0.0201 | 21.69 it/s
+
+
+Iteration:  43%|████▎     | 400/940 [00:18<00:24, 21.65it/s][A
+
+Iteration:  43%|████▎     | 403/940 [00:18<00:24, 22.13it/s][A
+
+Iteration:  43%|████▎     | 406/940 [00:18<00:24, 22.10it/s][A
+
+Iteration:  44%|████▎     | 409/940 [00:18<00:24, 22.10it/s][A
+
+Iteration:  44%|████▍     | 412/940 [00:18<00:23, 22.10it/s][A
+
+Iteration:  44%|████▍     | 415/940 [00:19<00:23, 22.10it/s][A
+
+Iteration:  44%|████▍     | 418/940 [00:19<00:23, 22.12it/s][A
+
+Iteration:  45%|████▍     | 421/940 [00:19<00:23, 22.12it/s][A
+
+Iteration:  45%|████▌     | 424/940 [00:19<00:23, 22.10it/s][A
+
+Iteration:  45%|████▌     | 427/940 [00:19<00:23, 22.10it/s][A
+
+Iteration:  46%|████▌     | 430/940 [00:19<00:23, 22.08it/s][A
+
+Iteration:  46%|████▌     | 433/940 [00:19<00:22, 22.08it/s][A
+
+Iteration:  46%|████▋     | 436/940 [00:20<00:22, 22.09it/s][A
+
+Iteration:  47%|████▋     | 439/940 [00:20<00:22, 22.10it/s][A
+
+Iteration:  47%|████▋     | 442/940 [00:20<00:22, 22.12it/s][A
+
+Iteration:  47%|████▋     | 445/940 [00:20<00:22, 22.11it/s][A
+
+Iteration:  48%|████▊     | 448/940 [00:20<00:22, 22.10it/s][A
+
+Iteration:  48%|████▊     | 451/940 [00:20<00:22, 22.11it/s][A
+
+Iteration:  48%|████▊     | 454/940 [00:20<00:22, 22.09it/s][A
+
+Iteration:  49%|████▊     | 457/940 [00:21<00:21, 22.09it/s][A
+
+Iteration:  49%|████▉     | 460/940 [00:21<00:21, 22.08it/s][A
+
+Iteration:  49%|████▉     | 463/940 [00:21<00:21, 22.10it/s][A
+
+Iteration:  50%|████▉     | 466/940 [00:21<00:21, 22.10it/s][A
+
+Iteration:  50%|████▉     | 469/940 [00:21<00:21, 22.11it/s][A
+
+Iteration:  50%|█████     | 472/940 [00:21<00:21, 22.09it/s][A
+
+Iteration:  51%|█████     | 475/940 [00:21<00:21, 22.09it/s][A
+
+Iteration:  51%|█████     | 478/940 [00:21<00:20, 22.08it/s][A
+
+Iteration:  51%|█████     | 481/940 [00:22<00:20, 22.08it/s][A
+
+Iteration:  51%|█████▏    | 484/940 [00:22<00:20, 22.09it/s][A
+
+Iteration:  52%|█████▏    | 487/940 [00:22<00:20, 22.11it/s][A
+
+Iteration:  52%|█████▏    | 490/940 [00:22<00:20, 22.12it/s][A
+
+Iteration:  52%|█████▏    | 493/940 [00:22<00:20, 22.12it/s][A
+
+Iteration:  53%|█████▎    | 496/940 [00:22<00:20, 22.10it/s][A
+
+Iteration:  53%|█████▎    | 499/940 [00:22<00:19, 22.11it/s][A2026-12-15 19:47:59,082 [MainThread  ] [INFO ]  Epoch 0 | step 500/940 | loss=0.0178 | 21.76 it/s
+
+
+Iteration:  53%|█████▎    | 502/940 [00:23<00:19, 21.94it/s][A
+
+Iteration:  54%|█████▎    | 505/940 [00:23<00:19, 21.98it/s][A
+
+Iteration:  54%|█████▍    | 508/940 [00:23<00:19, 22.02it/s][A
+
+Iteration:  54%|█████▍    | 511/940 [00:23<00:19, 22.06it/s][A
+
+Iteration:  55%|█████▍    | 514/940 [00:23<00:19, 22.08it/s][A
+
+Iteration:  55%|█████▌    | 517/940 [00:23<00:19, 22.09it/s][A
+
+Iteration:  55%|█████▌    | 520/940 [00:23<00:19, 22.08it/s][A
+
+Iteration:  56%|█████▌    | 523/940 [00:24<00:18, 22.08it/s][A
+
+Iteration:  56%|█████▌    | 526/940 [00:24<00:18, 22.07it/s][A
+
+Iteration:  56%|█████▋    | 529/940 [00:24<00:18, 22.06it/s][A
+
+Iteration:  57%|█████▋    | 532/940 [00:24<00:18, 22.07it/s][A
+
+Iteration:  57%|█████▋    | 535/940 [00:24<00:18, 22.08it/s][A
+
+Iteration:  57%|█████▋    | 538/940 [00:24<00:18, 22.10it/s][A
+
+Iteration:  58%|█████▊    | 541/940 [00:24<00:18, 22.11it/s][A
+
+Iteration:  58%|█████▊    | 544/940 [00:24<00:17, 22.09it/s][A
+
+Iteration:  58%|█████▊    | 547/940 [00:25<00:17, 22.10it/s][A
+
+Iteration:  59%|█████▊    | 550/940 [00:25<00:17, 22.07it/s][A
+
+Iteration:  59%|█████▉    | 553/940 [00:25<00:17, 22.08it/s][A
+
+Iteration:  59%|█████▉    | 556/940 [00:25<00:17, 22.07it/s][A
+
+Iteration:  59%|█████▉    | 559/940 [00:25<00:17, 22.10it/s][A
+
+Iteration:  60%|█████▉    | 562/940 [00:25<00:17, 22.11it/s][A
+
+Iteration:  60%|██████    | 565/940 [00:25<00:16, 22.11it/s][A
+
+Iteration:  60%|██████    | 568/940 [00:26<00:16, 22.10it/s][A
+
+Iteration:  61%|██████    | 571/940 [00:26<00:16, 22.10it/s][A
+
+Iteration:  61%|██████    | 574/940 [00:26<00:16, 22.08it/s][A
+
+Iteration:  61%|██████▏   | 577/940 [00:26<00:16, 22.07it/s][A
+
+Iteration:  62%|██████▏   | 580/940 [00:26<00:16, 22.07it/s][A
+
+Iteration:  62%|██████▏   | 583/940 [00:26<00:16, 22.10it/s][A
+
+Iteration:  62%|██████▏   | 586/940 [00:26<00:16, 22.11it/s][A
+
+Iteration:  63%|██████▎   | 589/940 [00:26<00:15, 22.12it/s][A
+
+Iteration:  63%|██████▎   | 592/940 [00:27<00:15, 22.10it/s][A
+
+Iteration:  63%|██████▎   | 595/940 [00:27<00:15, 22.09it/s][A
+
+Iteration:  64%|██████▎   | 598/940 [00:27<00:15, 22.09it/s][A2026-12-15 19:48:03,612 [MainThread  ] [INFO ]  Epoch 0 | step 600/940 | loss=0.0091 | 21.82 it/s
+
+
+Iteration:  64%|██████▍   | 601/940 [00:27<00:15, 21.98it/s][A
+
+Iteration:  64%|██████▍   | 604/940 [00:27<00:15, 22.01it/s][A
+
+Iteration:  65%|██████▍   | 607/940 [00:27<00:15, 22.04it/s][A
+
+Iteration:  65%|██████▍   | 610/940 [00:27<00:14, 22.06it/s][A
+
+Iteration:  65%|██████▌   | 613/940 [00:28<00:14, 22.09it/s][A
+
+Iteration:  66%|██████▌   | 616/940 [00:28<00:14, 22.11it/s][A
+
+Iteration:  66%|██████▌   | 619/940 [00:28<00:14, 22.11it/s][A
+
+Iteration:  66%|██████▌   | 622/940 [00:28<00:14, 22.10it/s][A
+
+Iteration:  66%|██████▋   | 625/940 [00:28<00:14, 22.10it/s][A
+
+Iteration:  67%|██████▋   | 628/940 [00:28<00:14, 22.09it/s][A
+
+Iteration:  67%|██████▋   | 631/940 [00:28<00:13, 22.09it/s][A
+
+Iteration:  67%|██████▋   | 634/940 [00:29<00:13, 22.09it/s][A
+
+Iteration:  68%|██████▊   | 637/940 [00:29<00:13, 22.11it/s][A
+
+Iteration:  68%|██████▊   | 640/940 [00:29<00:13, 22.11it/s][A
+
+Iteration:  68%|██████▊   | 643/940 [00:29<00:13, 22.12it/s][A
+
+Iteration:  69%|██████▊   | 646/940 [00:29<00:13, 22.10it/s][A
+
+Iteration:  69%|██████▉   | 649/940 [00:29<00:13, 22.11it/s][A
+
+Iteration:  69%|██████▉   | 652/940 [00:29<00:13, 22.09it/s][A
+
+Iteration:  70%|██████▉   | 655/940 [00:29<00:12, 22.09it/s][A
+
+Iteration:  70%|███████   | 658/940 [00:30<00:12, 22.10it/s][A
+
+Iteration:  70%|███████   | 661/940 [00:30<00:12, 22.12it/s][A
+
+Iteration:  71%|███████   | 664/940 [00:30<00:12, 22.13it/s][A
+
+Iteration:  71%|███████   | 667/940 [00:30<00:12, 22.12it/s][A
+
+Iteration:  71%|███████▏  | 670/940 [00:30<00:12, 22.10it/s][A
+
+Iteration:  72%|███████▏  | 673/940 [00:30<00:12, 22.09it/s][A
+
+Iteration:  72%|███████▏  | 676/940 [00:30<00:11, 22.09it/s][A
+
+Iteration:  72%|███████▏  | 679/940 [00:31<00:11, 22.10it/s][A
+
+Iteration:  73%|███████▎  | 682/940 [00:31<00:11, 22.10it/s][A
+
+Iteration:  73%|███████▎  | 685/940 [00:31<00:11, 22.12it/s][A
+
+Iteration:  73%|███████▎  | 688/940 [00:31<00:11, 22.13it/s][A
+
+Iteration:  74%|███████▎  | 691/940 [00:31<00:11, 22.12it/s][A
+
+Iteration:  74%|███████▍  | 694/940 [00:31<00:11, 22.11it/s][A
+
+Iteration:  74%|███████▍  | 697/940 [00:31<00:10, 22.10it/s][A2026-12-15 19:48:08,138 [MainThread  ] [INFO ]  Epoch 0 | step 700/940 | loss=0.0218 | 21.86 it/s
+
+
+Iteration:  74%|███████▍  | 700/940 [00:32<00:11, 21.63it/s][A
+
+Iteration:  75%|███████▍  | 703/940 [00:32<00:10, 22.12it/s][A
+
+Iteration:  75%|███████▌  | 706/940 [00:32<00:10, 22.13it/s][A
+
+Iteration:  75%|███████▌  | 709/940 [00:32<00:10, 22.14it/s][A
+
+Iteration:  76%|███████▌  | 712/940 [00:32<00:10, 22.13it/s][A
+
+Iteration:  76%|███████▌  | 715/940 [00:32<00:10, 22.11it/s][A
+
+Iteration:  76%|███████▋  | 718/940 [00:32<00:10, 22.12it/s][A
+
+Iteration:  77%|███████▋  | 721/940 [00:32<00:09, 22.09it/s][A
+
+Iteration:  77%|███████▋  | 724/940 [00:33<00:09, 22.07it/s][A
+
+Iteration:  77%|███████▋  | 727/940 [00:33<00:09, 22.07it/s][A
+
+Iteration:  78%|███████▊  | 730/940 [00:33<00:09, 22.10it/s][A
+
+Iteration:  78%|███████▊  | 733/940 [00:33<00:09, 22.11it/s][A
+
+Iteration:  78%|███████▊  | 736/940 [00:33<00:09, 22.12it/s][A
+
+Iteration:  79%|███████▊  | 739/940 [00:33<00:09, 22.11it/s][A
+
+Iteration:  79%|███████▉  | 742/940 [00:33<00:08, 22.12it/s][A
+
+Iteration:  79%|███████▉  | 745/940 [00:34<00:08, 22.11it/s][A
+
+Iteration:  80%|███████▉  | 748/940 [00:34<00:08, 22.09it/s][A
+
+Iteration:  80%|███████▉  | 751/940 [00:34<00:08, 22.09it/s][A
+
+Iteration:  80%|████████  | 754/940 [00:34<00:08, 22.12it/s][A
+
+Iteration:  81%|████████  | 757/940 [00:34<00:08, 22.12it/s][A
+
+Iteration:  81%|████████  | 760/940 [00:34<00:08, 22.12it/s][A
+
+Iteration:  81%|████████  | 763/940 [00:34<00:08, 22.09it/s][A
+
+Iteration:  81%|████████▏ | 766/940 [00:35<00:07, 22.10it/s][A
+
+Iteration:  82%|████████▏ | 769/940 [00:35<00:07, 22.08it/s][A
+
+Iteration:  82%|████████▏ | 772/940 [00:35<00:07, 22.06it/s][A
+
+Iteration:  82%|████████▏ | 775/940 [00:35<00:07, 22.09it/s][A
+
+Iteration:  83%|████████▎ | 778/940 [00:35<00:07, 22.11it/s][A
+
+Iteration:  83%|████████▎ | 781/940 [00:35<00:07, 22.13it/s][A
+
+Iteration:  83%|████████▎ | 784/940 [00:35<00:07, 22.13it/s][A
+
+Iteration:  84%|████████▎ | 787/940 [00:35<00:06, 22.11it/s][A
+
+Iteration:  84%|████████▍ | 790/940 [00:36<00:06, 22.11it/s][A
+
+Iteration:  84%|████████▍ | 793/940 [00:36<00:06, 22.10it/s][A
+
+Iteration:  85%|████████▍ | 796/940 [00:36<00:06, 22.09it/s][A
+
+Iteration:  85%|████████▌ | 799/940 [00:36<00:06, 22.09it/s][A2026-12-15 19:48:12,664 [MainThread  ] [INFO ]  Epoch 0 | step 800/940 | loss=0.0104 | 21.88 it/s
+
+
+Iteration:  85%|████████▌ | 802/940 [00:36<00:06, 22.01it/s][A
+
+Iteration:  86%|████████▌ | 805/940 [00:36<00:06, 22.04it/s][A
+
+Iteration:  86%|████████▌ | 808/940 [00:36<00:05, 22.08it/s][A
+
+Iteration:  86%|████████▋ | 811/940 [00:37<00:05, 22.08it/s][A
+
+Iteration:  87%|████████▋ | 814/940 [00:37<00:05, 22.09it/s][A
+
+Iteration:  87%|████████▋ | 817/940 [00:37<00:05, 22.09it/s][A
+
+Iteration:  87%|████████▋ | 820/940 [00:37<00:05, 22.08it/s][A
+
+Iteration:  88%|████████▊ | 823/940 [00:37<00:05, 22.10it/s][A
+
+Iteration:  88%|████████▊ | 826/940 [00:37<00:05, 22.12it/s][A
+
+Iteration:  88%|████████▊ | 829/940 [00:37<00:05, 22.10it/s][A
+
+Iteration:  89%|████████▊ | 832/940 [00:37<00:04, 22.13it/s][A
+
+Iteration:  89%|████████▉ | 835/940 [00:38<00:04, 22.13it/s][A
+
+Iteration:  89%|████████▉ | 838/940 [00:38<00:04, 22.14it/s][A
+
+Iteration:  89%|████████▉ | 841/940 [00:38<00:04, 22.12it/s][A
+
+Iteration:  90%|████████▉ | 844/940 [00:38<00:04, 22.11it/s][A
+
+Iteration:  90%|█████████ | 847/940 [00:38<00:04, 22.10it/s][A
+
+Iteration:  90%|█████████ | 850/940 [00:38<00:04, 22.10it/s][A
+
+Iteration:  91%|█████████ | 853/940 [00:38<00:03, 22.10it/s][A
+
+Iteration:  91%|█████████ | 856/940 [00:39<00:03, 22.12it/s][A
+
+Iteration:  91%|█████████▏| 859/940 [00:39<00:03, 22.12it/s][A
+
+Iteration:  92%|█████████▏| 862/940 [00:39<00:03, 22.13it/s][A
+
+Iteration:  92%|█████████▏| 865/940 [00:39<00:03, 22.10it/s][A
+
+Iteration:  92%|█████████▏| 868/940 [00:39<00:03, 22.11it/s][A
+
+Iteration:  93%|█████████▎| 871/940 [00:39<00:03, 22.08it/s][A
+
+Iteration:  93%|█████████▎| 874/940 [00:39<00:02, 22.09it/s][A
+
+Iteration:  93%|█████████▎| 877/940 [00:40<00:02, 22.09it/s][A
+
+Iteration:  94%|█████████▎| 880/940 [00:40<00:02, 22.09it/s][A
+
+Iteration:  94%|█████████▍| 883/940 [00:40<00:02, 22.13it/s][A
+
+Iteration:  94%|█████████▍| 886/940 [00:40<00:02, 22.13it/s][A
+
+Iteration:  95%|█████████▍| 889/940 [00:40<00:02, 22.11it/s][A
+
+Iteration:  95%|█████████▍| 892/940 [00:40<00:02, 22.12it/s][A
+
+Iteration:  95%|█████████▌| 895/940 [00:40<00:02, 22.08it/s][A
+
+Iteration:  96%|█████████▌| 898/940 [00:40<00:01, 22.09it/s][A2026-12-15 19:48:17,189 [MainThread  ] [INFO ]  Epoch 0 | step 900/940 | loss=0.0409 | 21.91 it/s
+
+
+Iteration:  96%|█████████▌| 901/940 [00:41<00:01, 21.98it/s][A
+
+Iteration:  96%|█████████▌| 904/940 [00:41<00:01, 22.03it/s][A
+
+Iteration:  96%|█████████▋| 907/940 [00:41<00:01, 22.07it/s][A
+
+Iteration:  97%|█████████▋| 910/940 [00:41<00:01, 22.07it/s][A
+
+Iteration:  97%|█████████▋| 913/940 [00:41<00:01, 22.07it/s][A
+
+Iteration:  97%|█████████▋| 916/940 [00:41<00:01, 22.09it/s][A
+
+Iteration:  98%|█████████▊| 919/940 [00:41<00:00, 22.06it/s][A
+
+Iteration:  98%|█████████▊| 922/940 [00:42<00:00, 22.09it/s][A
+
+Iteration:  98%|█████████▊| 925/940 [00:42<00:00, 22.09it/s][A
+
+Iteration:  99%|█████████▊| 928/940 [00:42<00:00, 22.11it/s][A
+
+Iteration:  99%|█████████▉| 931/940 [00:42<00:00, 22.12it/s][A
+
+Iteration:  99%|█████████▉| 934/940 [00:42<00:00, 22.12it/s][A
+
+Iteration: 100%|█████████▉| 937/940 [00:42<00:00, 22.11it/s][A2026-12-15 19:48:18,996 [MainThread  ] [INFO ]  Epoch 0 | step 940/940 | loss=0.0070 | 21.92 it/s
+2026-12-15 19:48:19,123 [MainThread  ] [INFO ]  maxL: 226
+2026-12-15 19:48:19,123 [MainThread  ] [INFO ]  maxR: 84
+2026-12-15 19:48:19,124 [MainThread  ] [INFO ]  ***** Running evaluation  *****
+2026-12-15 19:48:19,124 [MainThread  ] [INFO ]    Num examples = 1078
+2026-12-15 19:48:19,124 [MainThread  ] [INFO ]    Batch size = 32
+
+
+
+Evaluating:   0%|          | 0/34 [00:00<?, ?it/s][A[A
+
+
+Evaluating:   3%|▎         | 1/34 [00:00<00:04,  7.11it/s][A[A
+
+
+Evaluating:   9%|▉         | 3/34 [00:00<00:02, 12.56it/s][A[A
+
+
+Evaluating:  18%|█▊        | 6/34 [00:00<00:01, 17.40it/s][A[A
+
+
+Evaluating:  26%|██▋       | 9/34 [00:00<00:01, 19.50it/s][A[A
+
+
+Evaluating:  35%|███▌      | 12/34 [00:00<00:01, 20.73it/s][A[A
+
+
+Evaluating:  44%|████▍     | 15/34 [00:00<00:00, 21.29it/s][A[A
+
+
+Evaluating:  53%|█████▎    | 18/34 [00:00<00:00, 21.59it/s][A[A
+
+
+Evaluating:  62%|██████▏   | 21/34 [00:01<00:00, 21.78it/s][A[A
+
+
+Evaluating:  71%|███████   | 24/34 [00:01<00:00, 21.81it/s][A[A
+
+
+Evaluating:  79%|███████▉  | 27/34 [00:01<00:00, 22.06it/s][A[A
+
+
+Evaluating:  88%|████████▊ | 30/34 [00:01<00:00, 22.24it/s][A[A
+
+
+Evaluating:  97%|█████████▋| 33/34 [00:01<00:00, 22.31it/s][A[A
+Evaluating: 100%|██████████| 34/34 [00:01<00:00, 20.61it/s]
+2026-12-15 19:48:20,786 [MainThread  ] [INFO ]    Evaluation done in total 1.661560 secs (648.788007 example per second)
+2026-12-15 19:48:20,786 [MainThread  ] [INFO ]  Result: {'f1': '0.5440', 'precision': '0.3751', 'recall': '0.9901', 'f1_overlap': '0.2866', 'p_overlap': '0.1675', 'r_overlap': '0.9926'}
+2026-12-15 19:48:20,790 [MainThread  ] [INFO ]  Best recall overlap:0.9926 in step:940
+2026-12-15 19:48:20,790 [MainThread  ] [INFO ]  Configuration saved in /tmp/hgere_runs/pruner/scierc/seed_45/checkpoint-940/config.json
+2026-12-15 19:48:21,255 [MainThread  ] [INFO ]  Model weights saved in /tmp/hgere_runs/pruner/scierc/seed_45/checkpoint-940/pytorch_model.bin
+2026-12-15 19:48:21,255 [MainThread  ] [INFO ]  Saving model checkpoint to /tmp/hgere_runs/pruner/scierc/seed_45/checkpoint-940
+
+
+Iteration: 100%|██████████| 940/940 [00:45<00:00,  3.68it/s][A
+Iteration: 100%|██████████| 940/940 [00:45<00:00, 20.81it/s]
+2026-12-15 19:48:21,280 [MainThread  ] [INFO ]  >>> lr of epoch0: 1.7778e-05
+2026-12-15 19:48:21,280 [MainThread  ] [INFO ]  >>> Average loss of epoch0: 0.0398
+
+Epoch:  20%|██        | 1/5 [00:45<03:00, 45.17s/it]2026-12-15 19:48:21,280 [MainThread  ] [INFO ]  ------------------Epoch 1 starts.-----------------
+
+
+Iteration:   0%|          | 0/940 [00:00<?, ?it/s][A2026-12-15 19:48:21,388 [MainThread  ] [INFO ]  Epoch 1 | step 1/940 | loss=0.0152 | 9.21 it/s
+
+
+Iteration:   0%|          | 1/940 [00:00<01:41,  9.21it/s][A
+
+Iteration:   0%|          | 4/940 [00:00<00:52, 17.83it/s][A
+
+Iteration:   1%|          | 7/940 [00:00<00:47, 19.75it/s][A
+
+Iteration:   1%|          | 10/940 [00:00<00:45, 20.65it/s][A
+
+Iteration:   1%|▏         | 13/940 [00:00<00:43, 21.23it/s][A
+
+Iteration:   2%|▏         | 16/940 [00:00<00:42, 21.55it/s][A
+
+Iteration:   2%|▏         | 19/940 [00:00<00:42, 21.76it/s][A
+
+Iteration:   2%|▏         | 22/940 [00:01<00:41, 21.87it/s][A
+
+Iteration:   3%|▎         | 25/940 [00:01<00:41, 21.96it/s][A
+
+Iteration:   3%|▎         | 28/940 [00:01<00:41, 22.02it/s][A
+
+Iteration:   3%|▎         | 31/940 [00:01<00:41, 22.06it/s][A
+
+Iteration:   4%|▎         | 34/940 [00:01<00:40, 22.12it/s][A
+
+Iteration:   4%|▍         | 37/940 [00:01<00:40, 22.13it/s][A
+
+Iteration:   4%|▍         | 40/940 [00:01<00:40, 22.13it/s][A
+
+Iteration:   5%|▍         | 43/940 [00:02<00:40, 22.14it/s][A
+
+Iteration:   5%|▍         | 46/940 [00:02<00:40, 22.13it/s][A
+
+Iteration:   5%|▌         | 49/940 [00:02<00:40, 22.15it/s][A
+
+Iteration:   6%|▌         | 52/940 [00:02<00:40, 22.17it/s][A
+
+Iteration:   6%|▌         | 55/940 [00:02<00:39, 22.16it/s][A
+
+Iteration:   6%|▌         | 58/940 [00:02<00:39, 22.18it/s][A
+
+Iteration:   6%|▋         | 61/940 [00:02<00:39, 22.19it/s][A
+
+Iteration:   7%|▋         | 64/940 [00:02<00:39, 22.19it/s][A
+
+Iteration:   7%|▋         | 67/940 [00:03<00:39, 22.19it/s][A
+
+Iteration:   7%|▋         | 70/940 [00:03<00:39, 22.19it/s][A
+
+Iteration:   8%|▊         | 73/940 [00:03<00:39, 22.18it/s][A
+
+Iteration:   8%|▊         | 76/940 [00:03<00:38, 22.17it/s][A
+
+Iteration:   8%|▊         | 79/940 [00:03<00:38, 22.16it/s][A
+
+Iteration:   9%|▊         | 82/940 [00:03<00:38, 22.16it/s][A
+
+Iteration:   9%|▉         | 85/940 [00:03<00:38, 22.17it/s][A
+
+Iteration:   9%|▉         | 88/940 [00:04<00:38, 22.17it/s][A
+
+Iteration:  10%|▉         | 91/940 [00:04<00:38, 22.20it/s][A
+
+Iteration:  10%|█         | 94/940 [00:04<00:38, 22.19it/s][A
+
+Iteration:  10%|█         | 97/940 [00:04<00:38, 22.18it/s][A2026-12-15 19:48:25,863 [MainThread  ] [INFO ]  Epoch 1 | step 100/940 | loss=0.0090 | 21.82 it/s
+
+
+Iteration:  11%|█         | 100/940 [00:04<00:38, 21.72it/s][A
+
+Iteration:  11%|█         | 103/940 [00:04<00:37, 22.17it/s][A
+
+Iteration:  11%|█▏        | 106/940 [00:04<00:37, 22.18it/s][A
+
+Iteration:  12%|█▏        | 109/940 [00:04<00:37, 22.18it/s][A
+
+Iteration:  12%|█▏        | 112/940 [00:05<00:37, 22.19it/s][A
+
+Iteration:  12%|█▏        | 115/940 [00:05<00:37, 22.19it/s][A
+
+Iteration:  13%|█▎        | 118/940 [00:05<00:37, 22.19it/s][A
+
+Iteration:  13%|█▎        | 121/940 [00:05<00:36, 22.16it/s][A
+
+Iteration:  13%|█▎        | 124/940 [00:05<00:36, 22.14it/s][A
+
+Iteration:  14%|█▎        | 127/940 [00:05<00:36, 22.12it/s][A
+
+Iteration:  14%|█▍        | 130/940 [00:05<00:36, 22.13it/s][A
+
+Iteration:  14%|█▍        | 133/940 [00:06<00:36, 22.16it/s][A
+
+Iteration:  14%|█▍        | 136/940 [00:06<00:36, 22.16it/s][A
+
+Iteration:  15%|█▍        | 139/940 [00:06<00:36, 22.17it/s][A
+
+Iteration:  15%|█▌        | 142/940 [00:06<00:35, 22.17it/s][A
+
+Iteration:  15%|█▌        | 145/940 [00:06<00:35, 22.14it/s][A
+
+Iteration:  16%|█▌        | 148/940 [00:06<00:35, 22.14it/s][A
+
+Iteration:  16%|█▌        | 151/940 [00:06<00:35, 22.14it/s][A
+
+Iteration:  16%|█▋        | 154/940 [00:07<00:35, 22.16it/s][A
+
+Iteration:  17%|█▋        | 157/940 [00:07<00:35, 22.19it/s][A
+
+Iteration:  17%|█▋        | 160/940 [00:07<00:35, 22.17it/s][A
+
+Iteration:  17%|█▋        | 163/940 [00:07<00:35, 22.19it/s][A
+
+Iteration:  18%|█▊        | 166/940 [00:07<00:34, 22.16it/s][A
+
+Iteration:  18%|█▊        | 169/940 [00:07<00:34, 22.16it/s][A
+
+Iteration:  18%|█▊        | 172/940 [00:07<00:34, 22.11it/s][A
+
+Iteration:  19%|█▊        | 175/940 [00:07<00:34, 22.11it/s][A
+
+Iteration:  19%|█▉        | 178/940 [00:08<00:34, 22.13it/s][A
+
+Iteration:  19%|█▉        | 181/940 [00:08<00:34, 22.16it/s][A
+
+Iteration:  20%|█▉        | 184/940 [00:08<00:34, 22.17it/s][A
+
+Iteration:  20%|█▉        | 187/940 [00:08<00:33, 22.17it/s][A
+
+Iteration:  20%|██        | 190/940 [00:08<00:33, 22.15it/s][A
+
+Iteration:  21%|██        | 193/940 [00:08<00:33, 22.16it/s][A
+
+Iteration:  21%|██        | 196/940 [00:08<00:33, 22.12it/s][A
+
+Iteration:  21%|██        | 199/940 [00:09<00:33, 22.14it/s][A2026-12-15 19:48:30,379 [MainThread  ] [INFO ]  Epoch 1 | step 200/940 | loss=0.0169 | 21.98 it/s
+
+
+Iteration:  21%|██▏       | 202/940 [00:09<00:33, 22.03it/s][A
+
+Iteration:  22%|██▏       | 205/940 [00:09<00:33, 22.06it/s][A
+
+Iteration:  22%|██▏       | 208/940 [00:09<00:33, 22.12it/s][A
+
+Iteration:  22%|██▏       | 211/940 [00:09<00:32, 22.13it/s][A
+
+Iteration:  23%|██▎       | 214/940 [00:09<00:32, 22.11it/s][A
+
+Iteration:  23%|██▎       | 217/940 [00:09<00:32, 22.12it/s][A
+
+Iteration:  23%|██▎       | 220/940 [00:09<00:32, 22.10it/s][A
+
+Iteration:  24%|██▎       | 223/940 [00:10<00:32, 22.12it/s][A
+
+Iteration:  24%|██▍       | 226/940 [00:10<00:32, 22.13it/s][A
+
+Iteration:  24%|██▍       | 229/940 [00:10<00:32, 22.14it/s][A
+
+Iteration:  25%|██▍       | 232/940 [00:10<00:31, 22.15it/s][A
+
+Iteration:  25%|██▌       | 235/940 [00:10<00:31, 22.14it/s][A
+
+Iteration:  25%|██▌       | 238/940 [00:10<00:31, 22.13it/s][A
+
+Iteration:  26%|██▌       | 241/940 [00:10<00:31, 22.13it/s][A
+
+Iteration:  26%|██▌       | 244/940 [00:11<00:31, 22.11it/s][A
+
+Iteration:  26%|██▋       | 247/940 [00:11<00:31, 22.12it/s][A
+
+Iteration:  27%|██▋       | 250/940 [00:11<00:31, 22.13it/s][A
+
+Iteration:  27%|██▋       | 253/940 [00:11<00:31, 22.15it/s][A
+
+Iteration:  27%|██▋       | 256/940 [00:11<00:30, 22.15it/s][A
+
+Iteration:  28%|██▊       | 259/940 [00:11<00:30, 22.14it/s][A
+
+Iteration:  28%|██▊       | 262/940 [00:11<00:30, 22.14it/s][A
+
+Iteration:  28%|██▊       | 265/940 [00:12<00:30, 22.12it/s][A
+
+Iteration:  29%|██▊       | 268/940 [00:12<00:30, 22.12it/s][A
+
+Iteration:  29%|██▉       | 271/940 [00:12<00:30, 22.13it/s][A
+
+Iteration:  29%|██▉       | 274/940 [00:12<00:30, 22.14it/s][A
+
+Iteration:  29%|██▉       | 277/940 [00:12<00:29, 22.13it/s][A
+
+Iteration:  30%|██▉       | 280/940 [00:12<00:29, 22.15it/s][A
+
+Iteration:  30%|███       | 283/940 [00:12<00:29, 22.16it/s][A
+
+Iteration:  30%|███       | 286/940 [00:12<00:29, 22.15it/s][A
+
+Iteration:  31%|███       | 289/940 [00:13<00:29, 22.14it/s][A
+
+Iteration:  31%|███       | 292/940 [00:13<00:29, 22.14it/s][A
+
+Iteration:  31%|███▏      | 295/940 [00:13<00:29, 22.11it/s][A
+
+Iteration:  32%|███▏      | 298/940 [00:13<00:29, 22.12it/s][A2026-12-15 19:48:34,899 [MainThread  ] [INFO ]  Epoch 1 | step 300/940 | loss=0.0050 | 22.03 it/s
+
+
+Iteration:  32%|███▏      | 301/940 [00:13<00:29, 22.02it/s][A
+
+Iteration:  32%|███▏      | 304/940 [00:13<00:28, 22.07it/s][A
+
+Iteration:  33%|███▎      | 307/940 [00:13<00:28, 22.10it/s][A
+
+Iteration:  33%|███▎      | 310/940 [00:14<00:28, 22.11it/s][A
+
+Iteration:  33%|███▎      | 313/940 [00:14<00:28, 22.11it/s][A
+
+Iteration:  34%|███▎      | 316/940 [00:14<00:28, 22.12it/s][A
+
+Iteration:  34%|███▍      | 319/940 [00:14<00:28, 22.11it/s][A
+
+Iteration:  34%|███▍      | 322/940 [00:14<00:27, 22.11it/s][A
+
+Iteration:  35%|███▍      | 325/940 [00:14<00:27, 22.11it/s][A
+
+Iteration:  35%|███▍      | 328/940 [00:14<00:27, 22.13it/s][A
+
+Iteration:  35%|███▌      | 331/940 [00:15<00:27, 22.16it/s][A
+
+Iteration:  36%|███▌      | 334/940 [00:15<00:27, 22.15it/s][A
+
+Iteration:  36%|███▌      | 337/940 [00:15<00:27, 22.12it/s][A
+
+Iteration:  36%|███▌      | 340/940 [00:15<00:27, 22.12it/s][A
+
+Iteration:  36%|███▋      | 343/940 [00:15<00:26, 22.12it/s][A
+
+Iteration:  37%|███▋      | 346/940 [00:15<00:26, 22.10it/s][A
+
+Iteration:  37%|███▋      | 349/940 [00:15<00:26, 22.11it/s][A
+
+Iteration:  37%|███▋      | 352/940 [00:15<00:26, 22.12it/s][A
+
+Iteration:  38%|███▊      | 355/940 [00:16<00:26, 22.14it/s][A
+
+Iteration:  38%|███▊      | 358/940 [00:16<00:26, 22.14it/s][A
+
+Iteration:  38%|███▊      | 361/940 [00:16<00:26, 22.14it/s][A
+
+Iteration:  39%|███▊      | 364/940 [00:16<00:26, 22.13it/s][A
+
+Iteration:  39%|███▉      | 367/940 [00:16<00:25, 22.12it/s][A
+
+Iteration:  39%|███▉      | 370/940 [00:16<00:25, 22.10it/s][A
+
+Iteration:  40%|███▉      | 373/940 [00:16<00:25, 22.12it/s][A
+
+Iteration:  40%|████      | 376/940 [00:17<00:25, 22.12it/s][A
+
+Iteration:  40%|████      | 379/940 [00:17<00:25, 22.15it/s][A
+
+Iteration:  41%|████      | 382/940 [00:17<00:25, 22.15it/s][A
+
+Iteration:  41%|████      | 385/940 [00:17<00:25, 22.14it/s][A
+
+Iteration:  41%|████▏     | 388/940 [00:17<00:24, 22.13it/s][A
+
+Iteration:  42%|████▏     | 391/940 [00:17<00:24, 22.13it/s][A
+
+Iteration:  42%|████▏     | 394/940 [00:17<00:24, 22.09it/s][A
+
+Iteration:  42%|████▏     | 397/940 [00:17<00:24, 22.10it/s][A2026-12-15 19:48:39,421 [MainThread  ] [INFO ]  Epoch 1 | step 400/940 | loss=0.0025 | 22.05 it/s
+
+
+Iteration:  43%|████▎     | 400/940 [00:18<00:24, 21.65it/s][A
+
+Iteration:  43%|████▎     | 403/940 [00:18<00:24, 22.16it/s][A
+
+Iteration:  43%|████▎     | 406/940 [00:18<00:24, 22.15it/s][A
+
+Iteration:  44%|████▎     | 409/940 [00:18<00:24, 22.12it/s][A
+
+Iteration:  44%|████▍     | 412/940 [00:18<00:23, 22.13it/s][A
+
+Iteration:  44%|████▍     | 415/940 [00:18<00:23, 22.12it/s][A
+
+Iteration:  44%|████▍     | 418/940 [00:18<00:23, 22.11it/s][A
+
+Iteration:  45%|████▍     | 421/940 [00:19<00:23, 22.11it/s][A
+
+Iteration:  45%|████▌     | 424/940 [00:19<00:23, 22.12it/s][A
+
+Iteration:  45%|████▌     | 427/940 [00:19<00:23, 22.14it/s][A
+
+Iteration:  46%|████▌     | 430/940 [00:19<00:23, 22.14it/s][A
+
+Iteration:  46%|████▌     | 433/940 [00:19<00:22, 22.13it/s][A
+
+Iteration:  46%|████▋     | 436/940 [00:19<00:22, 22.12it/s][A
+
+Iteration:  47%|████▋     | 439/940 [00:19<00:22, 22.11it/s][A
+
+Iteration:  47%|████▋     | 442/940 [00:20<00:22, 22.10it/s][A
+
+Iteration:  47%|████▋     | 445/940 [00:20<00:22, 22.10it/s][A
+
+Iteration:  48%|████▊     | 448/940 [00:20<00:22, 22.11it/s][A
+
+Iteration:  48%|████▊     | 451/940 [00:20<00:22, 22.13it/s][A
+
+Iteration:  48%|████▊     | 454/940 [00:20<00:21, 22.13it/s][A
+
+Iteration:  49%|████▊     | 457/940 [00:20<00:21, 22.12it/s][A
+
+Iteration:  49%|████▉     | 460/940 [00:20<00:21, 22.11it/s][A
+
+Iteration:  49%|████▉     | 463/940 [00:20<00:21, 22.11it/s][A
+
+Iteration:  50%|████▉     | 466/940 [00:21<00:21, 22.08it/s][A
+
+Iteration:  50%|████▉     | 469/940 [00:21<00:21, 22.11it/s][A
+
+Iteration:  50%|█████     | 472/940 [00:21<00:21, 22.11it/s][A
+
+Iteration:  51%|█████     | 475/940 [00:21<00:21, 22.13it/s][A
+
+Iteration:  51%|█████     | 478/940 [00:21<00:20, 22.14it/s][A
+
+Iteration:  51%|█████     | 481/940 [00:21<00:20, 22.13it/s][A
+
+Iteration:  51%|█████▏    | 484/940 [00:21<00:20, 22.12it/s][A
+
+Iteration:  52%|█████▏    | 487/940 [00:22<00:20, 22.10it/s][A
+
+Iteration:  52%|█████▏    | 490/940 [00:22<00:20, 22.08it/s][A
+
+Iteration:  52%|█████▏    | 493/940 [00:22<00:20, 22.11it/s][A
+
+Iteration:  53%|█████▎    | 496/940 [00:22<00:20, 22.12it/s][A
+
+Iteration:  53%|█████▎    | 499/940 [00:22<00:19, 22.13it/s][A2026-12-15 19:48:43,945 [MainThread  ] [INFO ]  Epoch 1 | step 500/940 | loss=0.0037 | 22.06 it/s
+
+
+Iteration:  53%|█████▎    | 502/940 [00:22<00:19, 22.04it/s][A
+
+Iteration:  54%|█████▎    | 505/940 [00:22<00:19, 22.07it/s][A
+
+Iteration:  54%|█████▍    | 508/940 [00:23<00:19, 22.10it/s][A
+
+Iteration:  54%|█████▍    | 511/940 [00:23<00:19, 22.10it/s][A
+
+Iteration:  55%|█████▍    | 514/940 [00:23<00:19, 22.09it/s][A
+
+Iteration:  55%|█████▌    | 517/940 [00:23<00:19, 22.06it/s][A
+
+Iteration:  55%|█████▌    | 520/940 [00:23<00:19, 22.10it/s][A
+
+Iteration:  56%|█████▌    | 523/940 [00:23<00:18, 22.11it/s][A
+
+Iteration:  56%|█████▌    | 526/940 [00:23<00:18, 22.12it/s][A
+
+Iteration:  56%|█████▋    | 529/940 [00:23<00:18, 22.13it/s][A
+
+Iteration:  57%|█████▋    | 532/940 [00:24<00:18, 22.13it/s][A
+
+Iteration:  57%|█████▋    | 535/940 [00:24<00:18, 22.11it/s][A
+
+Iteration:  57%|█████▋    | 538/940 [00:24<00:18, 22.12it/s][A
+
+Iteration:  58%|█████▊    | 541/940 [00:24<00:18, 22.10it/s][A
+
+Iteration:  58%|█████▊    | 544/940 [00:24<00:17, 22.12it/s][A
+
+Iteration:  58%|█████▊    | 547/940 [00:24<00:17, 22.12it/s][A
+
+Iteration:  59%|█████▊    | 550/940 [00:24<00:17, 22.13it/s][A
+
+Iteration:  59%|█████▉    | 553/940 [00:25<00:17, 22.14it/s][A
+
+Iteration:  59%|█████▉    | 556/940 [00:25<00:17, 22.13it/s][A
+
+Iteration:  59%|█████▉    | 559/940 [00:25<00:17, 22.11it/s][A
+
+Iteration:  60%|█████▉    | 562/940 [00:25<00:17, 22.11it/s][A
+
+Iteration:  60%|██████    | 565/940 [00:25<00:16, 22.09it/s][A
+
+Iteration:  60%|██████    | 568/940 [00:25<00:16, 22.10it/s][A
+
+Iteration:  61%|██████    | 571/940 [00:25<00:16, 22.11it/s][A
+
+Iteration:  61%|██████    | 574/940 [00:26<00:16, 22.13it/s][A
+
+Iteration:  61%|██████▏   | 577/940 [00:26<00:16, 22.14it/s][A
+
+Iteration:  62%|██████▏   | 580/940 [00:26<00:16, 22.12it/s][A
+
+Iteration:  62%|██████▏   | 583/940 [00:26<00:16, 22.12it/s][A
+
+Iteration:  62%|██████▏   | 586/940 [00:26<00:16, 22.12it/s][A
+
+Iteration:  63%|██████▎   | 589/940 [00:26<00:15, 22.10it/s][A
+
+Iteration:  63%|██████▎   | 592/940 [00:26<00:15, 22.11it/s][A
+
+Iteration:  63%|██████▎   | 595/940 [00:26<00:15, 22.12it/s][A
+
+Iteration:  64%|██████▎   | 598/940 [00:27<00:15, 22.14it/s][A2026-12-15 19:48:48,467 [MainThread  ] [INFO ]  Epoch 1 | step 600/940 | loss=0.0053 | 22.07 it/s
+
+
+Iteration:  64%|██████▍   | 601/940 [00:27<00:15, 22.03it/s][A
+
+Iteration:  64%|██████▍   | 604/940 [00:27<00:15, 22.06it/s][A
+
+Iteration:  65%|██████▍   | 607/940 [00:27<00:15, 22.07it/s][A
+
+Iteration:  65%|██████▍   | 610/940 [00:27<00:14, 22.09it/s][A
+
+Iteration:  65%|██████▌   | 613/940 [00:27<00:14, 22.07it/s][A
+
+Iteration:  66%|██████▌   | 616/940 [00:27<00:14, 22.09it/s][A
+
+Iteration:  66%|██████▌   | 619/940 [00:28<00:14, 22.11it/s][A
+
+Iteration:  66%|██████▌   | 622/940 [00:28<00:14, 22.12it/s][A
+
+Iteration:  66%|██████▋   | 625/940 [00:28<00:14, 22.14it/s][A
+
+Iteration:  67%|██████▋   | 628/940 [00:28<00:14, 22.13it/s][A
+
+Iteration:  67%|██████▋   | 631/940 [00:28<00:13, 22.13it/s][A
+
+Iteration:  67%|██████▋   | 634/940 [00:28<00:13, 22.12it/s][A
+
+Iteration:  68%|██████▊   | 637/940 [00:28<00:13, 22.11it/s][A
+
+Iteration:  68%|██████▊   | 640/940 [00:28<00:13, 22.10it/s][A
+
+Iteration:  68%|██████▊   | 643/940 [00:29<00:13, 22.12it/s][A
+
+Iteration:  69%|██████▊   | 646/940 [00:29<00:13, 22.14it/s][A
+
+Iteration:  69%|██████▉   | 649/940 [00:29<00:13, 22.15it/s][A
+
+Iteration:  69%|██████▉   | 652/940 [00:29<00:13, 22.13it/s][A
+
+Iteration:  70%|██████▉   | 655/940 [00:29<00:12, 22.12it/s][A
+
+Iteration:  70%|███████   | 658/940 [00:29<00:12, 22.11it/s][A
+
+Iteration:  70%|███████   | 661/940 [00:29<00:12, 22.08it/s][A
+
+Iteration:  71%|███████   | 664/940 [00:30<00:12, 22.09it/s][A
+
+Iteration:  71%|███████   | 667/940 [00:30<00:12, 21.82it/s][A
+
+Iteration:  71%|███████▏  | 670/940 [00:30<00:12, 21.79it/s][A
+
+Iteration:  72%|███████▏  | 673/940 [00:30<00:12, 21.89it/s][A
+
+Iteration:  72%|███████▏  | 676/940 [00:30<00:12, 21.96it/s][A
+
+Iteration:  72%|███████▏  | 679/940 [00:30<00:11, 22.00it/s][A
+
+Iteration:  73%|███████▎  | 682/940 [00:30<00:11, 22.03it/s][A
+
+Iteration:  73%|███████▎  | 685/940 [00:31<00:11, 22.03it/s][A
+
+Iteration:  73%|███████▎  | 688/940 [00:31<00:11, 22.06it/s][A
+
+Iteration:  74%|███████▎  | 691/940 [00:31<00:11, 22.09it/s][A
+
+Iteration:  74%|███████▍  | 694/940 [00:31<00:11, 22.11it/s][A
+
+Iteration:  74%|███████▍  | 697/940 [00:31<00:10, 22.13it/s][A2026-12-15 19:48:52,999 [MainThread  ] [INFO ]  Epoch 1 | step 700/940 | loss=0.0106 | 22.07 it/s
+
+
+Iteration:  74%|███████▍  | 700/940 [00:31<00:11, 21.66it/s][A
+
+Iteration:  75%|███████▍  | 703/940 [00:31<00:10, 22.13it/s][A
+
+Iteration:  75%|███████▌  | 706/940 [00:31<00:10, 22.10it/s][A
+
+Iteration:  75%|███████▌  | 709/940 [00:32<00:10, 22.08it/s][A
+
+Iteration:  76%|███████▌  | 712/940 [00:32<00:10, 22.08it/s][A
+
+Iteration:  76%|███████▌  | 715/940 [00:32<00:10, 22.08it/s][A
+
+Iteration:  76%|███████▋  | 718/940 [00:32<00:10, 22.10it/s][A
+
+Iteration:  77%|███████▋  | 721/940 [00:32<00:09, 22.12it/s][A
+
+Iteration:  77%|███████▋  | 724/940 [00:32<00:09, 22.12it/s][A
+
+Iteration:  77%|███████▋  | 727/940 [00:32<00:09, 22.12it/s][A
+
+Iteration:  78%|███████▊  | 730/940 [00:33<00:09, 22.10it/s][A
+
+Iteration:  78%|███████▊  | 733/940 [00:33<00:09, 22.10it/s][A
+
+Iteration:  78%|███████▊  | 736/940 [00:33<00:09, 22.07it/s][A
+
+Iteration:  79%|███████▊  | 739/940 [00:33<00:09, 22.08it/s][A
+
+Iteration:  79%|███████▉  | 742/940 [00:33<00:08, 22.09it/s][A
+
+Iteration:  79%|███████▉  | 745/940 [00:33<00:08, 22.10it/s][A
+
+Iteration:  80%|███████▉  | 748/940 [00:33<00:08, 22.12it/s][A
+
+Iteration:  80%|███████▉  | 751/940 [00:34<00:08, 22.12it/s][A
+
+Iteration:  80%|████████  | 754/940 [00:34<00:08, 22.09it/s][A
+
+Iteration:  81%|████████  | 757/940 [00:34<00:08, 22.10it/s][A
+
+Iteration:  81%|████████  | 760/940 [00:34<00:08, 22.06it/s][A
+
+Iteration:  81%|████████  | 763/940 [00:34<00:08, 22.08it/s][A
+
+Iteration:  81%|████████▏ | 766/940 [00:34<00:07, 22.09it/s][A
+
+Iteration:  82%|████████▏ | 769/940 [00:34<00:07, 22.10it/s][A
+
+Iteration:  82%|████████▏ | 772/940 [00:34<00:07, 22.12it/s][A
+
+Iteration:  82%|████████▏ | 775/940 [00:35<00:07, 22.11it/s][A
+
+Iteration:  83%|████████▎ | 778/940 [00:35<00:07, 22.10it/s][A
+
+Iteration:  83%|████████▎ | 781/940 [00:35<00:07, 22.10it/s][A
+
+Iteration:  83%|████████▎ | 784/940 [00:35<00:07, 22.08it/s][A
+
+Iteration:  84%|████████▎ | 787/940 [00:35<00:06, 22.08it/s][A
+
+Iteration:  84%|████████▍ | 790/940 [00:35<00:06, 22.08it/s][A
+
+Iteration:  84%|████████▍ | 793/940 [00:35<00:06, 22.10it/s][A
+
+Iteration:  85%|████████▍ | 796/940 [00:36<00:06, 22.11it/s][A
+
+Iteration:  85%|████████▌ | 799/940 [00:36<00:06, 22.12it/s][A2026-12-15 19:48:57,527 [MainThread  ] [INFO ]  Epoch 1 | step 800/940 | loss=0.0049 | 22.07 it/s
+
+
+Iteration:  85%|████████▌ | 802/940 [00:36<00:06, 21.98it/s][A
+
+Iteration:  86%|████████▌ | 805/940 [00:36<00:06, 22.02it/s][A
+
+Iteration:  86%|████████▌ | 808/940 [00:36<00:05, 22.02it/s][A
+
+Iteration:  86%|████████▋ | 811/940 [00:36<00:05, 22.04it/s][A
+
+Iteration:  87%|████████▋ | 814/940 [00:36<00:05, 22.06it/s][A
+
+Iteration:  87%|████████▋ | 817/940 [00:37<00:05, 22.09it/s][A
+
+Iteration:  87%|████████▋ | 820/940 [00:37<00:05, 22.10it/s][A
+
+Iteration:  88%|████████▊ | 823/940 [00:37<00:05, 22.10it/s][A
+
+Iteration:  88%|████████▊ | 826/940 [00:37<00:05, 22.09it/s][A
+
+Iteration:  88%|████████▊ | 829/940 [00:37<00:05, 22.09it/s][A
+
+Iteration:  89%|████████▊ | 832/940 [00:37<00:04, 22.08it/s][A
+
+Iteration:  89%|████████▉ | 835/940 [00:37<00:04, 22.07it/s][A
+
+Iteration:  89%|████████▉ | 838/940 [00:37<00:04, 22.08it/s][A
+
+Iteration:  89%|████████▉ | 841/940 [00:38<00:04, 22.10it/s][A
+
+Iteration:  90%|████████▉ | 844/940 [00:38<00:04, 22.12it/s][A
+
+Iteration:  90%|█████████ | 847/940 [00:38<00:04, 22.11it/s][A
+
+Iteration:  90%|█████████ | 850/940 [00:38<00:04, 22.10it/s][A
+
+Iteration:  91%|█████████ | 853/940 [00:38<00:03, 22.10it/s][A
+
+Iteration:  91%|█████████ | 856/940 [00:38<00:03, 22.07it/s][A
+
+Iteration:  91%|█████████▏| 859/940 [00:38<00:03, 22.09it/s][A
+
+Iteration:  92%|█████████▏| 862/940 [00:39<00:03, 22.10it/s][A
+
+Iteration:  92%|█████████▏| 865/940 [00:39<00:03, 22.12it/s][A
+
+Iteration:  92%|█████████▏| 868/940 [00:39<00:03, 22.13it/s][A
+
+Iteration:  93%|█████████▎| 871/940 [00:39<00:03, 22.12it/s][A
+
+Iteration:  93%|█████████▎| 874/940 [00:39<00:02, 22.10it/s][A
+
+Iteration:  93%|█████████▎| 877/940 [00:39<00:02, 22.10it/s][A
+
+Iteration:  94%|█████████▎| 880/940 [00:39<00:02, 22.08it/s][A
+
+Iteration:  94%|█████████▍| 883/940 [00:39<00:02, 22.09it/s][A
+
+Iteration:  94%|█████████▍| 886/940 [00:40<00:02, 22.10it/s][A
+
+Iteration:  95%|█████████▍| 889/940 [00:40<00:02, 22.09it/s][A
+
+Iteration:  95%|█████████▍| 892/940 [00:40<00:02, 22.12it/s][A
+
+Iteration:  95%|█████████▌| 895/940 [00:40<00:02, 22.11it/s][A
+
+Iteration:  96%|█████████▌| 898/940 [00:40<00:01, 22.10it/s][A2026-12-15 19:49:02,055 [MainThread  ] [INFO ]  Epoch 1 | step 900/940 | loss=0.0188 | 22.07 it/s
+
+
+Iteration:  96%|█████████▌| 901/940 [00:40<00:01, 21.98it/s][A
+
+Iteration:  96%|█████████▌| 904/940 [00:40<00:01, 21.99it/s][A
+
+Iteration:  96%|█████████▋| 907/940 [00:41<00:01, 22.03it/s][A
+
+Iteration:  97%|█████████▋| 910/940 [00:41<00:01, 22.05it/s][A
+
+Iteration:  97%|█████████▋| 913/940 [00:41<00:01, 22.08it/s][A
+
+Iteration:  97%|█████████▋| 916/940 [00:41<00:01, 22.10it/s][A
+
+Iteration:  98%|█████████▊| 919/940 [00:41<00:00, 22.10it/s][A
+
+Iteration:  98%|█████████▊| 922/940 [00:41<00:00, 22.10it/s][A
+
+Iteration:  98%|█████████▊| 925/940 [00:41<00:00, 22.09it/s][A
+
+Iteration:  99%|█████████▊| 928/940 [00:42<00:00, 22.08it/s][A
+
+Iteration:  99%|█████████▉| 931/940 [00:42<00:00, 22.09it/s][A
+
+Iteration:  99%|█████████▉| 934/940 [00:42<00:00, 22.11it/s][A
+
+Iteration: 100%|█████████▉| 937/940 [00:42<00:00, 22.11it/s][A2026-12-15 19:49:03,863 [MainThread  ] [INFO ]  Epoch 1 | step 940/940 | loss=0.0125 | 22.07 it/s
+2026-12-15 19:49:03,991 [MainThread  ] [INFO ]  maxL: 226
+2026-12-15 19:49:03,991 [MainThread  ] [INFO ]  maxR: 84
+2026-12-15 19:49:03,992 [MainThread  ] [INFO ]  ***** Running evaluation  *****
+2026-12-15 19:49:03,992 [MainThread  ] [INFO ]    Num examples = 1078
+2026-12-15 19:49:03,992 [MainThread  ] [INFO ]    Batch size = 32
+
+
+
+Evaluating:   0%|          | 0/34 [00:00<?, ?it/s][A[A
+
+
+Evaluating:   3%|▎         | 1/34 [00:00<00:04,  7.92it/s][A[A
+
+
+Evaluating:  12%|█▏        | 4/34 [00:00<00:01, 16.53it/s][A[A
+
+
+Evaluating:  21%|██        | 7/34 [00:00<00:01, 19.48it/s][A[A
+
+
+Evaluating:  29%|██▉       | 10/34 [00:00<00:01, 20.72it/s][A[A
+
+
+Evaluating:  38%|███▊      | 13/34 [00:00<00:00, 21.20it/s][A[A
+
+
+Evaluating:  47%|████▋     | 16/34 [00:00<00:00, 21.77it/s][A[A
+
+
+Evaluating:  56%|█████▌    | 19/34 [00:00<00:00, 21.78it/s][A[A
+
+
+Evaluating:  65%|██████▍   | 22/34 [00:01<00:00, 22.00it/s][A[A
+
+
+Evaluating:  74%|███████▎  | 25/34 [00:01<00:00, 22.26it/s][A[A
+
+
+Evaluating:  82%|████████▏ | 28/34 [00:01<00:00, 22.45it/s][A[A
+
+
+Evaluating:  91%|█████████ | 31/34 [00:01<00:00, 22.39it/s][A[A
+
+
+Evaluating: 100%|██████████| 34/34 [00:01<00:00, 23.17it/s][A[A
+Evaluating: 100%|██████████| 34/34 [00:01<00:00, 21.17it/s]
+2026-12-15 19:49:05,610 [MainThread  ] [INFO ]    Evaluation done in total 1.617385 secs (666.508112 example per second)
+2026-12-15 19:49:05,610 [MainThread  ] [INFO ]  Result: {'f1': '0.5322', 'precision': '0.3640', 'recall': '0.9889', 'f1_overlap': '0.2863', 'p_overlap': '0.1673', 'r_overlap': '0.9914'}
+
+
+Iteration: 100%|██████████| 940/940 [00:44<00:00,  4.53it/s][A
+Iteration: 100%|██████████| 940/940 [00:44<00:00, 21.19it/s]
+2026-12-15 19:49:05,650 [MainThread  ] [INFO ]  >>> lr of epoch1: 1.3333e-05
+2026-12-15 19:49:05,650 [MainThread  ] [INFO ]  >>> Average loss of epoch1: 0.0109
+
+Epoch:  40%|████      | 2/5 [01:29<02:14, 44.70s/it]2026-12-15 19:49:05,650 [MainThread  ] [INFO ]  ------------------Epoch 2 starts.-----------------
+
+
+Iteration:   0%|          | 0/940 [00:00<?, ?it/s][A2026-12-15 19:49:05,764 [MainThread  ] [INFO ]  Epoch 2 | step 1/940 | loss=0.0075 | 8.80 it/s
+
+
+Iteration:   0%|          | 1/940 [00:00<01:46,  8.80it/s][A
+
+Iteration:   0%|          | 4/940 [00:00<00:53, 17.54it/s][A
+
+Iteration:   1%|          | 7/940 [00:00<00:47, 19.55it/s][A
+
+Iteration:   1%|          | 10/940 [00:00<00:45, 20.58it/s][A
+
+Iteration:   1%|▏         | 13/940 [00:00<00:43, 21.14it/s][A
+
+Iteration:   2%|▏         | 16/940 [00:00<00:43, 21.45it/s][A
+
+Iteration:   2%|▏         | 19/940 [00:00<00:42, 21.67it/s][A
+
+Iteration:   2%|▏         | 22/940 [00:01<00:42, 21.78it/s][A
+
+Iteration:   3%|▎         | 25/940 [00:01<00:41, 21.87it/s][A
+
+Iteration:   3%|▎         | 28/940 [00:01<00:41, 21.94it/s][A
+
+Iteration:   3%|▎         | 31/940 [00:01<00:41, 21.99it/s][A
+
+Iteration:   4%|▎         | 34/940 [00:01<00:41, 22.03it/s][A
+
+Iteration:   4%|▍         | 37/940 [00:01<00:40, 22.05it/s][A
+
+Iteration:   4%|▍         | 40/940 [00:01<00:40, 22.04it/s][A
+
+Iteration:   5%|▍         | 43/940 [00:02<00:40, 22.06it/s][A
+
+Iteration:   5%|▍         | 46/940 [00:02<00:40, 22.05it/s][A
+
+Iteration:   5%|▌         | 49/940 [00:02<00:40, 22.04it/s][A
+
+Iteration:   6%|▌         | 52/940 [00:02<00:40, 22.05it/s][A
+
+Iteration:   6%|▌         | 55/940 [00:02<00:40, 22.07it/s][A
+
+Iteration:   6%|▌         | 58/940 [00:02<00:39, 22.09it/s][A
+
+Iteration:   6%|▋         | 61/940 [00:02<00:39, 22.10it/s][A
+
+Iteration:   7%|▋         | 64/940 [00:02<00:39, 22.08it/s][A
+
+Iteration:   7%|▋         | 67/940 [00:03<00:39, 22.08it/s][A
+
+Iteration:   7%|▋         | 70/940 [00:03<00:39, 22.05it/s][A
+
+Iteration:   8%|▊         | 73/940 [00:03<00:39, 22.07it/s][A
+
+Iteration:   8%|▊         | 76/940 [00:03<00:39, 22.07it/s][A
+
+Iteration:   8%|▊         | 79/940 [00:03<00:38, 22.08it/s][A
+
+Iteration:   9%|▊         | 82/940 [00:03<00:38, 22.09it/s][A
+
+Iteration:   9%|▉         | 85/940 [00:03<00:38, 22.09it/s][A
+
+Iteration:   9%|▉         | 88/940 [00:04<00:38, 22.08it/s][A
+
+Iteration:  10%|▉         | 91/940 [00:04<00:38, 22.07it/s][A
+
+Iteration:  10%|█         | 94/940 [00:04<00:38, 22.05it/s][A
+
+Iteration:  10%|█         | 97/940 [00:04<00:38, 22.07it/s][A2026-12-15 19:49:10,255 [MainThread  ] [INFO ]  Epoch 2 | step 100/940 | loss=0.0086 | 21.71 it/s
+
+
+Iteration:  11%|█         | 100/940 [00:04<00:38, 21.62it/s][A
+
+Iteration:  11%|█         | 103/940 [00:04<00:37, 22.12it/s][A
+
+Iteration:  11%|█▏        | 106/940 [00:04<00:37, 22.12it/s][A
+
+Iteration:  12%|█▏        | 109/940 [00:05<00:37, 22.11it/s][A
+
+Iteration:  12%|█▏        | 112/940 [00:05<00:37, 22.09it/s][A
+
+Iteration:  12%|█▏        | 115/940 [00:05<00:37, 22.08it/s][A
+
+Iteration:  13%|█▎        | 118/940 [00:05<00:37, 22.06it/s][A
+
+Iteration:  13%|█▎        | 121/940 [00:05<00:37, 22.07it/s][A
+
+Iteration:  13%|█▎        | 124/940 [00:05<00:36, 22.08it/s][A
+
+Iteration:  14%|█▎        | 127/940 [00:05<00:36, 22.10it/s][A
+
+Iteration:  14%|█▍        | 130/940 [00:05<00:36, 22.11it/s][A
+
+Iteration:  14%|█▍        | 133/940 [00:06<00:36, 22.10it/s][A
+
+Iteration:  14%|█▍        | 136/940 [00:06<00:36, 22.08it/s][A
+
+Iteration:  15%|█▍        | 139/940 [00:06<00:36, 22.08it/s][A
+
+Iteration:  15%|█▌        | 142/940 [00:06<00:36, 22.06it/s][A
+
+Iteration:  15%|█▌        | 145/940 [00:06<00:36, 22.06it/s][A
+
+Iteration:  16%|█▌        | 148/940 [00:06<00:35, 22.08it/s][A
+
+Iteration:  16%|█▌        | 151/940 [00:06<00:35, 22.09it/s][A
+
+Iteration:  16%|█▋        | 154/940 [00:07<00:35, 22.10it/s][A
+
+Iteration:  17%|█▋        | 157/940 [00:07<00:35, 22.10it/s][A
+
+Iteration:  17%|█▋        | 160/940 [00:07<00:35, 22.10it/s][A
+
+Iteration:  17%|█▋        | 163/940 [00:07<00:35, 22.09it/s][A
+
+Iteration:  18%|█▊        | 166/940 [00:07<00:35, 22.08it/s][A
+
+Iteration:  18%|█▊        | 169/940 [00:07<00:34, 22.09it/s][A
+
+Iteration:  18%|█▊        | 172/940 [00:07<00:34, 22.09it/s][A
+
+Iteration:  19%|█▊        | 175/940 [00:07<00:34, 22.10it/s][A
+
+Iteration:  19%|█▉        | 178/940 [00:08<00:34, 22.12it/s][A
+
+Iteration:  19%|█▉        | 181/940 [00:08<00:34, 22.12it/s][A
+
+Iteration:  20%|█▉        | 184/940 [00:08<00:34, 22.10it/s][A
+
+Iteration:  20%|█▉        | 187/940 [00:08<00:34, 22.10it/s][A
+
+Iteration:  20%|██        | 190/940 [00:08<00:33, 22.09it/s][A
+
+Iteration:  21%|██        | 193/940 [00:08<00:33, 22.08it/s][A
+
+Iteration:  21%|██        | 196/940 [00:08<00:33, 22.08it/s][A
+
+Iteration:  21%|██        | 199/940 [00:09<00:33, 22.09it/s][A2026-12-15 19:49:14,785 [MainThread  ] [INFO ]  Epoch 2 | step 200/940 | loss=0.0028 | 21.89 it/s
+
+
+Iteration:  21%|██▏       | 202/940 [00:09<00:33, 21.99it/s][A
+
+Iteration:  22%|██▏       | 205/940 [00:09<00:33, 22.02it/s][A
+
+Iteration:  22%|██▏       | 208/940 [00:09<00:33, 22.03it/s][A
+
+Iteration:  22%|██▏       | 211/940 [00:09<00:33, 22.05it/s][A
+
+Iteration:  23%|██▎       | 214/940 [00:09<00:32, 22.05it/s][A
+
+Iteration:  23%|██▎       | 217/940 [00:09<00:32, 22.05it/s][A
+
+Iteration:  23%|██▎       | 220/940 [00:10<00:32, 22.05it/s][A
+
+Iteration:  24%|██▎       | 223/940 [00:10<00:32, 22.07it/s][A
+
+Iteration:  24%|██▍       | 226/940 [00:10<00:32, 22.09it/s][A
+
+Iteration:  24%|██▍       | 229/940 [00:10<00:32, 22.08it/s][A
+
+Iteration:  25%|██▍       | 232/940 [00:10<00:32, 22.07it/s][A
+
+Iteration:  25%|██▌       | 235/940 [00:10<00:31, 22.07it/s][A
+
+Iteration:  25%|██▌       | 238/940 [00:10<00:31, 22.07it/s][A
+
+Iteration:  26%|██▌       | 241/940 [00:10<00:31, 22.06it/s][A
+
+Iteration:  26%|██▌       | 244/940 [00:11<00:31, 22.08it/s][A
+
+Iteration:  26%|██▋       | 247/940 [00:11<00:31, 22.10it/s][A
+
+Iteration:  27%|██▋       | 250/940 [00:11<00:31, 22.10it/s][A
+
+Iteration:  27%|██▋       | 253/940 [00:11<00:31, 22.10it/s][A
+
+Iteration:  27%|██▋       | 256/940 [00:11<00:30, 22.09it/s][A
+
+Iteration:  28%|██▊       | 259/940 [00:11<00:30, 22.09it/s][A
+
+Iteration:  28%|██▊       | 262/940 [00:11<00:30, 22.07it/s][A
+
+Iteration:  28%|██▊       | 265/940 [00:12<00:30, 22.07it/s][A
+
+Iteration:  29%|██▊       | 268/940 [00:12<00:30, 22.09it/s][A
+
+Iteration:  29%|██▉       | 271/940 [00:12<00:30, 22.10it/s][A
+
+Iteration:  29%|██▉       | 274/940 [00:12<00:30, 22.12it/s][A
+
+Iteration:  29%|██▉       | 277/940 [00:12<00:29, 22.12it/s][A
+
+Iteration:  30%|██▉       | 280/940 [00:12<00:29, 22.09it/s][A
+
+Iteration:  30%|███       | 283/940 [00:12<00:29, 22.09it/s][A
+
+Iteration:  30%|███       | 286/940 [00:13<00:29, 22.07it/s][A
+
+Iteration:  31%|███       | 289/940 [00:13<00:29, 22.09it/s][A
+
+Iteration:  31%|███       | 292/940 [00:13<00:29, 22.09it/s][A
+
+Iteration:  31%|███▏      | 295/940 [00:13<00:29, 22.10it/s][A
+
+Iteration:  32%|███▏      | 298/940 [00:13<00:29, 22.11it/s][A2026-12-15 19:49:19,314 [MainThread  ] [INFO ]  Epoch 2 | step 300/940 | loss=0.0194 | 21.96 it/s
+
+
+Iteration:  32%|███▏      | 301/940 [00:13<00:29, 21.98it/s][A
+
+Iteration:  32%|███▏      | 304/940 [00:13<00:28, 22.00it/s][A
+
+Iteration:  33%|███▎      | 307/940 [00:13<00:28, 22.03it/s][A
+
+Iteration:  33%|███▎      | 310/940 [00:14<00:28, 22.03it/s][A
+
+Iteration:  33%|███▎      | 313/940 [00:14<00:28, 22.05it/s][A
+
+Iteration:  34%|███▎      | 316/940 [00:14<00:28, 22.07it/s][A
+
+Iteration:  34%|███▍      | 319/940 [00:14<00:28, 22.09it/s][A
+
+Iteration:  34%|███▍      | 322/940 [00:14<00:27, 22.10it/s][A
+
+Iteration:  35%|███▍      | 325/940 [00:14<00:27, 22.09it/s][A
+
+Iteration:  35%|███▍      | 328/940 [00:14<00:27, 22.08it/s][A
+
+Iteration:  35%|███▌      | 331/940 [00:15<00:27, 22.09it/s][A
+
+Iteration:  36%|███▌      | 334/940 [00:15<00:27, 22.08it/s][A
+
+Iteration:  36%|███▌      | 337/940 [00:15<00:27, 22.08it/s][A
+
+Iteration:  36%|███▌      | 340/940 [00:15<00:27, 22.08it/s][A
+
+Iteration:  36%|███▋      | 343/940 [00:15<00:27, 22.10it/s][A
+
+Iteration:  37%|███▋      | 346/940 [00:15<00:26, 22.11it/s][A
+
+Iteration:  37%|███▋      | 349/940 [00:15<00:26, 22.12it/s][A
+
+Iteration:  37%|███▋      | 352/940 [00:16<00:26, 22.09it/s][A
+
+Iteration:  38%|███▊      | 355/940 [00:16<00:26, 22.09it/s][A
+
+Iteration:  38%|███▊      | 358/940 [00:16<00:26, 22.08it/s][A
+
+Iteration:  38%|███▊      | 361/940 [00:16<00:26, 22.08it/s][A
+
+Iteration:  39%|███▊      | 364/940 [00:16<00:26, 22.08it/s][A
+
+Iteration:  39%|███▉      | 367/940 [00:16<00:25, 22.10it/s][A
+
+Iteration:  39%|███▉      | 370/940 [00:16<00:25, 22.11it/s][A
+
+Iteration:  40%|███▉      | 373/940 [00:16<00:25, 22.11it/s][A
+
+Iteration:  40%|████      | 376/940 [00:17<00:25, 22.09it/s][A
+
+Iteration:  40%|████      | 379/940 [00:17<00:25, 22.09it/s][A
+
+Iteration:  41%|████      | 382/940 [00:17<00:25, 22.08it/s][A
+
+Iteration:  41%|████      | 385/940 [00:17<00:25, 22.07it/s][A
+
+Iteration:  41%|████▏     | 388/940 [00:17<00:25, 22.08it/s][A
+
+Iteration:  42%|████▏     | 391/940 [00:17<00:24, 22.10it/s][A
+
+Iteration:  42%|████▏     | 394/940 [00:17<00:24, 22.11it/s][A
+
+Iteration:  42%|████▏     | 397/940 [00:18<00:24, 22.11it/s][A2026-12-15 19:49:23,843 [MainThread  ] [INFO ]  Epoch 2 | step 400/940 | loss=0.0040 | 21.99 it/s
+
+
+Iteration:  43%|████▎     | 400/940 [00:18<00:24, 21.66it/s][A
+
+Iteration:  43%|████▎     | 403/940 [00:18<00:24, 22.14it/s][A
+
+Iteration:  43%|████▎     | 406/940 [00:18<00:24, 22.12it/s][A
+
+Iteration:  44%|████▎     | 409/940 [00:18<00:24, 22.10it/s][A
+
+Iteration:  44%|████▍     | 412/940 [00:18<00:23, 22.08it/s][A
+
+Iteration:  44%|████▍     | 415/940 [00:18<00:23, 22.08it/s][A
+
+Iteration:  44%|████▍     | 418/940 [00:19<00:23, 22.09it/s][A
+
+Iteration:  45%|████▍     | 421/940 [00:19<00:23, 22.10it/s][A
+
+Iteration:  45%|████▌     | 424/940 [00:19<00:23, 22.11it/s][A
+
+Iteration:  45%|████▌     | 427/940 [00:19<00:23, 22.10it/s][A
+
+Iteration:  46%|████▌     | 430/940 [00:19<00:23, 22.09it/s][A
+
+Iteration:  46%|████▌     | 433/940 [00:19<00:22, 22.08it/s][A
+
+Iteration:  46%|████▋     | 436/940 [00:19<00:22, 22.07it/s][A
+
+Iteration:  47%|████▋     | 439/940 [00:19<00:22, 22.07it/s][A
+
+Iteration:  47%|████▋     | 442/940 [00:20<00:22, 22.09it/s][A
+
+Iteration:  47%|████▋     | 445/940 [00:20<00:22, 22.10it/s][A
+
+Iteration:  48%|████▊     | 448/940 [00:20<00:22, 22.10it/s][A
+
+Iteration:  48%|████▊     | 451/940 [00:20<00:22, 22.09it/s][A
+
+Iteration:  48%|████▊     | 454/940 [00:20<00:21, 22.09it/s][A
+
+Iteration:  49%|████▊     | 457/940 [00:20<00:21, 22.08it/s][A
+
+Iteration:  49%|████▉     | 460/940 [00:20<00:21, 22.07it/s][A
+
+Iteration:  49%|████▉     | 463/940 [00:21<00:21, 22.09it/s][A
+
+Iteration:  50%|████▉     | 466/940 [00:21<00:21, 22.10it/s][A
+
+Iteration:  50%|████▉     | 469/940 [00:21<00:21, 22.11it/s][A
+
+Iteration:  50%|█████     | 472/940 [00:21<00:21, 22.11it/s][A
+
+Iteration:  51%|█████     | 475/940 [00:21<00:21, 22.09it/s][A
+
+Iteration:  51%|█████     | 478/940 [00:21<00:20, 22.10it/s][A
+
+Iteration:  51%|█████     | 481/940 [00:21<00:20, 22.07it/s][A
+
+Iteration:  51%|█████▏    | 484/940 [00:21<00:20, 22.08it/s][A
+
+Iteration:  52%|█████▏    | 487/940 [00:22<00:20, 22.08it/s][A
+
+Iteration:  52%|█████▏    | 490/940 [00:22<00:20, 22.09it/s][A
+
+Iteration:  52%|█████▏    | 493/940 [00:22<00:20, 22.11it/s][A
+
+Iteration:  53%|█████▎    | 496/940 [00:22<00:20, 22.11it/s][A
+
+Iteration:  53%|█████▎    | 499/940 [00:22<00:19, 22.10it/s][A2026-12-15 19:49:28,372 [MainThread  ] [INFO ]  Epoch 2 | step 500/940 | loss=0.0097 | 22.00 it/s
+
+
+Iteration:  53%|█████▎    | 502/940 [00:22<00:19, 21.98it/s][A
+
+Iteration:  54%|█████▎    | 505/940 [00:22<00:19, 21.98it/s][A
+
+Iteration:  54%|█████▍    | 508/940 [00:23<00:19, 22.02it/s][A
+
+Iteration:  54%|█████▍    | 511/940 [00:23<00:19, 22.04it/s][A
+
+Iteration:  55%|█████▍    | 514/940 [00:23<00:19, 22.07it/s][A
+
+Iteration:  55%|█████▌    | 517/940 [00:23<00:19, 22.08it/s][A
+
+Iteration:  55%|█████▌    | 520/940 [00:23<00:19, 22.08it/s][A
+
+Iteration:  56%|█████▌    | 523/940 [00:23<00:18, 22.07it/s][A
+
+Iteration:  56%|█████▌    | 526/940 [00:23<00:18, 22.08it/s][A
+
+Iteration:  56%|█████▋    | 529/940 [00:24<00:18, 22.06it/s][A
+
+Iteration:  57%|█████▋    | 532/940 [00:24<00:18, 22.08it/s][A
+
+Iteration:  57%|█████▋    | 535/940 [00:24<00:18, 22.08it/s][A
+
+Iteration:  57%|█████▋    | 538/940 [00:24<00:18, 22.09it/s][A
+
+Iteration:  58%|█████▊    | 541/940 [00:24<00:18, 22.10it/s][A
+
+Iteration:  58%|█████▊    | 544/940 [00:24<00:17, 22.10it/s][A
+
+Iteration:  58%|█████▊    | 547/940 [00:24<00:17, 22.09it/s][A
+
+Iteration:  59%|█████▊    | 550/940 [00:24<00:17, 22.08it/s][A
+
+Iteration:  59%|█████▉    | 553/940 [00:25<00:17, 22.07it/s][A
+
+Iteration:  59%|█████▉    | 556/940 [00:25<00:17, 22.08it/s][A
+
+Iteration:  59%|█████▉    | 559/940 [00:25<00:17, 22.09it/s][A
+
+Iteration:  60%|█████▉    | 562/940 [00:25<00:17, 22.10it/s][A
+
+Iteration:  60%|██████    | 565/940 [00:25<00:16, 22.11it/s][A
+
+Iteration:  60%|██████    | 568/940 [00:25<00:16, 22.10it/s][A
+
+Iteration:  61%|██████    | 571/940 [00:25<00:16, 22.09it/s][A
+
+Iteration:  61%|██████    | 574/940 [00:26<00:16, 22.09it/s][A
+
+Iteration:  61%|██████▏   | 577/940 [00:26<00:16, 22.08it/s][A
+
+Iteration:  62%|██████▏   | 580/940 [00:26<00:16, 22.08it/s][A
+
+Iteration:  62%|██████▏   | 583/940 [00:26<00:16, 22.10it/s][A
+
+Iteration:  62%|██████▏   | 586/940 [00:26<00:16, 22.11it/s][A
+
+Iteration:  63%|██████▎   | 589/940 [00:26<00:15, 22.11it/s][A
+
+Iteration:  63%|██████▎   | 592/940 [00:26<00:15, 22.10it/s][A
+
+Iteration:  63%|██████▎   | 595/940 [00:27<00:15, 22.10it/s][A
+
+Iteration:  64%|██████▎   | 598/940 [00:27<00:15, 22.09it/s][A2026-12-15 19:49:32,902 [MainThread  ] [INFO ]  Epoch 2 | step 600/940 | loss=0.0045 | 22.02 it/s
+
+
+Iteration:  64%|██████▍   | 601/940 [00:27<00:15, 21.97it/s][A
+
+Iteration:  64%|██████▍   | 604/940 [00:27<00:15, 22.00it/s][A
+
+Iteration:  65%|██████▍   | 607/940 [00:27<00:15, 22.05it/s][A
+
+Iteration:  65%|██████▍   | 610/940 [00:27<00:14, 22.07it/s][A
+
+Iteration:  65%|██████▌   | 613/940 [00:27<00:14, 22.10it/s][A
+
+Iteration:  66%|██████▌   | 616/940 [00:27<00:14, 22.09it/s][A
+
+Iteration:  66%|██████▌   | 619/940 [00:28<00:14, 22.10it/s][A
+
+Iteration:  66%|██████▌   | 622/940 [00:28<00:14, 22.10it/s][A
+
+Iteration:  66%|██████▋   | 625/940 [00:28<00:14, 22.08it/s][A
+
+Iteration:  67%|██████▋   | 628/940 [00:28<00:14, 22.08it/s][A
+
+Iteration:  67%|██████▋   | 631/940 [00:28<00:13, 22.08it/s][A
+
+Iteration:  67%|██████▋   | 634/940 [00:28<00:13, 22.09it/s][A
+
+Iteration:  68%|██████▊   | 637/940 [00:28<00:13, 22.11it/s][A
+
+Iteration:  68%|██████▊   | 640/940 [00:29<00:13, 22.11it/s][A
+
+Iteration:  68%|██████▊   | 643/940 [00:29<00:13, 22.10it/s][A
+
+Iteration:  69%|██████▊   | 646/940 [00:29<00:13, 22.10it/s][A
+
+Iteration:  69%|██████▉   | 649/940 [00:29<00:13, 22.09it/s][A
+
+Iteration:  69%|██████▉   | 652/940 [00:29<00:13, 22.08it/s][A
+
+Iteration:  70%|██████▉   | 655/940 [00:29<00:12, 22.08it/s][A
+
+Iteration:  70%|███████   | 658/940 [00:29<00:12, 22.10it/s][A
+
+Iteration:  70%|███████   | 661/940 [00:30<00:12, 22.11it/s][A
+
+Iteration:  71%|███████   | 664/940 [00:30<00:12, 22.12it/s][A
+
+Iteration:  71%|███████   | 667/940 [00:30<00:12, 22.10it/s][A
+
+Iteration:  71%|███████▏  | 670/940 [00:30<00:12, 22.10it/s][A
+
+Iteration:  72%|███████▏  | 673/940 [00:30<00:12, 22.09it/s][A
+
+Iteration:  72%|███████▏  | 676/940 [00:30<00:11, 22.09it/s][A
+
+Iteration:  72%|███████▏  | 679/940 [00:30<00:11, 22.09it/s][A
+
+Iteration:  73%|███████▎  | 682/940 [00:30<00:11, 22.11it/s][A
+
+Iteration:  73%|███████▎  | 685/940 [00:31<00:11, 22.11it/s][A
+
+Iteration:  73%|███████▎  | 688/940 [00:31<00:11, 22.12it/s][A
+
+Iteration:  74%|███████▎  | 691/940 [00:31<00:11, 22.09it/s][A
+
+Iteration:  74%|███████▍  | 694/940 [00:31<00:11, 22.10it/s][A
+
+Iteration:  74%|███████▍  | 697/940 [00:31<00:11, 22.07it/s][A2026-12-15 19:49:37,429 [MainThread  ] [INFO ]  Epoch 2 | step 700/940 | loss=0.0020 | 22.03 it/s
+
+
+Iteration:  74%|███████▍  | 700/940 [00:31<00:11, 21.62it/s][A
+
+Iteration:  75%|███████▍  | 703/940 [00:31<00:10, 22.11it/s][A
+
+Iteration:  75%|███████▌  | 706/940 [00:32<00:10, 22.12it/s][A
+
+Iteration:  75%|███████▌  | 709/940 [00:32<00:10, 22.13it/s][A
+
+Iteration:  76%|███████▌  | 712/940 [00:32<00:10, 22.13it/s][A
+
+Iteration:  76%|███████▌  | 715/940 [00:32<00:10, 22.11it/s][A
+
+Iteration:  76%|███████▋  | 718/940 [00:32<00:10, 22.10it/s][A
+
+Iteration:  77%|███████▋  | 721/940 [00:32<00:09, 22.08it/s][A
+
+Iteration:  77%|███████▋  | 724/940 [00:32<00:09, 22.11it/s][A
+
+Iteration:  77%|███████▋  | 727/940 [00:32<00:09, 22.10it/s][A
+
+Iteration:  78%|███████▊  | 730/940 [00:33<00:09, 22.11it/s][A
+
+Iteration:  78%|███████▊  | 733/940 [00:33<00:09, 22.12it/s][A
+
+Iteration:  78%|███████▊  | 736/940 [00:33<00:09, 22.09it/s][A
+
+Iteration:  79%|███████▊  | 739/940 [00:33<00:09, 22.01it/s][A
+
+Iteration:  79%|███████▉  | 742/940 [00:33<00:09, 21.98it/s][A
+
+Iteration:  79%|███████▉  | 745/940 [00:33<00:08, 21.95it/s][A
+
+Iteration:  80%|███████▉  | 748/940 [00:33<00:08, 21.92it/s][A
+
+Iteration:  80%|███████▉  | 751/940 [00:34<00:08, 21.83it/s][A
+
+Iteration:  80%|████████  | 754/940 [00:34<00:08, 21.85it/s][A
+
+Iteration:  81%|████████  | 757/940 [00:34<00:08, 21.86it/s][A
+
+Iteration:  81%|████████  | 760/940 [00:34<00:08, 21.84it/s][A
+
+Iteration:  81%|████████  | 763/940 [00:34<00:08, 21.83it/s][A
+
+Iteration:  81%|████████▏ | 766/940 [00:34<00:07, 21.81it/s][A
+
+Iteration:  82%|████████▏ | 769/940 [00:34<00:07, 21.78it/s][A
+
+Iteration:  82%|████████▏ | 772/940 [00:35<00:07, 21.78it/s][A
+
+Iteration:  82%|████████▏ | 775/940 [00:35<00:07, 21.77it/s][A
+
+Iteration:  83%|████████▎ | 778/940 [00:35<00:07, 21.80it/s][A
+
+Iteration:  83%|████████▎ | 781/940 [00:35<00:07, 21.81it/s][A
+
+Iteration:  83%|████████▎ | 784/940 [00:35<00:07, 21.81it/s][A
+
+Iteration:  84%|████████▎ | 787/940 [00:35<00:07, 21.78it/s][A
+
+Iteration:  84%|████████▍ | 790/940 [00:35<00:06, 21.76it/s][A
+
+Iteration:  84%|████████▍ | 793/940 [00:36<00:06, 21.74it/s][A
+
+Iteration:  85%|████████▍ | 796/940 [00:36<00:06, 21.74it/s][A
+
+Iteration:  85%|████████▌ | 799/940 [00:36<00:06, 21.76it/s][A2026-12-15 19:49:41,997 [MainThread  ] [INFO ]  Epoch 2 | step 800/940 | loss=0.0089 | 22.01 it/s
+
+
+Iteration:  85%|████████▌ | 802/940 [00:36<00:06, 21.67it/s][A
+
+Iteration:  86%|████████▌ | 805/940 [00:36<00:06, 21.71it/s][A
+
+Iteration:  86%|████████▌ | 808/940 [00:36<00:06, 21.73it/s][A
+
+Iteration:  86%|████████▋ | 811/940 [00:36<00:05, 21.73it/s][A
+
+Iteration:  87%|████████▋ | 814/940 [00:36<00:05, 21.74it/s][A
+
+Iteration:  87%|████████▋ | 817/940 [00:37<00:05, 21.72it/s][A
+
+Iteration:  87%|████████▋ | 820/940 [00:37<00:05, 21.73it/s][A
+
+Iteration:  88%|████████▊ | 823/940 [00:37<00:05, 21.76it/s][A
+
+Iteration:  88%|████████▊ | 826/940 [00:37<00:05, 21.76it/s][A
+
+Iteration:  88%|████████▊ | 829/940 [00:37<00:05, 21.77it/s][A
+
+Iteration:  89%|████████▊ | 832/940 [00:37<00:04, 21.76it/s][A
+
+Iteration:  89%|████████▉ | 835/940 [00:37<00:04, 21.75it/s][A
+
+Iteration:  89%|████████▉ | 838/940 [00:38<00:04, 21.77it/s][A
+
+Iteration:  89%|████████▉ | 841/940 [00:38<00:04, 21.76it/s][A
+
+Iteration:  90%|████████▉ | 844/940 [00:38<00:04, 21.72it/s][A
+
+Iteration:  90%|█████████ | 847/940 [00:38<00:04, 21.74it/s][A
+
+Iteration:  90%|█████████ | 850/940 [00:38<00:04, 21.75it/s][A
+
+Iteration:  91%|█████████ | 853/940 [00:38<00:03, 21.77it/s][A
+
+Iteration:  91%|█████████ | 856/940 [00:38<00:03, 21.78it/s][A
+
+Iteration:  91%|█████████▏| 859/940 [00:39<00:03, 21.78it/s][A
+
+Iteration:  92%|█████████▏| 862/940 [00:39<00:03, 21.77it/s][A
+
+Iteration:  92%|█████████▏| 865/940 [00:39<00:03, 21.75it/s][A
+
+Iteration:  92%|█████████▏| 868/940 [00:39<00:03, 21.75it/s][A
+
+Iteration:  93%|█████████▎| 871/940 [00:39<00:03, 21.76it/s][A
+
+Iteration:  93%|█████████▎| 874/940 [00:39<00:03, 21.77it/s][A
+
+Iteration:  93%|█████████▎| 877/940 [00:39<00:02, 21.78it/s][A
+
+Iteration:  94%|█████████▎| 880/940 [00:40<00:02, 21.78it/s][A
+
+Iteration:  94%|█████████▍| 883/940 [00:40<00:02, 21.77it/s][A
+
+Iteration:  94%|█████████▍| 886/940 [00:40<00:02, 21.76it/s][A
+
+Iteration:  95%|█████████▍| 889/940 [00:40<00:02, 21.75it/s][A
+
+Iteration:  95%|█████████▍| 892/940 [00:40<00:02, 21.74it/s][A
+
+Iteration:  95%|█████████▌| 895/940 [00:40<00:02, 21.74it/s][A
+
+Iteration:  96%|█████████▌| 898/940 [00:40<00:01, 21.77it/s][A2026-12-15 19:49:46,594 [MainThread  ] [INFO ]  Epoch 2 | step 900/940 | loss=0.0016 | 21.98 it/s
+
+
+Iteration:  96%|█████████▌| 901/940 [00:40<00:01, 21.68it/s][A
+
+Iteration:  96%|█████████▌| 904/940 [00:41<00:01, 21.70it/s][A
+
+Iteration:  96%|█████████▋| 907/940 [00:41<00:01, 21.71it/s][A
+
+Iteration:  97%|█████████▋| 910/940 [00:41<00:01, 21.73it/s][A
+
+Iteration:  97%|█████████▋| 913/940 [00:41<00:01, 21.72it/s][A
+
+Iteration:  97%|█████████▋| 916/940 [00:41<00:01, 21.73it/s][A
+
+Iteration:  98%|█████████▊| 919/940 [00:41<00:00, 21.74it/s][A
+
+Iteration:  98%|█████████▊| 922/940 [00:41<00:00, 21.77it/s][A
+
+Iteration:  98%|█████████▊| 925/940 [00:42<00:00, 21.78it/s][A
+
+Iteration:  99%|█████████▊| 928/940 [00:42<00:00, 21.77it/s][A
+
+Iteration:  99%|█████████▉| 931/940 [00:42<00:00, 21.75it/s][A
+
+Iteration:  99%|█████████▉| 934/940 [00:42<00:00, 21.77it/s][A
+
+Iteration: 100%|█████████▉| 937/940 [00:42<00:00, 21.74it/s][A2026-12-15 19:49:48,430 [MainThread  ] [INFO ]  Epoch 2 | step 940/940 | loss=0.0022 | 21.97 it/s
+2026-12-15 19:49:48,558 [MainThread  ] [INFO ]  maxL: 226
+2026-12-15 19:49:48,558 [MainThread  ] [INFO ]  maxR: 84
+2026-12-15 19:49:48,558 [MainThread  ] [INFO ]  ***** Running evaluation  *****
+2026-12-15 19:49:48,558 [MainThread  ] [INFO ]    Num examples = 1078
+2026-12-15 19:49:48,558 [MainThread  ] [INFO ]    Batch size = 32
+
+
+
+Evaluating:   0%|          | 0/34 [00:00<?, ?it/s][A[A
+
+
+Evaluating:   3%|▎         | 1/34 [00:00<00:04,  8.04it/s][A[A
+
+
+Evaluating:  12%|█▏        | 4/34 [00:00<00:01, 16.81it/s][A[A
+
+
+Evaluating:  21%|██        | 7/34 [00:00<00:01, 19.61it/s][A[A
+
+
+Evaluating:  29%|██▉       | 10/34 [00:00<00:01, 20.88it/s][A[A
+
+
+Evaluating:  38%|███▊      | 13/34 [00:00<00:00, 21.40it/s][A[A
+
+
+Evaluating:  47%|████▋     | 16/34 [00:00<00:00, 21.70it/s][A[A
+
+
+Evaluating:  56%|█████▌    | 19/34 [00:00<00:00, 21.83it/s][A[A
+
+
+Evaluating:  65%|██████▍   | 22/34 [00:01<00:00, 22.03it/s][A[A
+
+
+Evaluating:  74%|███████▎  | 25/34 [00:01<00:00, 22.11it/s][A[A
+
+
+Evaluating:  82%|████████▏ | 28/34 [00:01<00:00, 22.19it/s][A[A
+
+
+Evaluating:  91%|█████████ | 31/34 [00:01<00:00, 22.30it/s][A[A
+
+
+Evaluating: 100%|██████████| 34/34 [00:01<00:00, 23.01it/s][A[A
+Evaluating: 100%|██████████| 34/34 [00:01<00:00, 21.14it/s]
+2026-12-15 19:49:50,179 [MainThread  ] [INFO ]    Evaluation done in total 1.620190 secs (665.354006 example per second)
+2026-12-15 19:49:50,179 [MainThread  ] [INFO ]  Result: {'f1': '0.5679', 'precision': '0.3993', 'recall': '0.9827', 'f1_overlap': '0.2845', 'p_overlap': '0.1663', 'r_overlap': '0.9852'}
+
+
+Iteration: 100%|██████████| 940/940 [00:44<00:00,  4.51it/s][A
+Iteration: 100%|██████████| 940/940 [00:44<00:00, 21.09it/s]
+2026-12-15 19:49:50,218 [MainThread  ] [INFO ]  >>> lr of epoch2: 8.8889e-06
+2026-12-15 19:49:50,218 [MainThread  ] [INFO ]  >>> Average loss of epoch2: 0.0054
+
+Epoch:  60%|██████    | 3/5 [02:14<01:29, 44.64s/it]2026-12-15 19:49:50,218 [MainThread  ] [INFO ]  ------------------Epoch 3 starts.-----------------
+
+
+Iteration:   0%|          | 0/940 [00:00<?, ?it/s][A2026-12-15 19:49:50,330 [MainThread  ] [INFO ]  Epoch 3 | step 1/940 | loss=0.0007 | 8.94 it/s
+
+
+Iteration:   0%|          | 1/940 [00:00<01:45,  8.93it/s][A
+
+Iteration:   0%|          | 4/940 [00:00<00:53, 17.58it/s][A
+
+Iteration:   1%|          | 7/940 [00:00<00:47, 19.56it/s][A
+
+Iteration:   1%|          | 10/940 [00:00<00:45, 20.43it/s][A
+
+Iteration:   1%|▏         | 13/940 [00:00<00:44, 20.93it/s][A
+
+Iteration:   2%|▏         | 16/940 [00:00<00:43, 21.20it/s][A
+
+Iteration:   2%|▏         | 19/940 [00:00<00:43, 21.38it/s][A
+
+Iteration:   2%|▏         | 22/940 [00:01<00:42, 21.45it/s][A
+
+Iteration:   3%|▎         | 25/940 [00:01<00:42, 21.52it/s][A
+
+Iteration:   3%|▎         | 28/940 [00:01<00:42, 21.54it/s][A
+
+Iteration:   3%|▎         | 31/940 [00:01<00:42, 21.60it/s][A
+
+Iteration:   4%|▎         | 34/940 [00:01<00:41, 21.62it/s][A
+
+Iteration:   4%|▍         | 37/940 [00:01<00:41, 21.65it/s][A
+
+Iteration:   4%|▍         | 40/940 [00:01<00:41, 21.66it/s][A
+
+Iteration:   5%|▍         | 43/940 [00:02<00:41, 21.63it/s][A
+
+Iteration:   5%|▍         | 46/940 [00:02<00:41, 21.64it/s][A
+
+Iteration:   5%|▌         | 49/940 [00:02<00:41, 21.66it/s][A
+
+Iteration:   6%|▌         | 52/940 [00:02<00:40, 21.67it/s][A
+
+Iteration:   6%|▌         | 55/940 [00:02<00:40, 21.68it/s][A
+
+Iteration:   6%|▌         | 58/940 [00:02<00:40, 21.71it/s][A
+
+Iteration:   6%|▋         | 61/940 [00:02<00:40, 21.73it/s][A
+
+Iteration:   7%|▋         | 64/940 [00:03<00:40, 21.74it/s][A
+
+Iteration:   7%|▋         | 67/940 [00:03<00:40, 21.74it/s][A
+
+Iteration:   7%|▋         | 70/940 [00:03<00:40, 21.72it/s][A
+
+Iteration:   8%|▊         | 73/940 [00:03<00:39, 21.73it/s][A
+
+Iteration:   8%|▊         | 76/940 [00:03<00:39, 21.73it/s][A
+
+Iteration:   8%|▊         | 79/940 [00:03<00:39, 21.70it/s][A
+
+Iteration:   9%|▊         | 82/940 [00:03<00:39, 21.72it/s][A
+
+Iteration:   9%|▉         | 85/940 [00:03<00:39, 21.73it/s][A
+
+Iteration:   9%|▉         | 88/940 [00:04<00:39, 21.74it/s][A
+
+Iteration:  10%|▉         | 91/940 [00:04<00:39, 21.75it/s][A
+
+Iteration:  10%|█         | 94/940 [00:04<00:38, 21.74it/s][A
+
+Iteration:  10%|█         | 97/940 [00:04<00:38, 21.73it/s][A2026-12-15 19:49:54,894 [MainThread  ] [INFO ]  Epoch 3 | step 100/940 | loss=0.0013 | 21.39 it/s
+
+
+Iteration:  11%|█         | 100/940 [00:04<00:39, 21.29it/s][A
+
+Iteration:  11%|█         | 103/940 [00:04<00:38, 21.72it/s][A
+
+Iteration:  11%|█▏        | 106/940 [00:04<00:38, 21.73it/s][A
+
+Iteration:  12%|█▏        | 109/940 [00:05<00:38, 21.73it/s][A
+
+Iteration:  12%|█▏        | 112/940 [00:05<00:38, 21.75it/s][A
+
+Iteration:  12%|█▏        | 115/940 [00:05<00:37, 21.75it/s][A
+
+Iteration:  13%|█▎        | 118/940 [00:05<00:37, 21.75it/s][A
+
+Iteration:  13%|█▎        | 121/940 [00:05<00:37, 21.74it/s][A
+
+Iteration:  13%|█▎        | 124/940 [00:05<00:37, 21.72it/s][A
+
+Iteration:  14%|█▎        | 127/940 [00:05<00:37, 21.70it/s][A
+
+Iteration:  14%|█▍        | 130/940 [00:06<00:37, 21.70it/s][A
+
+Iteration:  14%|█▍        | 133/940 [00:06<00:37, 21.72it/s][A
+
+Iteration:  14%|█▍        | 136/940 [00:06<00:36, 21.74it/s][A
+
+Iteration:  15%|█▍        | 139/940 [00:06<00:36, 21.75it/s][A
+
+Iteration:  15%|█▌        | 142/940 [00:06<00:36, 21.74it/s][A
+
+Iteration:  15%|█▌        | 145/940 [00:06<00:36, 21.73it/s][A
+
+Iteration:  16%|█▌        | 148/940 [00:06<00:36, 21.72it/s][A
+
+Iteration:  16%|█▌        | 151/940 [00:07<00:36, 21.71it/s][A
+
+Iteration:  16%|█▋        | 154/940 [00:07<00:36, 21.71it/s][A
+
+Iteration:  17%|█▋        | 157/940 [00:07<00:36, 21.73it/s][A
+
+Iteration:  17%|█▋        | 160/940 [00:07<00:35, 21.73it/s][A
+
+Iteration:  17%|█▋        | 163/940 [00:07<00:35, 21.73it/s][A
+
+Iteration:  18%|█▊        | 166/940 [00:07<00:35, 21.71it/s][A
+
+Iteration:  18%|█▊        | 169/940 [00:07<00:35, 21.71it/s][A
+
+Iteration:  18%|█▊        | 172/940 [00:07<00:35, 21.70it/s][A
+
+Iteration:  19%|█▊        | 175/940 [00:08<00:35, 21.69it/s][A
+
+Iteration:  19%|█▉        | 178/940 [00:08<00:35, 21.70it/s][A
+
+Iteration:  19%|█▉        | 181/940 [00:08<00:34, 21.71it/s][A
+
+Iteration:  20%|█▉        | 184/940 [00:08<00:34, 21.72it/s][A
+
+Iteration:  20%|█▉        | 187/940 [00:08<00:34, 21.73it/s][A
+
+Iteration:  20%|██        | 190/940 [00:08<00:34, 21.70it/s][A
+
+Iteration:  21%|██        | 193/940 [00:08<00:34, 21.68it/s][A
+
+Iteration:  21%|██        | 196/940 [00:09<00:34, 21.65it/s][A
+
+Iteration:  21%|██        | 199/940 [00:09<00:34, 21.68it/s][A2026-12-15 19:49:59,502 [MainThread  ] [INFO ]  Epoch 3 | step 200/940 | loss=0.0027 | 21.54 it/s
+
+
+Iteration:  21%|██▏       | 202/940 [00:09<00:34, 21.59it/s][A
+
+Iteration:  22%|██▏       | 205/940 [00:09<00:33, 21.64it/s][A
+
+Iteration:  22%|██▏       | 208/940 [00:09<00:33, 21.69it/s][A
+
+Iteration:  22%|██▏       | 211/940 [00:09<00:33, 21.70it/s][A
+
+Iteration:  23%|██▎       | 214/940 [00:09<00:33, 21.70it/s][A
+
+Iteration:  23%|██▎       | 217/940 [00:10<00:33, 21.70it/s][A
+
+Iteration:  23%|██▎       | 220/940 [00:10<00:33, 21.69it/s][A
+
+Iteration:  24%|██▎       | 223/940 [00:10<00:33, 21.70it/s][A
+
+Iteration:  24%|██▍       | 226/940 [00:10<00:32, 21.71it/s][A
+
+Iteration:  24%|██▍       | 229/940 [00:10<00:32, 21.73it/s][A
+
+Iteration:  25%|██▍       | 232/940 [00:10<00:32, 21.74it/s][A
+
+Iteration:  25%|██▌       | 235/940 [00:10<00:32, 21.73it/s][A
+
+Iteration:  25%|██▌       | 238/940 [00:11<00:32, 21.73it/s][A
+
+Iteration:  26%|██▌       | 241/940 [00:11<00:32, 21.72it/s][A
+
+Iteration:  26%|██▌       | 244/940 [00:11<00:32, 21.70it/s][A
+
+Iteration:  26%|██▋       | 247/940 [00:11<00:31, 21.70it/s][A
+
+Iteration:  27%|██▋       | 250/940 [00:11<00:31, 21.72it/s][A
+
+Iteration:  27%|██▋       | 253/940 [00:11<00:31, 21.74it/s][A
+
+Iteration:  27%|██▋       | 256/940 [00:11<00:31, 21.73it/s][A
+
+Iteration:  28%|██▊       | 259/940 [00:11<00:31, 21.72it/s][A
+
+Iteration:  28%|██▊       | 262/940 [00:12<00:31, 21.73it/s][A
+
+Iteration:  28%|██▊       | 265/940 [00:12<00:31, 21.71it/s][A
+
+Iteration:  29%|██▊       | 268/940 [00:12<00:30, 21.71it/s][A
+
+Iteration:  29%|██▉       | 271/940 [00:12<00:30, 21.71it/s][A
+
+Iteration:  29%|██▉       | 274/940 [00:12<00:30, 21.73it/s][A
+
+Iteration:  29%|██▉       | 277/940 [00:12<00:30, 21.74it/s][A
+
+Iteration:  30%|██▉       | 280/940 [00:12<00:30, 21.73it/s][A
+
+Iteration:  30%|███       | 283/940 [00:13<00:30, 21.72it/s][A
+
+Iteration:  30%|███       | 286/940 [00:13<00:30, 21.72it/s][A
+
+Iteration:  31%|███       | 289/940 [00:13<00:29, 21.70it/s][A
+
+Iteration:  31%|███       | 292/940 [00:13<00:29, 21.71it/s][A
+
+Iteration:  31%|███▏      | 295/940 [00:13<00:29, 21.72it/s][A
+
+Iteration:  32%|███▏      | 298/940 [00:13<00:29, 21.72it/s][A2026-12-15 19:50:04,108 [MainThread  ] [INFO ]  Epoch 3 | step 300/940 | loss=0.0000 | 21.60 it/s
+
+
+Iteration:  32%|███▏      | 301/940 [00:13<00:29, 21.63it/s][A
+
+Iteration:  32%|███▏      | 304/940 [00:14<00:29, 21.66it/s][A
+
+Iteration:  33%|███▎      | 307/940 [00:14<00:29, 21.69it/s][A
+
+Iteration:  33%|███▎      | 310/940 [00:14<00:29, 21.68it/s][A
+
+Iteration:  33%|███▎      | 313/940 [00:14<00:28, 21.70it/s][A
+
+Iteration:  34%|███▎      | 316/940 [00:14<00:28, 21.69it/s][A
+
+Iteration:  34%|███▍      | 319/940 [00:14<00:28, 21.70it/s][A
+
+Iteration:  34%|███▍      | 322/940 [00:14<00:28, 21.71it/s][A
+
+Iteration:  35%|███▍      | 325/940 [00:15<00:28, 21.72it/s][A
+
+Iteration:  35%|███▍      | 328/940 [00:15<00:28, 21.73it/s][A
+
+Iteration:  35%|███▌      | 331/940 [00:15<00:28, 21.73it/s][A
+
+Iteration:  36%|███▌      | 334/940 [00:15<00:27, 21.71it/s][A
+
+Iteration:  36%|███▌      | 337/940 [00:15<00:27, 21.73it/s][A
+
+Iteration:  36%|███▌      | 340/940 [00:15<00:27, 21.70it/s][A
+
+Iteration:  36%|███▋      | 343/940 [00:15<00:27, 21.72it/s][A
+
+Iteration:  37%|███▋      | 346/940 [00:15<00:27, 21.72it/s][A
+
+Iteration:  37%|███▋      | 349/940 [00:16<00:27, 21.73it/s][A
+
+Iteration:  37%|███▋      | 352/940 [00:16<00:27, 21.74it/s][A
+
+Iteration:  38%|███▊      | 355/940 [00:16<00:26, 21.74it/s][A
+
+Iteration:  38%|███▊      | 358/940 [00:16<00:26, 21.73it/s][A
+
+Iteration:  38%|███▊      | 361/940 [00:16<00:26, 21.73it/s][A
+
+Iteration:  39%|███▊      | 364/940 [00:16<00:26, 21.71it/s][A
+
+Iteration:  39%|███▉      | 367/940 [00:16<00:26, 21.72it/s][A
+
+Iteration:  39%|███▉      | 370/940 [00:17<00:26, 21.72it/s][A
+
+Iteration:  40%|███▉      | 373/940 [00:17<00:26, 21.74it/s][A
+
+Iteration:  40%|████      | 376/940 [00:17<00:25, 21.75it/s][A
+
+Iteration:  40%|████      | 379/940 [00:17<00:25, 21.74it/s][A
+
+Iteration:  41%|████      | 382/940 [00:17<00:25, 21.73it/s][A
+
+Iteration:  41%|████      | 385/940 [00:17<00:25, 21.72it/s][A
+
+Iteration:  41%|████▏     | 388/940 [00:17<00:25, 21.70it/s][A
+
+Iteration:  42%|████▏     | 391/940 [00:18<00:25, 21.71it/s][A
+
+Iteration:  42%|████▏     | 394/940 [00:18<00:25, 21.72it/s][A
+
+Iteration:  42%|████▏     | 397/940 [00:18<00:24, 21.74it/s][A2026-12-15 19:50:08,712 [MainThread  ] [INFO ]  Epoch 3 | step 400/940 | loss=0.0009 | 21.63 it/s
+
+
+Iteration:  43%|████▎     | 400/940 [00:18<00:25, 21.30it/s][A
+
+Iteration:  43%|████▎     | 403/940 [00:18<00:24, 21.77it/s][A
+
+Iteration:  43%|████▎     | 406/940 [00:18<00:24, 21.75it/s][A
+
+Iteration:  44%|████▎     | 409/940 [00:18<00:24, 21.72it/s][A
+
+Iteration:  44%|████▍     | 412/940 [00:19<00:24, 21.70it/s][A
+
+Iteration:  44%|████▍     | 415/940 [00:19<00:24, 21.71it/s][A
+
+Iteration:  44%|████▍     | 418/940 [00:19<00:24, 21.73it/s][A
+
+Iteration:  45%|████▍     | 421/940 [00:19<00:23, 21.74it/s][A
+
+Iteration:  45%|████▌     | 424/940 [00:19<00:23, 21.74it/s][A
+
+Iteration:  45%|████▌     | 427/940 [00:19<00:23, 21.73it/s][A
+
+Iteration:  46%|████▌     | 430/940 [00:19<00:23, 21.73it/s][A
+
+Iteration:  46%|████▌     | 433/940 [00:20<00:23, 21.73it/s][A
+
+Iteration:  46%|████▋     | 436/940 [00:20<00:23, 21.72it/s][A
+
+Iteration:  47%|████▋     | 439/940 [00:20<00:23, 21.72it/s][A
+
+Iteration:  47%|████▋     | 442/940 [00:20<00:22, 21.73it/s][A
+
+Iteration:  47%|████▋     | 445/940 [00:20<00:22, 21.74it/s][A
+
+Iteration:  48%|████▊     | 448/940 [00:20<00:22, 21.76it/s][A
+
+Iteration:  48%|████▊     | 451/940 [00:20<00:22, 21.73it/s][A
+
+Iteration:  48%|████▊     | 454/940 [00:20<00:22, 21.74it/s][A
+
+Iteration:  49%|████▊     | 457/940 [00:21<00:22, 21.72it/s][A
+
+Iteration:  49%|████▉     | 460/940 [00:21<00:22, 21.71it/s][A
+
+Iteration:  49%|████▉     | 463/940 [00:21<00:21, 21.72it/s][A
+
+Iteration:  50%|████▉     | 466/940 [00:21<00:21, 21.74it/s][A
+
+Iteration:  50%|████▉     | 469/940 [00:21<00:21, 21.75it/s][A
+
+Iteration:  50%|█████     | 472/940 [00:21<00:21, 21.75it/s][A
+
+Iteration:  51%|█████     | 475/940 [00:21<00:21, 21.73it/s][A
+
+Iteration:  51%|█████     | 478/940 [00:22<00:21, 21.74it/s][A
+
+Iteration:  51%|█████     | 481/940 [00:22<00:21, 21.72it/s][A
+
+Iteration:  51%|█████▏    | 484/940 [00:22<00:20, 21.72it/s][A
+
+Iteration:  52%|█████▏    | 487/940 [00:22<00:20, 21.72it/s][A
+
+Iteration:  52%|█████▏    | 490/940 [00:22<00:20, 21.73it/s][A
+
+Iteration:  52%|█████▏    | 493/940 [00:22<00:20, 21.75it/s][A
+
+Iteration:  53%|█████▎    | 496/940 [00:22<00:20, 21.74it/s][A
+
+Iteration:  53%|█████▎    | 499/940 [00:23<00:20, 21.73it/s][A2026-12-15 19:50:13,317 [MainThread  ] [INFO ]  Epoch 3 | step 500/940 | loss=0.0003 | 21.65 it/s
+
+
+Iteration:  53%|█████▎    | 502/940 [00:23<00:20, 21.63it/s][A
+
+Iteration:  54%|█████▎    | 505/940 [00:23<00:20, 21.63it/s][A
+
+Iteration:  54%|█████▍    | 508/940 [00:23<00:19, 21.67it/s][A
+
+Iteration:  54%|█████▍    | 511/940 [00:23<00:19, 21.70it/s][A
+
+Iteration:  55%|█████▍    | 514/940 [00:23<00:19, 21.71it/s][A
+
+Iteration:  55%|█████▌    | 517/940 [00:23<00:19, 21.73it/s][A
+
+Iteration:  55%|█████▌    | 520/940 [00:24<00:19, 21.75it/s][A
+
+Iteration:  56%|█████▌    | 523/940 [00:24<00:19, 21.75it/s][A
+
+Iteration:  56%|█████▌    | 526/940 [00:24<00:19, 21.73it/s][A
+
+Iteration:  56%|█████▋    | 529/940 [00:24<00:18, 21.74it/s][A
+
+Iteration:  57%|█████▋    | 532/940 [00:24<00:18, 21.71it/s][A
+
+Iteration:  57%|█████▋    | 535/940 [00:24<00:18, 21.71it/s][A
+
+Iteration:  57%|█████▋    | 538/940 [00:24<00:18, 21.72it/s][A
+
+Iteration:  58%|█████▊    | 541/940 [00:24<00:18, 21.73it/s][A
+
+Iteration:  58%|█████▊    | 544/940 [00:25<00:18, 21.74it/s][A
+
+Iteration:  58%|█████▊    | 547/940 [00:25<00:18, 21.73it/s][A
+
+Iteration:  59%|█████▊    | 550/940 [00:25<00:17, 21.72it/s][A
+
+Iteration:  59%|█████▉    | 553/940 [00:25<00:17, 21.72it/s][A
+
+Iteration:  59%|█████▉    | 556/940 [00:25<00:17, 21.70it/s][A
+
+Iteration:  59%|█████▉    | 559/940 [00:25<00:17, 21.70it/s][A
+
+Iteration:  60%|█████▉    | 562/940 [00:25<00:17, 21.72it/s][A
+
+Iteration:  60%|██████    | 565/940 [00:26<00:17, 21.73it/s][A
+
+Iteration:  60%|██████    | 568/940 [00:26<00:17, 21.74it/s][A
+
+Iteration:  61%|██████    | 571/940 [00:26<00:16, 21.73it/s][A
+
+Iteration:  61%|██████    | 574/940 [00:26<00:16, 21.73it/s][A
+
+Iteration:  61%|██████▏   | 577/940 [00:26<00:16, 21.72it/s][A
+
+Iteration:  62%|██████▏   | 580/940 [00:26<00:16, 21.72it/s][A
+
+Iteration:  62%|██████▏   | 583/940 [00:26<00:16, 21.73it/s][A
+
+Iteration:  62%|██████▏   | 586/940 [00:27<00:16, 21.74it/s][A
+
+Iteration:  63%|██████▎   | 589/940 [00:27<00:16, 21.74it/s][A
+
+Iteration:  63%|██████▎   | 592/940 [00:27<00:16, 21.74it/s][A
+
+Iteration:  63%|██████▎   | 595/940 [00:27<00:15, 21.72it/s][A
+
+Iteration:  64%|██████▎   | 598/940 [00:27<00:15, 21.73it/s][A2026-12-15 19:50:17,921 [MainThread  ] [INFO ]  Epoch 3 | step 600/940 | loss=0.0004 | 21.66 it/s
+
+
+Iteration:  64%|██████▍   | 601/940 [00:27<00:15, 21.61it/s][A
+
+Iteration:  64%|██████▍   | 604/940 [00:27<00:15, 21.65it/s][A
+
+Iteration:  65%|██████▍   | 607/940 [00:28<00:15, 21.68it/s][A
+
+Iteration:  65%|██████▍   | 610/940 [00:28<00:15, 21.70it/s][A
+
+Iteration:  65%|██████▌   | 613/940 [00:28<00:15, 21.72it/s][A
+
+Iteration:  66%|██████▌   | 616/940 [00:28<00:14, 21.72it/s][A
+
+Iteration:  66%|██████▌   | 619/940 [00:28<00:14, 21.71it/s][A
+
+Iteration:  66%|██████▌   | 622/940 [00:28<00:14, 21.72it/s][A
+
+Iteration:  66%|██████▋   | 625/940 [00:28<00:14, 21.68it/s][A
+
+Iteration:  67%|██████▋   | 628/940 [00:28<00:14, 21.67it/s][A
+
+Iteration:  67%|██████▋   | 631/940 [00:29<00:14, 21.69it/s][A
+
+Iteration:  67%|██████▋   | 634/940 [00:29<00:14, 21.71it/s][A
+
+Iteration:  68%|██████▊   | 637/940 [00:29<00:13, 21.74it/s][A
+
+Iteration:  68%|██████▊   | 640/940 [00:29<00:13, 21.74it/s][A
+
+Iteration:  68%|██████▊   | 643/940 [00:29<00:13, 21.73it/s][A
+
+Iteration:  69%|██████▊   | 646/940 [00:29<00:13, 21.74it/s][A
+
+Iteration:  69%|██████▉   | 649/940 [00:29<00:13, 21.72it/s][A
+
+Iteration:  69%|██████▉   | 652/940 [00:30<00:13, 21.73it/s][A
+
+Iteration:  70%|██████▉   | 655/940 [00:30<00:13, 21.74it/s][A
+
+Iteration:  70%|███████   | 658/940 [00:30<00:12, 21.76it/s][A
+
+Iteration:  70%|███████   | 661/940 [00:30<00:12, 21.76it/s][A
+
+Iteration:  71%|███████   | 664/940 [00:30<00:12, 21.75it/s][A
+
+Iteration:  71%|███████   | 667/940 [00:30<00:12, 21.74it/s][A
+
+Iteration:  71%|███████▏  | 670/940 [00:30<00:12, 21.73it/s][A
+
+Iteration:  72%|███████▏  | 673/940 [00:31<00:12, 21.71it/s][A
+
+Iteration:  72%|███████▏  | 676/940 [00:31<00:12, 21.72it/s][A
+
+Iteration:  72%|███████▏  | 679/940 [00:31<00:12, 21.74it/s][A
+
+Iteration:  73%|███████▎  | 682/940 [00:31<00:11, 21.75it/s][A
+
+Iteration:  73%|███████▎  | 685/940 [00:31<00:11, 21.75it/s][A
+
+Iteration:  73%|███████▎  | 688/940 [00:31<00:11, 21.75it/s][A
+
+Iteration:  74%|███████▎  | 691/940 [00:31<00:11, 21.74it/s][A
+
+Iteration:  74%|███████▍  | 694/940 [00:32<00:11, 21.73it/s][A
+
+Iteration:  74%|███████▍  | 697/940 [00:32<00:11, 21.73it/s][A2026-12-15 19:50:22,525 [MainThread  ] [INFO ]  Epoch 3 | step 700/940 | loss=0.0017 | 21.67 it/s
+
+
+Iteration:  74%|███████▍  | 700/940 [00:32<00:11, 21.29it/s][A
+
+Iteration:  75%|███████▍  | 703/940 [00:32<00:10, 21.77it/s][A
+
+Iteration:  75%|███████▌  | 706/940 [00:32<00:10, 21.77it/s][A
+
+Iteration:  75%|███████▌  | 709/940 [00:32<00:10, 21.77it/s][A
+
+Iteration:  76%|███████▌  | 712/940 [00:32<00:10, 21.75it/s][A
+
+Iteration:  76%|███████▌  | 715/940 [00:32<00:10, 21.75it/s][A
+
+Iteration:  76%|███████▋  | 718/940 [00:33<00:10, 21.74it/s][A
+
+Iteration:  77%|███████▋  | 721/940 [00:33<00:10, 21.73it/s][A
+
+Iteration:  77%|███████▋  | 724/940 [00:33<00:09, 21.73it/s][A
+
+Iteration:  77%|███████▋  | 727/940 [00:33<00:09, 21.74it/s][A
+
+Iteration:  78%|███████▊  | 730/940 [00:33<00:09, 21.76it/s][A
+
+Iteration:  78%|███████▊  | 733/940 [00:33<00:09, 21.77it/s][A
+
+Iteration:  78%|███████▊  | 736/940 [00:33<00:09, 21.77it/s][A
+
+Iteration:  79%|███████▊  | 739/940 [00:34<00:09, 21.75it/s][A
+
+Iteration:  79%|███████▉  | 742/940 [00:34<00:09, 21.75it/s][A
+
+Iteration:  79%|███████▉  | 745/940 [00:34<00:08, 21.72it/s][A
+
+Iteration:  80%|███████▉  | 748/940 [00:34<00:08, 21.73it/s][A
+
+Iteration:  80%|███████▉  | 751/940 [00:34<00:08, 21.73it/s][A
+
+Iteration:  80%|████████  | 754/940 [00:34<00:08, 21.74it/s][A
+
+Iteration:  81%|████████  | 757/940 [00:34<00:08, 21.75it/s][A
+
+Iteration:  81%|████████  | 760/940 [00:35<00:08, 21.75it/s][A
+
+Iteration:  81%|████████  | 763/940 [00:35<00:08, 21.74it/s][A
+
+Iteration:  81%|████████▏ | 766/940 [00:35<00:08, 21.73it/s][A
+
+Iteration:  82%|████████▏ | 769/940 [00:35<00:07, 21.70it/s][A
+
+Iteration:  82%|████████▏ | 772/940 [00:35<00:07, 21.72it/s][A
+
+Iteration:  82%|████████▏ | 775/940 [00:35<00:07, 21.72it/s][A
+
+Iteration:  83%|████████▎ | 778/940 [00:35<00:07, 21.74it/s][A
+
+Iteration:  83%|████████▎ | 781/940 [00:36<00:07, 21.75it/s][A
+
+Iteration:  83%|████████▎ | 784/940 [00:36<00:07, 21.75it/s][A
+
+Iteration:  84%|████████▎ | 787/940 [00:36<00:07, 21.74it/s][A
+
+Iteration:  84%|████████▍ | 790/940 [00:36<00:06, 21.73it/s][A
+
+Iteration:  84%|████████▍ | 793/940 [00:36<00:06, 21.72it/s][A
+
+Iteration:  85%|████████▍ | 796/940 [00:36<00:06, 21.72it/s][A
+
+Iteration:  85%|████████▌ | 799/940 [00:36<00:06, 21.72it/s][A2026-12-15 19:50:27,128 [MainThread  ] [INFO ]  Epoch 3 | step 800/940 | loss=0.0053 | 21.67 it/s
+
+
+Iteration:  85%|████████▌ | 802/940 [00:36<00:06, 21.63it/s][A
+
+Iteration:  86%|████████▌ | 805/940 [00:37<00:06, 21.67it/s][A
+
+Iteration:  86%|████████▌ | 808/940 [00:37<00:06, 21.70it/s][A
+
+Iteration:  86%|████████▋ | 811/940 [00:37<00:05, 21.70it/s][A
+
+Iteration:  87%|████████▋ | 814/940 [00:37<00:05, 21.70it/s][A
+
+Iteration:  87%|████████▋ | 817/940 [00:37<00:05, 21.68it/s][A
+
+Iteration:  87%|████████▋ | 820/940 [00:37<00:05, 21.68it/s][A
+
+Iteration:  88%|████████▊ | 823/940 [00:37<00:05, 21.71it/s][A
+
+Iteration:  88%|████████▊ | 826/940 [00:38<00:05, 21.72it/s][A
+
+Iteration:  88%|████████▊ | 829/940 [00:38<00:05, 21.74it/s][A
+
+Iteration:  89%|████████▊ | 832/940 [00:38<00:04, 21.74it/s][A
+
+Iteration:  89%|████████▉ | 835/940 [00:38<00:04, 21.72it/s][A
+
+Iteration:  89%|████████▉ | 838/940 [00:38<00:04, 21.72it/s][A
+
+Iteration:  89%|████████▉ | 841/940 [00:38<00:04, 21.71it/s][A
+
+Iteration:  90%|████████▉ | 844/940 [00:38<00:04, 21.69it/s][A
+
+Iteration:  90%|█████████ | 847/940 [00:39<00:04, 21.70it/s][A
+
+Iteration:  90%|█████████ | 850/940 [00:39<00:04, 21.71it/s][A
+
+Iteration:  91%|█████████ | 853/940 [00:39<00:04, 21.73it/s][A
+
+Iteration:  91%|█████████ | 856/940 [00:39<00:03, 21.73it/s][A
+
+Iteration:  91%|█████████▏| 859/940 [00:39<00:03, 21.73it/s][A
+
+Iteration:  92%|█████████▏| 862/940 [00:39<00:03, 21.72it/s][A
+
+Iteration:  92%|█████████▏| 865/940 [00:39<00:03, 21.71it/s][A
+
+Iteration:  92%|█████████▏| 868/940 [00:40<00:03, 21.72it/s][A
+
+Iteration:  93%|█████████▎| 871/940 [00:40<00:03, 21.74it/s][A
+
+Iteration:  93%|█████████▎| 874/940 [00:40<00:03, 21.75it/s][A
+
+Iteration:  93%|█████████▎| 877/940 [00:40<00:02, 21.76it/s][A
+
+Iteration:  94%|█████████▎| 880/940 [00:40<00:02, 21.74it/s][A
+
+Iteration:  94%|█████████▍| 883/940 [00:40<00:02, 21.74it/s][A
+
+Iteration:  94%|█████████▍| 886/940 [00:40<00:02, 21.72it/s][A
+
+Iteration:  95%|█████████▍| 889/940 [00:40<00:02, 21.72it/s][A
+
+Iteration:  95%|█████████▍| 892/940 [00:41<00:02, 21.72it/s][A
+
+Iteration:  95%|█████████▌| 895/940 [00:41<00:02, 21.73it/s][A
+
+Iteration:  96%|█████████▌| 898/940 [00:41<00:01, 21.76it/s][A2026-12-15 19:50:31,732 [MainThread  ] [INFO ]  Epoch 3 | step 900/940 | loss=0.0004 | 21.68 it/s
+
+
+Iteration:  96%|█████████▌| 901/940 [00:41<00:01, 21.65it/s][A
+
+Iteration:  96%|█████████▌| 904/940 [00:41<00:01, 21.67it/s][A
+
+Iteration:  96%|█████████▋| 907/940 [00:41<00:01, 21.69it/s][A
+
+Iteration:  97%|█████████▋| 910/940 [00:41<00:01, 21.69it/s][A
+
+Iteration:  97%|█████████▋| 913/940 [00:42<00:01, 21.70it/s][A
+
+Iteration:  97%|█████████▋| 916/940 [00:42<00:01, 21.71it/s][A
+
+Iteration:  98%|█████████▊| 919/940 [00:42<00:00, 21.73it/s][A
+
+Iteration:  98%|█████████▊| 922/940 [00:42<00:00, 21.75it/s][A
+
+Iteration:  98%|█████████▊| 925/940 [00:42<00:00, 21.75it/s][A
+
+Iteration:  99%|█████████▊| 928/940 [00:42<00:00, 21.74it/s][A
+
+Iteration:  99%|█████████▉| 931/940 [00:42<00:00, 21.74it/s][A
+
+Iteration:  99%|█████████▉| 934/940 [00:43<00:00, 21.73it/s][A
+
+Iteration: 100%|█████████▉| 937/940 [00:43<00:00, 21.73it/s][A2026-12-15 19:50:33,570 [MainThread  ] [INFO ]  Epoch 3 | step 940/940 | loss=0.0018 | 21.68 it/s
+2026-12-15 19:50:33,699 [MainThread  ] [INFO ]  maxL: 226
+2026-12-15 19:50:33,699 [MainThread  ] [INFO ]  maxR: 84
+2026-12-15 19:50:33,699 [MainThread  ] [INFO ]  ***** Running evaluation  *****
+2026-12-15 19:50:33,699 [MainThread  ] [INFO ]    Num examples = 1078
+2026-12-15 19:50:33,699 [MainThread  ] [INFO ]    Batch size = 32
+
+
+
+Evaluating:   0%|          | 0/34 [00:00<?, ?it/s][A[A
+
+
+Evaluating:   3%|▎         | 1/34 [00:00<00:04,  7.42it/s][A[A
+
+
+Evaluating:  12%|█▏        | 4/34 [00:00<00:01, 15.91it/s][A[A
+
+
+Evaluating:  21%|██        | 7/34 [00:00<00:01, 18.96it/s][A[A
+
+
+Evaluating:  29%|██▉       | 10/34 [00:00<00:01, 20.18it/s][A[A
+
+
+Evaluating:  38%|███▊      | 13/34 [00:00<00:01, 20.89it/s][A[A
+
+
+Evaluating:  47%|████▋     | 16/34 [00:00<00:00, 21.41it/s][A[A
+
+
+Evaluating:  56%|█████▌    | 19/34 [00:00<00:00, 21.52it/s][A[A
+
+
+Evaluating:  65%|██████▍   | 22/34 [00:01<00:00, 21.79it/s][A[A
+
+
+Evaluating:  74%|███████▎  | 25/34 [00:01<00:00, 22.00it/s][A[A
+
+
+Evaluating:  82%|████████▏ | 28/34 [00:01<00:00, 22.14it/s][A[A
+
+
+Evaluating:  91%|█████████ | 31/34 [00:01<00:00, 22.27it/s][A[A
+
+
+Evaluating: 100%|██████████| 34/34 [00:01<00:00, 23.07it/s][A[A
+Evaluating: 100%|██████████| 34/34 [00:01<00:00, 20.87it/s]
+2026-12-15 19:50:35,340 [MainThread  ] [INFO ]    Evaluation done in total 1.641081 secs (656.884103 example per second)
+2026-12-15 19:50:35,341 [MainThread  ] [INFO ]  Result: {'f1': '0.5788', 'precision': '0.4106', 'recall': '0.9803', 'f1_overlap': '0.2838', 'p_overlap': '0.1658', 'r_overlap': '0.9827'}
+
+
+Iteration: 100%|██████████| 940/940 [00:45<00:00,  4.46it/s][A
+Iteration: 100%|██████████| 940/940 [00:45<00:00, 20.81it/s]
+2026-12-15 19:50:35,381 [MainThread  ] [INFO ]  >>> lr of epoch3: 4.4444e-06
+2026-12-15 19:50:35,381 [MainThread  ] [INFO ]  >>> Average loss of epoch3: 0.0022
+
+Epoch:  80%|████████  | 4/5 [02:59<00:44, 44.85s/it]2026-12-15 19:50:35,381 [MainThread  ] [INFO ]  ------------------Epoch 4 starts.-----------------
+
+
+Iteration:   0%|          | 0/940 [00:00<?, ?it/s][A2026-12-15 19:50:35,504 [MainThread  ] [INFO ]  Epoch 4 | step 1/940 | loss=0.0001 | 8.10 it/s
+
+
+Iteration:   0%|          | 1/940 [00:00<01:55,  8.10it/s][A
+
+Iteration:   0%|          | 4/940 [00:00<00:55, 16.91it/s][A
+
+Iteration:   1%|          | 7/940 [00:00<00:48, 19.18it/s][A
+
+Iteration:   1%|          | 10/940 [00:00<00:46, 20.20it/s][A
+
+Iteration:   1%|▏         | 13/940 [00:00<00:44, 20.76it/s][A
+
+Iteration:   2%|▏         | 16/940 [00:00<00:43, 21.08it/s][A
+
+Iteration:   2%|▏         | 19/940 [00:00<00:43, 21.33it/s][A
+
+Iteration:   2%|▏         | 22/940 [00:01<00:42, 21.56it/s][A
+
+Iteration:   3%|▎         | 25/940 [00:01<00:42, 21.72it/s][A
+
+Iteration:   3%|▎         | 28/940 [00:01<00:41, 21.82it/s][A
+
+Iteration:   3%|▎         | 31/940 [00:01<00:41, 21.91it/s][A
+
+Iteration:   4%|▎         | 34/940 [00:01<00:41, 22.00it/s][A
+
+Iteration:   4%|▍         | 37/940 [00:01<00:40, 22.06it/s][A
+
+Iteration:   4%|▍         | 40/940 [00:01<00:40, 22.10it/s][A
+
+Iteration:   5%|▍         | 43/940 [00:02<00:40, 22.13it/s][A
+
+Iteration:   5%|▍         | 46/940 [00:02<00:40, 22.13it/s][A
+
+Iteration:   5%|▌         | 49/940 [00:02<00:40, 22.14it/s][A
+
+Iteration:   6%|▌         | 52/940 [00:02<00:40, 22.13it/s][A
+
+Iteration:   6%|▌         | 55/940 [00:02<00:39, 22.14it/s][A
+
+Iteration:   6%|▌         | 58/940 [00:02<00:39, 22.17it/s][A
+
+Iteration:   6%|▋         | 61/940 [00:02<00:39, 22.19it/s][A
+
+Iteration:   7%|▋         | 64/940 [00:02<00:39, 22.21it/s][A
+
+Iteration:   7%|▋         | 67/940 [00:03<00:39, 22.20it/s][A
+
+Iteration:   7%|▋         | 70/940 [00:03<00:39, 22.17it/s][A
+
+Iteration:   8%|▊         | 73/940 [00:03<00:39, 22.18it/s][A
+
+Iteration:   8%|▊         | 76/940 [00:03<00:38, 22.17it/s][A
+
+Iteration:   8%|▊         | 79/940 [00:03<00:38, 22.17it/s][A
+
+Iteration:   9%|▊         | 82/940 [00:03<00:38, 22.17it/s][A
+
+Iteration:   9%|▉         | 85/940 [00:03<00:38, 22.16it/s][A
+
+Iteration:   9%|▉         | 88/940 [00:04<00:38, 22.20it/s][A
+
+Iteration:  10%|▉         | 91/940 [00:04<00:38, 22.19it/s][A
+
+Iteration:  10%|█         | 94/940 [00:04<00:38, 22.18it/s][A
+
+Iteration:  10%|█         | 97/940 [00:04<00:38, 22.17it/s][A2026-12-15 19:50:39,991 [MainThread  ] [INFO ]  Epoch 4 | step 100/940 | loss=0.0000 | 21.69 it/s
+
+
+Iteration:  11%|█         | 100/940 [00:04<00:38, 21.70it/s][A
+
+Iteration:  11%|█         | 103/940 [00:04<00:37, 22.17it/s][A
+
+Iteration:  11%|█▏        | 106/940 [00:04<00:37, 22.16it/s][A
+
+Iteration:  12%|█▏        | 109/940 [00:05<00:37, 22.16it/s][A
+
+Iteration:  12%|█▏        | 112/940 [00:05<00:37, 22.17it/s][A
+
+Iteration:  12%|█▏        | 115/940 [00:05<00:37, 22.16it/s][A
+
+Iteration:  13%|█▎        | 118/940 [00:05<00:37, 22.15it/s][A
+
+Iteration:  13%|█▎        | 121/940 [00:05<00:36, 22.16it/s][A
+
+Iteration:  13%|█▎        | 124/940 [00:05<00:36, 22.13it/s][A
+
+Iteration:  14%|█▎        | 127/940 [00:05<00:36, 22.13it/s][A
+
+Iteration:  14%|█▍        | 130/940 [00:05<00:36, 22.13it/s][A
+
+Iteration:  14%|█▍        | 133/940 [00:06<00:36, 22.15it/s][A
+
+Iteration:  14%|█▍        | 136/940 [00:06<00:36, 22.16it/s][A
+
+Iteration:  15%|█▍        | 139/940 [00:06<00:36, 22.16it/s][A
+
+Iteration:  15%|█▌        | 142/940 [00:06<00:36, 22.14it/s][A
+
+Iteration:  15%|█▌        | 145/940 [00:06<00:35, 22.14it/s][A
+
+Iteration:  16%|█▌        | 148/940 [00:06<00:35, 22.13it/s][A
+
+Iteration:  16%|█▌        | 151/940 [00:06<00:35, 22.13it/s][A
+
+Iteration:  16%|█▋        | 154/940 [00:07<00:35, 22.13it/s][A
+
+Iteration:  17%|█▋        | 157/940 [00:07<00:35, 22.15it/s][A
+
+Iteration:  17%|█▋        | 160/940 [00:07<00:35, 22.14it/s][A
+
+Iteration:  17%|█▋        | 163/940 [00:07<00:35, 22.14it/s][A
+
+Iteration:  18%|█▊        | 166/940 [00:07<00:35, 22.10it/s][A
+
+Iteration:  18%|█▊        | 169/940 [00:07<00:34, 22.12it/s][A
+
+Iteration:  18%|█▊        | 172/940 [00:07<00:34, 22.09it/s][A
+
+Iteration:  19%|█▊        | 175/940 [00:07<00:34, 22.09it/s][A
+
+Iteration:  19%|█▉        | 178/940 [00:08<00:34, 22.11it/s][A
+
+Iteration:  19%|█▉        | 181/940 [00:08<00:34, 22.12it/s][A
+
+Iteration:  20%|█▉        | 184/940 [00:08<00:34, 22.14it/s][A
+
+Iteration:  20%|█▉        | 187/940 [00:08<00:34, 22.14it/s][A
+
+Iteration:  20%|██        | 190/940 [00:08<00:33, 22.13it/s][A
+
+Iteration:  21%|██        | 193/940 [00:08<00:33, 22.12it/s][A
+
+Iteration:  21%|██        | 196/940 [00:08<00:33, 22.13it/s][A
+
+Iteration:  21%|██        | 199/940 [00:09<00:33, 22.10it/s][A2026-12-15 19:50:44,513 [MainThread  ] [INFO ]  Epoch 4 | step 200/940 | loss=0.0011 | 21.90 it/s
+
+
+Iteration:  21%|██▏       | 202/940 [00:09<00:33, 21.98it/s][A
+
+Iteration:  22%|██▏       | 205/940 [00:09<00:33, 22.00it/s][A
+
+Iteration:  22%|██▏       | 208/940 [00:09<00:33, 22.07it/s][A
+
+Iteration:  22%|██▏       | 211/940 [00:09<00:32, 22.09it/s][A
+
+Iteration:  23%|██▎       | 214/940 [00:09<00:32, 22.11it/s][A
+
+Iteration:  23%|██▎       | 217/940 [00:09<00:32, 22.09it/s][A
+
+Iteration:  23%|██▎       | 220/940 [00:10<00:32, 22.10it/s][A
+
+Iteration:  24%|██▎       | 223/940 [00:10<00:32, 22.08it/s][A
+
+Iteration:  24%|██▍       | 226/940 [00:10<00:32, 22.07it/s][A
+
+Iteration:  24%|██▍       | 229/940 [00:10<00:32, 22.10it/s][A
+
+Iteration:  25%|██▍       | 232/940 [00:10<00:32, 22.11it/s][A
+
+Iteration:  25%|██▌       | 235/940 [00:10<00:31, 22.12it/s][A
+
+Iteration:  25%|██▌       | 238/940 [00:10<00:31, 22.12it/s][A
+
+Iteration:  26%|██▌       | 241/940 [00:10<00:31, 22.09it/s][A
+
+Iteration:  26%|██▌       | 244/940 [00:11<00:31, 22.10it/s][A
+
+Iteration:  26%|██▋       | 247/940 [00:11<00:31, 22.06it/s][A
+
+Iteration:  27%|██▋       | 250/940 [00:11<00:31, 22.07it/s][A
+
+Iteration:  27%|██▋       | 253/940 [00:11<00:31, 22.08it/s][A
+
+Iteration:  27%|██▋       | 256/940 [00:11<00:30, 22.10it/s][A
+
+Iteration:  28%|██▊       | 259/940 [00:11<00:30, 22.11it/s][A
+
+Iteration:  28%|██▊       | 262/940 [00:11<00:30, 22.12it/s][A
+
+Iteration:  28%|██▊       | 265/940 [00:12<00:30, 22.09it/s][A
+
+Iteration:  29%|██▊       | 268/940 [00:12<00:30, 22.09it/s][A
+
+Iteration:  29%|██▉       | 271/940 [00:12<00:30, 22.06it/s][A
+
+Iteration:  29%|██▉       | 274/940 [00:12<00:30, 22.07it/s][A
+
+Iteration:  29%|██▉       | 277/940 [00:12<00:30, 22.08it/s][A
+
+Iteration:  30%|██▉       | 280/940 [00:12<00:29, 22.09it/s][A
+
+Iteration:  30%|███       | 283/940 [00:12<00:29, 22.11it/s][A
+
+Iteration:  30%|███       | 286/940 [00:13<00:29, 22.09it/s][A
+
+Iteration:  31%|███       | 289/940 [00:13<00:29, 22.10it/s][A
+
+Iteration:  31%|███       | 292/940 [00:13<00:29, 22.11it/s][A
+
+Iteration:  31%|███▏      | 295/940 [00:13<00:29, 22.07it/s][A
+
+Iteration:  32%|███▏      | 298/940 [00:13<00:29, 22.09it/s][A2026-12-15 19:50:49,041 [MainThread  ] [INFO ]  Epoch 4 | step 300/940 | loss=0.0001 | 21.96 it/s
+
+
+Iteration:  32%|███▏      | 301/940 [00:13<00:29, 21.97it/s][A
+
+Iteration:  32%|███▏      | 304/940 [00:13<00:28, 22.00it/s][A
+
+Iteration:  33%|███▎      | 307/940 [00:13<00:28, 22.03it/s][A
+
+Iteration:  33%|███▎      | 310/940 [00:14<00:28, 22.05it/s][A
+
+Iteration:  33%|███▎      | 313/940 [00:14<00:28, 22.05it/s][A
+
+Iteration:  34%|███▎      | 316/940 [00:14<00:28, 22.07it/s][A
+
+Iteration:  34%|███▍      | 319/940 [00:14<00:28, 22.05it/s][A
+
+Iteration:  34%|███▍      | 322/940 [00:14<00:28, 22.05it/s][A
+
+Iteration:  35%|███▍      | 325/940 [00:14<00:27, 22.06it/s][A
+
+Iteration:  35%|███▍      | 328/940 [00:14<00:27, 22.08it/s][A
+
+Iteration:  35%|███▌      | 331/940 [00:15<00:27, 22.09it/s][A
+
+Iteration:  36%|███▌      | 334/940 [00:15<00:27, 22.09it/s][A
+
+Iteration:  36%|███▌      | 337/940 [00:15<00:27, 22.08it/s][A
+
+Iteration:  36%|███▌      | 340/940 [00:15<00:27, 22.08it/s][A
+
+Iteration:  36%|███▋      | 343/940 [00:15<00:27, 22.07it/s][A
+
+Iteration:  37%|███▋      | 346/940 [00:15<00:26, 22.06it/s][A
+
+Iteration:  37%|███▋      | 349/940 [00:15<00:26, 22.09it/s][A
+
+Iteration:  37%|███▋      | 352/940 [00:16<00:26, 22.11it/s][A
+
+Iteration:  38%|███▊      | 355/940 [00:16<00:26, 22.12it/s][A
+
+Iteration:  38%|███▊      | 358/940 [00:16<00:26, 22.12it/s][A
+
+Iteration:  38%|███▊      | 361/940 [00:16<00:26, 22.09it/s][A
+
+Iteration:  39%|███▊      | 364/940 [00:16<00:26, 22.10it/s][A
+
+Iteration:  39%|███▉      | 367/940 [00:16<00:25, 22.08it/s][A
+
+Iteration:  39%|███▉      | 370/940 [00:16<00:25, 22.08it/s][A
+
+Iteration:  40%|███▉      | 373/940 [00:16<00:25, 22.09it/s][A
+
+Iteration:  40%|████      | 376/940 [00:17<00:25, 22.10it/s][A
+
+Iteration:  40%|████      | 379/940 [00:17<00:25, 22.11it/s][A
+
+Iteration:  41%|████      | 382/940 [00:17<00:25, 22.11it/s][A
+
+Iteration:  41%|████      | 385/940 [00:17<00:25, 22.08it/s][A
+
+Iteration:  41%|████▏     | 388/940 [00:17<00:24, 22.09it/s][A
+
+Iteration:  42%|████▏     | 391/940 [00:17<00:24, 22.08it/s][A
+
+Iteration:  42%|████▏     | 394/940 [00:17<00:24, 22.07it/s][A
+
+Iteration:  42%|████▏     | 397/940 [00:18<00:24, 22.09it/s][A2026-12-15 19:50:53,571 [MainThread  ] [INFO ]  Epoch 4 | step 400/940 | loss=0.0000 | 21.99 it/s
+
+
+Iteration:  43%|████▎     | 400/940 [00:18<00:24, 21.64it/s][A
+
+Iteration:  43%|████▎     | 403/940 [00:18<00:24, 22.14it/s][A
+
+Iteration:  43%|████▎     | 406/940 [00:18<00:24, 22.12it/s][A
+
+Iteration:  44%|████▎     | 409/940 [00:18<00:23, 22.13it/s][A
+
+Iteration:  44%|████▍     | 412/940 [00:18<00:23, 22.13it/s][A
+
+Iteration:  44%|████▍     | 415/940 [00:18<00:23, 22.13it/s][A
+
+Iteration:  44%|████▍     | 418/940 [00:18<00:23, 22.13it/s][A
+
+Iteration:  45%|████▍     | 421/940 [00:19<00:23, 22.13it/s][A
+
+Iteration:  45%|████▌     | 424/940 [00:19<00:23, 22.12it/s][A
+
+Iteration:  45%|████▌     | 427/940 [00:19<00:23, 22.09it/s][A
+
+Iteration:  46%|████▌     | 430/940 [00:19<00:23, 22.06it/s][A
+
+Iteration:  46%|████▌     | 433/940 [00:19<00:22, 22.05it/s][A
+
+Iteration:  46%|████▋     | 436/940 [00:19<00:22, 22.06it/s][A
+
+Iteration:  47%|████▋     | 439/940 [00:19<00:22, 22.07it/s][A
+
+Iteration:  47%|████▋     | 442/940 [00:20<00:22, 22.08it/s][A
+
+Iteration:  47%|████▋     | 445/940 [00:20<00:22, 22.08it/s][A
+
+Iteration:  48%|████▊     | 448/940 [00:20<00:22, 22.09it/s][A
+
+Iteration:  48%|████▊     | 451/940 [00:20<00:22, 22.07it/s][A
+
+Iteration:  48%|████▊     | 454/940 [00:20<00:22, 22.07it/s][A
+
+Iteration:  49%|████▊     | 457/940 [00:20<00:21, 22.04it/s][A
+
+Iteration:  49%|████▉     | 460/940 [00:20<00:21, 22.06it/s][A
+
+Iteration:  49%|████▉     | 463/940 [00:21<00:21, 22.07it/s][A
+
+Iteration:  50%|████▉     | 466/940 [00:21<00:21, 22.07it/s][A
+
+Iteration:  50%|████▉     | 469/940 [00:21<00:21, 22.10it/s][A
+
+Iteration:  50%|█████     | 472/940 [00:21<00:21, 22.10it/s][A
+
+Iteration:  51%|█████     | 475/940 [00:21<00:21, 22.07it/s][A
+
+Iteration:  51%|█████     | 478/940 [00:21<00:20, 22.07it/s][A
+
+Iteration:  51%|█████     | 481/940 [00:21<00:20, 22.06it/s][A
+
+Iteration:  51%|█████▏    | 484/940 [00:21<00:20, 22.06it/s][A
+
+Iteration:  52%|█████▏    | 487/940 [00:22<00:20, 22.08it/s][A
+
+Iteration:  52%|█████▏    | 490/940 [00:22<00:20, 22.09it/s][A
+
+Iteration:  52%|█████▏    | 493/940 [00:22<00:20, 22.10it/s][A
+
+Iteration:  53%|█████▎    | 496/940 [00:22<00:20, 22.09it/s][A
+
+Iteration:  53%|█████▎    | 499/940 [00:22<00:19, 22.09it/s][A2026-12-15 19:50:58,101 [MainThread  ] [INFO ]  Epoch 4 | step 500/940 | loss=0.0000 | 22.01 it/s
+
+
+Iteration:  53%|█████▎    | 502/940 [00:22<00:19, 21.97it/s][A
+
+Iteration:  54%|█████▎    | 505/940 [00:22<00:19, 21.98it/s][A
+
+Iteration:  54%|█████▍    | 508/940 [00:23<00:19, 22.02it/s][A
+
+Iteration:  54%|█████▍    | 511/940 [00:23<00:19, 22.06it/s][A
+
+Iteration:  55%|█████▍    | 514/940 [00:23<00:19, 22.08it/s][A
+
+Iteration:  55%|█████▌    | 517/940 [00:23<00:19, 22.10it/s][A
+
+Iteration:  55%|█████▌    | 520/940 [00:23<00:19, 22.08it/s][A
+
+Iteration:  56%|█████▌    | 523/940 [00:23<00:18, 22.09it/s][A
+
+Iteration:  56%|█████▌    | 526/940 [00:23<00:18, 22.06it/s][A
+
+Iteration:  56%|█████▋    | 529/940 [00:24<00:18, 22.06it/s][A
+
+Iteration:  57%|█████▋    | 532/940 [00:24<00:18, 22.07it/s][A
+
+Iteration:  57%|█████▋    | 535/940 [00:24<00:18, 22.08it/s][A
+
+Iteration:  57%|█████▋    | 538/940 [00:24<00:18, 22.10it/s][A
+
+Iteration:  58%|█████▊    | 541/940 [00:24<00:18, 22.10it/s][A
+
+Iteration:  58%|█████▊    | 544/940 [00:24<00:17, 22.08it/s][A
+
+Iteration:  58%|█████▊    | 547/940 [00:24<00:17, 22.09it/s][A
+
+Iteration:  59%|█████▊    | 550/940 [00:24<00:17, 22.07it/s][A
+
+Iteration:  59%|█████▉    | 553/940 [00:25<00:17, 22.07it/s][A
+
+Iteration:  59%|█████▉    | 556/940 [00:25<00:17, 22.07it/s][A
+
+Iteration:  59%|█████▉    | 559/940 [00:25<00:17, 22.09it/s][A
+
+Iteration:  60%|█████▉    | 562/940 [00:25<00:17, 22.10it/s][A
+
+Iteration:  60%|██████    | 565/940 [00:25<00:16, 22.11it/s][A
+
+Iteration:  60%|██████    | 568/940 [00:25<00:16, 22.09it/s][A
+
+Iteration:  61%|██████    | 571/940 [00:25<00:16, 22.10it/s][A
+
+Iteration:  61%|██████    | 574/940 [00:26<00:16, 22.07it/s][A
+
+Iteration:  61%|██████▏   | 577/940 [00:26<00:16, 22.06it/s][A
+
+Iteration:  62%|██████▏   | 580/940 [00:26<00:16, 22.06it/s][A
+
+Iteration:  62%|██████▏   | 583/940 [00:26<00:16, 22.09it/s][A
+
+Iteration:  62%|██████▏   | 586/940 [00:26<00:16, 22.08it/s][A
+
+Iteration:  63%|██████▎   | 589/940 [00:26<00:15, 22.11it/s][A
+
+Iteration:  63%|██████▎   | 592/940 [00:26<00:15, 22.08it/s][A
+
+Iteration:  63%|██████▎   | 595/940 [00:27<00:15, 22.09it/s][A
+
+Iteration:  64%|██████▎   | 598/940 [00:27<00:15, 22.08it/s][A2026-12-15 19:51:02,632 [MainThread  ] [INFO ]  Epoch 4 | step 600/940 | loss=0.0001 | 22.02 it/s
+
+
+Iteration:  64%|██████▍   | 601/940 [00:27<00:15, 21.96it/s][A
+
+Iteration:  64%|██████▍   | 604/940 [00:27<00:15, 22.00it/s][A
+
+Iteration:  65%|██████▍   | 607/940 [00:27<00:15, 22.04it/s][A
+
+Iteration:  65%|██████▍   | 610/940 [00:27<00:14, 22.07it/s][A
+
+Iteration:  65%|██████▌   | 613/940 [00:27<00:14, 22.09it/s][A
+
+Iteration:  66%|██████▌   | 616/940 [00:27<00:14, 22.07it/s][A
+
+Iteration:  66%|██████▌   | 619/940 [00:28<00:14, 22.08it/s][A
+
+Iteration:  66%|██████▌   | 622/940 [00:28<00:14, 22.07it/s][A
+
+Iteration:  66%|██████▋   | 625/940 [00:28<00:14, 22.07it/s][A
+
+Iteration:  67%|██████▋   | 628/940 [00:28<00:14, 22.10it/s][A
+
+Iteration:  67%|██████▋   | 631/940 [00:28<00:13, 22.09it/s][A
+
+Iteration:  67%|██████▋   | 634/940 [00:28<00:13, 22.10it/s][A
+
+Iteration:  68%|██████▊   | 637/940 [00:28<00:13, 22.11it/s][A
+
+Iteration:  68%|██████▊   | 640/940 [00:29<00:13, 22.12it/s][A
+
+Iteration:  68%|██████▊   | 643/940 [00:29<00:13, 22.10it/s][A
+
+Iteration:  69%|██████▊   | 646/940 [00:29<00:13, 22.08it/s][A
+
+Iteration:  69%|██████▉   | 649/940 [00:29<00:13, 22.09it/s][A
+
+Iteration:  69%|██████▉   | 652/940 [00:29<00:13, 22.06it/s][A
+
+Iteration:  70%|██████▉   | 655/940 [00:29<00:12, 22.06it/s][A
+
+Iteration:  70%|███████   | 658/940 [00:29<00:12, 22.08it/s][A
+
+Iteration:  70%|███████   | 661/940 [00:30<00:12, 22.10it/s][A
+
+Iteration:  71%|███████   | 664/940 [00:30<00:12, 22.11it/s][A
+
+Iteration:  71%|███████   | 667/940 [00:30<00:12, 22.11it/s][A
+
+Iteration:  71%|███████▏  | 670/940 [00:30<00:12, 22.09it/s][A
+
+Iteration:  72%|███████▏  | 673/940 [00:30<00:12, 22.08it/s][A
+
+Iteration:  72%|███████▏  | 676/940 [00:30<00:11, 22.06it/s][A
+
+Iteration:  72%|███████▏  | 679/940 [00:30<00:11, 22.08it/s][A
+
+Iteration:  73%|███████▎  | 682/940 [00:30<00:11, 22.09it/s][A
+
+Iteration:  73%|███████▎  | 685/940 [00:31<00:11, 22.10it/s][A
+
+Iteration:  73%|███████▎  | 688/940 [00:31<00:11, 22.12it/s][A
+
+Iteration:  74%|███████▎  | 691/940 [00:31<00:11, 22.10it/s][A
+
+Iteration:  74%|███████▍  | 694/940 [00:31<00:11, 22.09it/s][A
+
+Iteration:  74%|███████▍  | 697/940 [00:31<00:11, 22.08it/s][A2026-12-15 19:51:07,161 [MainThread  ] [INFO ]  Epoch 4 | step 700/940 | loss=0.0001 | 22.03 it/s
+
+
+Iteration:  74%|███████▍  | 700/940 [00:31<00:11, 21.61it/s][A
+
+Iteration:  75%|███████▍  | 703/940 [00:31<00:10, 22.10it/s][A
+
+Iteration:  75%|███████▌  | 706/940 [00:32<00:10, 22.09it/s][A
+
+Iteration:  75%|███████▌  | 709/940 [00:32<00:10, 22.12it/s][A
+
+Iteration:  76%|███████▌  | 712/940 [00:32<00:10, 22.12it/s][A
+
+Iteration:  76%|███████▌  | 715/940 [00:32<00:10, 22.10it/s][A
+
+Iteration:  76%|███████▋  | 718/940 [00:32<00:10, 22.11it/s][A
+
+Iteration:  77%|███████▋  | 721/940 [00:32<00:09, 22.09it/s][A
+
+Iteration:  77%|███████▋  | 724/940 [00:32<00:09, 22.09it/s][A
+
+Iteration:  77%|███████▋  | 727/940 [00:32<00:09, 22.08it/s][A
+
+Iteration:  78%|███████▊  | 730/940 [00:33<00:09, 22.10it/s][A
+
+Iteration:  78%|███████▊  | 733/940 [00:33<00:09, 22.11it/s][A
+
+Iteration:  78%|███████▊  | 736/940 [00:33<00:09, 22.12it/s][A
+
+Iteration:  79%|███████▊  | 739/940 [00:33<00:09, 22.10it/s][A
+
+Iteration:  79%|███████▉  | 742/940 [00:33<00:08, 22.09it/s][A
+
+Iteration:  79%|███████▉  | 745/940 [00:33<00:08, 22.07it/s][A
+
+Iteration:  80%|███████▉  | 748/940 [00:33<00:08, 22.07it/s][A
+
+Iteration:  80%|███████▉  | 751/940 [00:34<00:08, 22.08it/s][A
+
+Iteration:  80%|████████  | 754/940 [00:34<00:08, 22.09it/s][A
+
+Iteration:  81%|████████  | 757/940 [00:34<00:08, 22.10it/s][A
+
+Iteration:  81%|████████  | 760/940 [00:34<00:08, 22.11it/s][A
+
+Iteration:  81%|████████  | 763/940 [00:34<00:08, 22.10it/s][A
+
+Iteration:  81%|████████▏ | 766/940 [00:34<00:07, 22.08it/s][A
+
+Iteration:  82%|████████▏ | 769/940 [00:34<00:07, 22.09it/s][A
+
+Iteration:  82%|████████▏ | 772/940 [00:35<00:07, 22.07it/s][A
+
+Iteration:  82%|████████▏ | 775/940 [00:35<00:07, 22.07it/s][A
+
+Iteration:  83%|████████▎ | 778/940 [00:35<00:07, 22.10it/s][A
+
+Iteration:  83%|████████▎ | 781/940 [00:35<00:07, 22.11it/s][A
+
+Iteration:  83%|████████▎ | 784/940 [00:35<00:07, 22.12it/s][A
+
+Iteration:  84%|████████▎ | 787/940 [00:35<00:06, 22.10it/s][A
+
+Iteration:  84%|████████▍ | 790/940 [00:35<00:06, 22.10it/s][A
+
+Iteration:  84%|████████▍ | 793/940 [00:35<00:06, 22.08it/s][A
+
+Iteration:  85%|████████▍ | 796/940 [00:36<00:06, 22.08it/s][A
+
+Iteration:  85%|████████▌ | 799/940 [00:36<00:06, 22.08it/s][A2026-12-15 19:51:11,689 [MainThread  ] [INFO ]  Epoch 4 | step 800/940 | loss=0.0004 | 22.03 it/s
+
+
+Iteration:  85%|████████▌ | 802/940 [00:36<00:06, 21.99it/s][A
+
+Iteration:  86%|████████▌ | 805/940 [00:36<00:06, 22.03it/s][A
+
+Iteration:  86%|████████▌ | 808/940 [00:36<00:05, 22.06it/s][A
+
+Iteration:  86%|████████▋ | 811/940 [00:36<00:05, 22.06it/s][A
+
+Iteration:  87%|████████▋ | 814/940 [00:36<00:05, 22.07it/s][A
+
+Iteration:  87%|████████▋ | 817/940 [00:37<00:05, 22.07it/s][A
+
+Iteration:  87%|████████▋ | 820/940 [00:37<00:05, 22.07it/s][A
+
+Iteration:  88%|████████▊ | 823/940 [00:37<00:05, 22.08it/s][A
+
+Iteration:  88%|████████▊ | 826/940 [00:37<00:05, 22.08it/s][A
+
+Iteration:  88%|████████▊ | 829/940 [00:37<00:05, 22.12it/s][A
+
+Iteration:  89%|████████▊ | 832/940 [00:37<00:04, 22.11it/s][A
+
+Iteration:  89%|████████▉ | 835/940 [00:37<00:04, 22.09it/s][A
+
+Iteration:  89%|████████▉ | 838/940 [00:38<00:04, 22.09it/s][A
+
+Iteration:  89%|████████▉ | 841/940 [00:38<00:04, 22.07it/s][A
+
+Iteration:  90%|████████▉ | 844/940 [00:38<00:04, 22.07it/s][A
+
+Iteration:  90%|█████████ | 847/940 [00:38<00:04, 22.09it/s][A
+
+Iteration:  90%|█████████ | 850/940 [00:38<00:04, 22.09it/s][A
+
+Iteration:  91%|█████████ | 853/940 [00:38<00:03, 22.10it/s][A
+
+Iteration:  91%|█████████ | 856/940 [00:38<00:03, 22.11it/s][A
+
+Iteration:  91%|█████████▏| 859/940 [00:38<00:03, 22.12it/s][A
+
+Iteration:  92%|█████████▏| 862/940 [00:39<00:03, 22.12it/s][A
+
+Iteration:  92%|█████████▏| 865/940 [00:39<00:03, 22.11it/s][A
+
+Iteration:  92%|█████████▏| 868/940 [00:39<00:03, 22.10it/s][A
+
+Iteration:  93%|█████████▎| 871/940 [00:39<00:03, 22.10it/s][A
+
+Iteration:  93%|█████████▎| 874/940 [00:39<00:02, 22.08it/s][A
+
+Iteration:  93%|█████████▎| 877/940 [00:39<00:02, 22.07it/s][A
+
+Iteration:  94%|█████████▎| 880/940 [00:39<00:02, 22.08it/s][A
+
+Iteration:  94%|█████████▍| 883/940 [00:40<00:02, 22.10it/s][A
+
+Iteration:  94%|█████████▍| 886/940 [00:40<00:02, 22.10it/s][A
+
+Iteration:  95%|█████████▍| 889/940 [00:40<00:02, 22.12it/s][A
+
+Iteration:  95%|█████████▍| 892/940 [00:40<00:02, 22.10it/s][A
+
+Iteration:  95%|█████████▌| 895/940 [00:40<00:02, 22.09it/s][A
+
+Iteration:  96%|█████████▌| 898/940 [00:40<00:01, 22.08it/s][A2026-12-15 19:51:16,217 [MainThread  ] [INFO ]  Epoch 4 | step 900/940 | loss=0.0013 | 22.04 it/s
+
+
+Iteration:  96%|█████████▌| 901/940 [00:40<00:01, 21.98it/s][A
+
+Iteration:  96%|█████████▌| 904/940 [00:41<00:01, 22.02it/s][A
+
+Iteration:  96%|█████████▋| 907/940 [00:41<00:01, 22.05it/s][A
+
+Iteration:  97%|█████████▋| 910/940 [00:41<00:01, 22.07it/s][A
+
+Iteration:  97%|█████████▋| 913/940 [00:41<00:01, 22.09it/s][A
+
+Iteration:  97%|█████████▋| 916/940 [00:41<00:01, 22.08it/s][A
+
+Iteration:  98%|█████████▊| 919/940 [00:41<00:00, 22.08it/s][A
+
+Iteration:  98%|█████████▊| 922/940 [00:41<00:00, 22.07it/s][A
+
+Iteration:  98%|█████████▊| 925/940 [00:41<00:00, 22.07it/s][A
+
+Iteration:  99%|█████████▊| 928/940 [00:42<00:00, 22.08it/s][A
+
+Iteration:  99%|█████████▉| 931/940 [00:42<00:00, 22.09it/s][A
+
+Iteration:  99%|█████████▉| 934/940 [00:42<00:00, 22.10it/s][A
+
+Iteration: 100%|█████████▉| 937/940 [00:42<00:00, 22.10it/s][A2026-12-15 19:51:18,025 [MainThread  ] [INFO ]  Epoch 4 | step 940/940 | loss=0.0015 | 22.04 it/s
+2026-12-15 19:51:18,155 [MainThread  ] [INFO ]  maxL: 226
+2026-12-15 19:51:18,155 [MainThread  ] [INFO ]  maxR: 84
+2026-12-15 19:51:18,156 [MainThread  ] [INFO ]  ***** Running evaluation  *****
+2026-12-15 19:51:18,156 [MainThread  ] [INFO ]    Num examples = 1078
+2026-12-15 19:51:18,156 [MainThread  ] [INFO ]    Batch size = 32
+
+
+
+Evaluating:   0%|          | 0/34 [00:00<?, ?it/s][A[A
+
+
+Evaluating:   3%|▎         | 1/34 [00:00<00:04,  7.84it/s][A[A
+
+
+Evaluating:  12%|█▏        | 4/34 [00:00<00:01, 16.58it/s][A[A
+
+
+Evaluating:  21%|██        | 7/34 [00:00<00:01, 19.42it/s][A[A
+
+
+Evaluating:  29%|██▉       | 10/34 [00:00<00:01, 20.68it/s][A[A
+
+
+Evaluating:  38%|███▊      | 13/34 [00:00<00:00, 21.28it/s][A[A
+
+
+Evaluating:  47%|████▋     | 16/34 [00:00<00:00, 21.72it/s][A[A
+
+
+Evaluating:  56%|█████▌    | 19/34 [00:00<00:00, 21.76it/s][A[A
+
+
+Evaluating:  65%|██████▍   | 22/34 [00:01<00:00, 21.94it/s][A[A
+
+
+Evaluating:  74%|███████▎  | 25/34 [00:01<00:00, 22.10it/s][A[A
+
+
+Evaluating:  82%|████████▏ | 28/34 [00:01<00:00, 22.31it/s][A[A
+
+
+Evaluating:  91%|█████████ | 31/34 [00:01<00:00, 22.38it/s][A[A
+
+
+Evaluating: 100%|██████████| 34/34 [00:01<00:00, 23.15it/s][A[A
+Evaluating: 100%|██████████| 34/34 [00:01<00:00, 21.10it/s]
+2026-12-15 19:51:19,779 [MainThread  ] [INFO ]    Evaluation done in total 1.622967 secs (664.215683 example per second)
+2026-12-15 19:51:19,779 [MainThread  ] [INFO ]  Result: {'f1': '0.5865', 'precision': '0.4184', 'recall': '0.9803', 'f1_overlap': '0.2838', 'p_overlap': '0.1658', 'r_overlap': '0.9827'}
+
+
+Iteration: 100%|██████████| 940/940 [00:44<00:00,  4.51it/s][A
+Iteration: 100%|██████████| 940/940 [00:44<00:00, 21.16it/s]
+2026-12-15 19:51:19,811 [MainThread  ] [INFO ]  >>> lr of epoch4: 0.0000e+00
+2026-12-15 19:51:19,811 [MainThread  ] [INFO ]  >>> Average loss of epoch4: 0.0009
+
+Epoch: 100%|██████████| 5/5 [03:43<00:00, 44.70s/it]
+Epoch: 100%|██████████| 5/5 [03:43<00:00, 44.74s/it]
+2026-12-15 19:51:19,840 [MainThread  ] [INFO ]   global_step = 4700, average loss = 0.011834513245855252
+2026-12-15 19:51:19,968 [MainThread  ] [INFO ]  maxL: 226
+2026-12-15 19:51:19,968 [MainThread  ] [INFO ]  maxR: 84
+2026-12-15 19:51:19,968 [MainThread  ] [INFO ]  ***** Running evaluation  *****
+2026-12-15 19:51:19,968 [MainThread  ] [INFO ]    Num examples = 1078
+2026-12-15 19:51:19,968 [MainThread  ] [INFO ]    Batch size = 32
+
+Evaluating:   0%|          | 0/34 [00:00<?, ?it/s]
+Evaluating:   3%|▎         | 1/34 [00:00<00:04,  7.21it/s]
+Evaluating:  12%|█▏        | 4/34 [00:00<00:01, 15.57it/s]
+Evaluating:  21%|██        | 7/34 [00:00<00:01, 18.79it/s]
+Evaluating:  29%|██▉       | 10/34 [00:00<00:01, 20.19it/s]
+Evaluating:  38%|███▊      | 13/34 [00:00<00:00, 21.16it/s]
+Evaluating:  47%|████▋     | 16/34 [00:00<00:00, 21.74it/s]
+Evaluating:  56%|█████▌    | 19/34 [00:00<00:00, 21.90it/s]
+Evaluating:  65%|██████▍   | 22/34 [00:01<00:00, 22.16it/s]
+Evaluating:  74%|███████▎  | 25/34 [00:01<00:00, 22.35it/s]
+Evaluating:  82%|████████▏ | 28/34 [00:01<00:00, 22.51it/s]
+Evaluating:  91%|█████████ | 31/34 [00:01<00:00, 22.59it/s]
+Evaluating: 100%|██████████| 34/34 [00:01<00:00, 23.30it/s]
+Evaluating: 100%|██████████| 34/34 [00:01<00:00, 21.06it/s]
+2026-12-15 19:51:21,595 [MainThread  ] [INFO ]    Evaluation done in total 1.626350 secs (662.833999 example per second)
+2026-12-15 19:51:21,595 [MainThread  ] [INFO ]  Result: {'f1': '0.5865', 'precision': '0.4184', 'recall': '0.9803', 'f1_overlap': '0.2838', 'p_overlap': '0.1658', 'r_overlap': '0.9827'}
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797364283.959306    1673 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797364285.011357    1673 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797364285.011603    1673 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Experiment dir : /tmp/hgere_runs/pruner/scierc/seed_45
+2026-12-15 19:51:25,958 [MainThread  ] [INFO ]  
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-15 19:51:25,958 [MainThread  ] [WARNI]  Process rank: -1, device: cuda, n_gpu: 1, distributed training: False, 16-bits training: True
+2026-12-15 19:51:25,962 [MainThread  ] [INFO ]  loading configuration file pretrained_models/scibert_scivocab_uncased/config.json
+2026-12-15 19:51:25,962 [MainThread  ] [INFO ]  Model config BertConfig {
+  "architectures": null,
+  "attention_probs_dropout_prob": 0.1,
+  "bos_token_id": null,
+  "do_sample": false,
+  "eos_token_ids": null,
+  "finetuning_task": null,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "id2label": {
+    "0": "LABEL_0",
+    "1": "LABEL_1"
+  },
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "is_decoder": false,
+  "label2id": {
+    "LABEL_0": 0,
+    "LABEL_1": 1
+  },
+  "layer_norm_eps": 1e-12,
+  "length_penalty": 1.0,
+  "max_length": 20,
+  "max_position_embeddings": 512,
+  "model_type": "bert",
+  "num_attention_heads": 12,
+  "num_beams": 1,
+  "num_hidden_layers": 12,
+  "num_labels": 7,
+  "num_return_sequences": 1,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "output_past": true,
+  "pad_token_id": 0,
+  "pruned_heads": {},
+  "repetition_penalty": 1.0,
+  "temperature": 1.0,
+  "top_k": 50,
+  "top_p": 1.0,
+  "torchscript": false,
+  "type_vocab_size": 2,
+  "use_bfloat16": false,
+  "vocab_size": 31090
+}
+
+2026-12-15 19:51:25,962 [MainThread  ] [INFO ]  Model name 'pretrained_models/scibert_scivocab_uncased' not found in model shortcut name list (bert-base-uncased, bert-large-uncased, bert-base-cased, bert-large-cased, bert-base-multilingual-uncased, bert-base-multilingual-cased, bert-base-chinese, bert-base-german-cased, bert-large-uncased-whole-word-masking, bert-large-cased-whole-word-masking, bert-large-uncased-whole-word-masking-finetuned-squad, bert-large-cased-whole-word-masking-finetuned-squad, bert-base-cased-finetuned-mrpc, bert-base-german-dbmdz-cased, bert-base-german-dbmdz-uncased, bert-base-finnish-cased-v1, bert-base-finnish-uncased-v1, bert-base-dutch-cased). Assuming 'pretrained_models/scibert_scivocab_uncased' is a path, a model identifier, or url to a directory containing tokenizer files.
+2026-12-15 19:51:25,968 [MainThread  ] [INFO ]  Didn't find file pretrained_models/scibert_scivocab_uncased/added_tokens.json. We won't load it.
+2026-12-15 19:51:25,968 [MainThread  ] [INFO ]  Didn't find file pretrained_models/scibert_scivocab_uncased/special_tokens_map.json. We won't load it.
+2026-12-15 19:51:25,968 [MainThread  ] [INFO ]  Didn't find file pretrained_models/scibert_scivocab_uncased/tokenizer_config.json. We won't load it.
+2026-12-15 19:51:25,969 [MainThread  ] [INFO ]  loading file pretrained_models/scibert_scivocab_uncased/vocab.txt
+2026-12-15 19:51:25,969 [MainThread  ] [INFO ]  loading file None
+2026-12-15 19:51:25,969 [MainThread  ] [INFO ]  loading file None
+2026-12-15 19:51:25,969 [MainThread  ] [INFO ]  loading file None
+2026-12-15 19:51:26,220 [MainThread  ] [INFO ]  loading weights file pretrained_models/scibert_scivocab_uncased/pytorch_model.bin
+2026-12-15 19:51:27,677 [MainThread  ] [INFO ]  Weights of BertForSpanMarkerNerPruner not initialized from pretrained model: ['span_encoder.weight', 'span_encoder.bias', 'span_encoder.proj11.weight', 'span_encoder.proj11.bias', 'span_encoder.proj12.weight', 'span_encoder.proj12.bias', 'span_encoder.proj21.weight', 'span_encoder.proj21.bias', 'span_encoder.proj22.weight', 'span_encoder.proj22.bias', 'span_encoder.proj1.weight', 'span_encoder.proj1.bias', 'span_encoder.proj2.weight', 'span_encoder.proj2.bias', 'extra_encoder.proj.0.weight', 'extra_encoder.proj.0.bias', 'extra_encoder.attention_params.weight', 'extra_encoder.attention_params.bias', 'extra_encoder.output_proj.weight', 'extra_encoder.output_proj.bias', 'ner_classifier.weight', 'ner_classifier.bias']
+2026-12-15 19:51:27,677 [MainThread  ] [INFO ]  Weights from pretrained model not used in BertForSpanMarkerNerPruner: ['cls.predictions.bias', 'cls.predictions.transform.dense.weight', 'cls.predictions.transform.dense.bias', 'cls.predictions.transform.LayerNorm.weight', 'cls.predictions.transform.LayerNorm.bias', 'cls.predictions.decoder.weight', 'cls.predictions.decoder.bias', 'cls.seq_relationship.weight', 'cls.seq_relationship.bias']
+2026-12-15 19:51:27,811 [MainThread  ] [INFO ]  Training/evaluation parameters Namespace(data_dir='/tmp/pruner_data/scierc', model_type='bertspanmarkerpruner', model_name_or_path='pretrained_models/scibert_scivocab_uncased', output_dir='/tmp/hgere_runs/pruner/scierc/seed_45', config_name='', tokenizer_name='', cache_dir='', max_seq_length=256, do_train=False, do_eval=False, do_test=True, evaluate_during_training=True, do_lower_case=True, per_gpu_train_batch_size=8, per_gpu_eval_batch_size=32, gradient_accumulation_steps=1, learning_rate=2e-05, learning_rate_span=-1, weight_decay=0.0, adam_epsilon=1e-08, max_grad_norm=1.0, num_train_epochs=5.0, max_steps=-1, warmup_steps=-1, logging_steps=5, save_steps=1000, eval_epochs=1, eval_all_checkpoints=True, no_cuda=False, overwrite_output_dir=True, overwrite_cache=False, seed=45, fp16=True, fp16_opt_level='O1', local_rank=-1, server_ip='', server_port='', save_total_limit=1, train_file='train.json', dev_file='dev.json', test_file='test.json', alpha=1, max_pair_length=64, max_mention_ori_length=12, lminit=True, norm_emb=False, output_results=True, onedropout=True, no_test=False, use_full_layer=-1, shuffle=False, group_edge=False, group_axis=-1, group_sort=False, nocross=True, topk_ratio=0.5, min_mentions_num=3, max_mentions_num=18, extra_repr='attn', biaf_span=True, biaf_factorize=False, biaf_mode=3, rank=768, span_hidden_size=768, span_size=256, hostname='e35305e6f45b', neg_inf=-10000.0, n_gpu=1, device=device(type='cuda'))
+2026-12-15 19:51:27,812 [MainThread  ] [INFO ]  Evaluate the following checkpoints: ['/tmp/hgere_runs/pruner/scierc/seed_45/checkpoint-940']
+2026-12-15 19:51:27,812 [MainThread  ] [INFO ]  loading weights file /tmp/hgere_runs/pruner/scierc/seed_45/checkpoint-940/pytorch_model.bin
+2026-12-15 19:51:29,411 [MainThread  ] [INFO ]  Evaluate on train.json
+2026-12-15 19:51:30,300 [MainThread  ] [INFO ]  maxL: 334
+2026-12-15 19:51:30,300 [MainThread  ] [INFO ]  maxR: 107
+2026-12-15 19:51:30,302 [MainThread  ] [INFO ]  ***** Running evaluation 940 *****
+2026-12-15 19:51:30,302 [MainThread  ] [INFO ]    Num examples = 7518
+2026-12-15 19:51:30,302 [MainThread  ] [INFO ]    Batch size = 32
+
+Evaluating:   0%|          | 0/235 [00:00<?, ?it/s]
+Evaluating:   0%|          | 1/235 [00:00<01:25,  2.72it/s]
+Evaluating:   1%|▏         | 3/235 [00:00<00:33,  7.00it/s]
+Evaluating:   3%|▎         | 6/235 [00:00<00:18, 12.13it/s]
+Evaluating:   4%|▍         | 9/235 [00:00<00:14, 15.60it/s]
+Evaluating:   5%|▌         | 12/235 [00:00<00:12, 18.00it/s]
+Evaluating:   6%|▋         | 15/235 [00:01<00:11, 19.59it/s]
+Evaluating:   8%|▊         | 18/235 [00:01<00:10, 20.62it/s]
+Evaluating:   9%|▉         | 21/235 [00:01<00:10, 21.37it/s]
+Evaluating:  10%|█         | 24/235 [00:01<00:09, 21.83it/s]
+Evaluating:  11%|█▏        | 27/235 [00:01<00:09, 22.28it/s]
+Evaluating:  13%|█▎        | 30/235 [00:01<00:09, 22.56it/s]
+Evaluating:  14%|█▍        | 33/235 [00:01<00:08, 22.72it/s]
+Evaluating:  15%|█▌        | 36/235 [00:01<00:08, 22.83it/s]
+Evaluating:  17%|█▋        | 39/235 [00:02<00:08, 22.99it/s]
+Evaluating:  18%|█▊        | 42/235 [00:02<00:08, 22.99it/s]
+Evaluating:  19%|█▉        | 45/235 [00:02<00:08, 23.00it/s]
+Evaluating:  20%|██        | 48/235 [00:02<00:08, 23.03it/s]
+Evaluating:  22%|██▏       | 51/235 [00:02<00:07, 23.11it/s]
+Evaluating:  23%|██▎       | 54/235 [00:02<00:07, 23.12it/s]
+Evaluating:  24%|██▍       | 57/235 [00:02<00:07, 23.07it/s]
+Evaluating:  26%|██▌       | 60/235 [00:02<00:07, 23.01it/s]
+Evaluating:  27%|██▋       | 63/235 [00:03<00:07, 23.06it/s]
+Evaluating:  28%|██▊       | 66/235 [00:03<00:07, 23.00it/s]
+Evaluating:  29%|██▉       | 69/235 [00:03<00:07, 23.00it/s]
+Evaluating:  31%|███       | 72/235 [00:03<00:07, 23.01it/s]
+Evaluating:  32%|███▏      | 75/235 [00:03<00:06, 23.04it/s]
+Evaluating:  33%|███▎      | 78/235 [00:03<00:06, 23.11it/s]
+Evaluating:  34%|███▍      | 81/235 [00:03<00:06, 23.06it/s]
+Evaluating:  36%|███▌      | 84/235 [00:04<00:06, 22.99it/s]
+Evaluating:  37%|███▋      | 87/235 [00:04<00:06, 23.14it/s]
+Evaluating:  38%|███▊      | 90/235 [00:04<00:06, 23.04it/s]
+Evaluating:  40%|███▉      | 93/235 [00:04<00:06, 23.24it/s]
+Evaluating:  41%|████      | 96/235 [00:04<00:05, 23.17it/s]
+Evaluating:  42%|████▏     | 99/235 [00:04<00:05, 23.19it/s]
+Evaluating:  43%|████▎     | 102/235 [00:04<00:05, 23.03it/s]
+Evaluating:  45%|████▍     | 105/235 [00:04<00:05, 22.98it/s]
+Evaluating:  46%|████▌     | 108/235 [00:05<00:05, 22.96it/s]
+Evaluating:  47%|████▋     | 111/235 [00:05<00:05, 22.98it/s]
+Evaluating:  49%|████▊     | 114/235 [00:05<00:05, 23.01it/s]
+Evaluating:  50%|████▉     | 117/235 [00:05<00:05, 23.01it/s]
+Evaluating:  51%|█████     | 120/235 [00:05<00:05, 22.90it/s]
+Evaluating:  52%|█████▏    | 123/235 [00:05<00:04, 22.83it/s]
+Evaluating:  54%|█████▎    | 126/235 [00:05<00:04, 22.83it/s]
+Evaluating:  55%|█████▍    | 129/235 [00:05<00:04, 22.88it/s]
+Evaluating:  56%|█████▌    | 132/235 [00:06<00:04, 22.98it/s]
+Evaluating:  57%|█████▋    | 135/235 [00:06<00:04, 22.98it/s]
+Evaluating:  59%|█████▊    | 138/235 [00:06<00:04, 23.03it/s]
+Evaluating:  60%|██████    | 141/235 [00:06<00:04, 22.98it/s]
+Evaluating:  61%|██████▏   | 144/235 [00:06<00:03, 22.85it/s]
+Evaluating:  63%|██████▎   | 147/235 [00:06<00:03, 22.82it/s]
+Evaluating:  64%|██████▍   | 150/235 [00:06<00:03, 22.77it/s]
+Evaluating:  65%|██████▌   | 153/235 [00:07<00:03, 22.84it/s]
+Evaluating:  66%|██████▋   | 156/235 [00:07<00:03, 22.86it/s]
+Evaluating:  68%|██████▊   | 159/235 [00:07<00:03, 22.83it/s]
+Evaluating:  69%|██████▉   | 162/235 [00:07<00:03, 22.79it/s]
+Evaluating:  70%|███████   | 165/235 [00:07<00:03, 22.90it/s]
+Evaluating:  71%|███████▏  | 168/235 [00:07<00:02, 22.98it/s]
+Evaluating:  73%|███████▎  | 171/235 [00:07<00:02, 22.96it/s]
+Evaluating:  74%|███████▍  | 174/235 [00:07<00:02, 22.90it/s]
+Evaluating:  75%|███████▌  | 177/235 [00:08<00:02, 22.83it/s]
+Evaluating:  77%|███████▋  | 180/235 [00:08<00:02, 22.81it/s]
+Evaluating:  78%|███████▊  | 183/235 [00:08<00:02, 22.85it/s]
+Evaluating:  79%|███████▉  | 186/235 [00:08<00:02, 22.77it/s]
+Evaluating:  80%|████████  | 189/235 [00:08<00:02, 22.79it/s]
+Evaluating:  82%|████████▏ | 192/235 [00:08<00:01, 22.89it/s]
+Evaluating:  83%|████████▎ | 195/235 [00:08<00:01, 22.61it/s]
+Evaluating:  84%|████████▍ | 198/235 [00:08<00:01, 22.48it/s]
+Evaluating:  86%|████████▌ | 201/235 [00:09<00:01, 22.56it/s]
+Evaluating:  87%|████████▋ | 204/235 [00:09<00:01, 22.52it/s]
+Evaluating:  88%|████████▊ | 207/235 [00:09<00:01, 22.58it/s]
+Evaluating:  89%|████████▉ | 210/235 [00:09<00:01, 22.63it/s]
+Evaluating:  91%|█████████ | 213/235 [00:09<00:00, 22.68it/s]
+Evaluating:  92%|█████████▏| 216/235 [00:09<00:00, 22.69it/s]
+Evaluating:  93%|█████████▎| 219/235 [00:09<00:00, 22.73it/s]
+Evaluating:  94%|█████████▍| 222/235 [00:10<00:00, 22.61it/s]
+Evaluating:  96%|█████████▌| 225/235 [00:10<00:00, 22.60it/s]
+Evaluating:  97%|█████████▋| 228/235 [00:10<00:00, 22.65it/s]
+Evaluating:  98%|█████████▊| 231/235 [00:10<00:00, 22.61it/s]
+Evaluating: 100%|█████████▉| 234/235 [00:10<00:00, 22.61it/s]
+Evaluating: 100%|██████████| 235/235 [00:10<00:00, 22.07it/s]
+2026-12-15 19:51:40,988 [MainThread  ] [INFO ]    Evaluation done in total 10.685797 secs (703.550720 example per second)
+2026-12-15 19:51:40,988 [MainThread  ] [INFO ]  Result: {'f1': '0.5457', 'precision': '0.3761', 'recall': '0.9934', 'f1_overlap': '0.2984', 'p_overlap': '0.1755', 'r_overlap': '0.9973'}
+2026-12-15 19:51:41,005 [MainThread  ] [INFO ]  evaluate test file into ent_pred_train.json done.
+2026-12-15 19:51:41,024 [MainThread  ] [INFO ]  evaluate test file into ent_pred_train_overlap.json done.
+2026-12-15 19:51:41,054 [MainThread  ] [INFO ]  Evaluate on dev.json
+2026-12-15 19:51:41,176 [MainThread  ] [INFO ]  maxL: 226
+2026-12-15 19:51:41,176 [MainThread  ] [INFO ]  maxR: 84
+2026-12-15 19:51:41,177 [MainThread  ] [INFO ]  ***** Running evaluation 940 *****
+2026-12-15 19:51:41,177 [MainThread  ] [INFO ]    Num examples = 1078
+2026-12-15 19:51:41,177 [MainThread  ] [INFO ]    Batch size = 32
+
+Evaluating:   0%|          | 0/34 [00:00<?, ?it/s]
+Evaluating:   3%|▎         | 1/34 [00:00<00:04,  7.59it/s]
+Evaluating:  12%|█▏        | 4/34 [00:00<00:01, 16.17it/s]
+Evaluating:  21%|██        | 7/34 [00:00<00:01, 19.11it/s]
+Evaluating:  29%|██▉       | 10/34 [00:00<00:01, 20.27it/s]
+Evaluating:  38%|███▊      | 13/34 [00:00<00:00, 21.16it/s]
+Evaluating:  47%|████▋     | 16/34 [00:00<00:00, 21.55it/s]
+Evaluating:  56%|█████▌    | 19/34 [00:00<00:00, 21.63it/s]
+Evaluating:  65%|██████▍   | 22/34 [00:01<00:00, 21.85it/s]
+Evaluating:  74%|███████▎  | 25/34 [00:01<00:00, 22.09it/s]
+Evaluating:  82%|████████▏ | 28/34 [00:01<00:00, 22.25it/s]
+Evaluating:  91%|█████████ | 31/34 [00:01<00:00, 22.35it/s]
+Evaluating: 100%|██████████| 34/34 [00:01<00:00, 23.14it/s]
+Evaluating: 100%|██████████| 34/34 [00:01<00:00, 21.01it/s]
+2026-12-15 19:51:42,807 [MainThread  ] [INFO ]    Evaluation done in total 1.630092 secs (661.312419 example per second)
+2026-12-15 19:51:42,807 [MainThread  ] [INFO ]  Result: {'f1': '0.5440', 'precision': '0.3751', 'recall': '0.9901', 'f1_overlap': '0.2866', 'p_overlap': '0.1675', 'r_overlap': '0.9926'}
+2026-12-15 19:51:42,810 [MainThread  ] [INFO ]  evaluate test file into ent_pred_dev.json done.
+2026-12-15 19:51:42,813 [MainThread  ] [INFO ]  evaluate test file into ent_pred_dev_overlap.json done.
+2026-12-15 19:51:42,818 [MainThread  ] [INFO ]  Evaluate on test.json
+2026-12-15 19:51:43,067 [MainThread  ] [INFO ]  maxL: 313
+2026-12-15 19:51:43,067 [MainThread  ] [INFO ]  maxR: 107
+2026-12-15 19:51:43,067 [MainThread  ] [INFO ]  ***** Running evaluation 940 *****
+2026-12-15 19:51:43,067 [MainThread  ] [INFO ]    Num examples = 2214
+2026-12-15 19:51:43,068 [MainThread  ] [INFO ]    Batch size = 32
+
+Evaluating:   0%|          | 0/70 [00:00<?, ?it/s]
+Evaluating:   1%|▏         | 1/70 [00:00<00:09,  7.59it/s]
+Evaluating:   6%|▌         | 4/70 [00:00<00:04, 16.47it/s]
+Evaluating:  10%|█         | 7/70 [00:00<00:03, 19.17it/s]
+Evaluating:  14%|█▍        | 10/70 [00:00<00:02, 20.30it/s]
+Evaluating:  19%|█▊        | 13/70 [00:00<00:02, 21.09it/s]
+Evaluating:  23%|██▎       | 16/70 [00:00<00:02, 21.72it/s]
+Evaluating:  27%|██▋       | 19/70 [00:00<00:02, 21.79it/s]
+Evaluating:  31%|███▏      | 22/70 [00:01<00:02, 21.76it/s]
+Evaluating:  36%|███▌      | 25/70 [00:01<00:02, 21.79it/s]
+Evaluating:  40%|████      | 28/70 [00:01<00:01, 21.87it/s]
+Evaluating:  44%|████▍     | 31/70 [00:01<00:01, 21.89it/s]
+Evaluating:  49%|████▊     | 34/70 [00:01<00:01, 21.99it/s]
+Evaluating:  53%|█████▎    | 37/70 [00:01<00:01, 21.88it/s]
+Evaluating:  57%|█████▋    | 40/70 [00:01<00:01, 21.75it/s]
+Evaluating:  61%|██████▏   | 43/70 [00:02<00:01, 21.81it/s]
+Evaluating:  66%|██████▌   | 46/70 [00:02<00:01, 21.71it/s]
+Evaluating:  70%|███████   | 49/70 [00:02<00:00, 21.80it/s]
+Evaluating:  74%|███████▍  | 52/70 [00:02<00:00, 21.96it/s]
+Evaluating:  79%|███████▊  | 55/70 [00:02<00:00, 22.00it/s]
+Evaluating:  83%|████████▎ | 58/70 [00:02<00:00, 21.91it/s]
+Evaluating:  87%|████████▋ | 61/70 [00:02<00:00, 21.95it/s]
+Evaluating:  91%|█████████▏| 64/70 [00:02<00:00, 22.07it/s]
+Evaluating:  96%|█████████▌| 67/70 [00:03<00:00, 21.94it/s]
+Evaluating: 100%|██████████| 70/70 [00:03<00:00, 23.41it/s]
+Evaluating: 100%|██████████| 70/70 [00:03<00:00, 21.48it/s]
+2026-12-15 19:51:46,338 [MainThread  ] [INFO ]    Evaluation done in total 3.270315 secs (676.998928 example per second)
+2026-12-15 19:51:46,338 [MainThread  ] [INFO ]  Result: {'f1': '0.5495', 'precision': '0.3799', 'recall': '0.9923', 'f1_overlap': '0.3002', 'p_overlap': '0.1768', 'r_overlap': '0.9941'}
+2026-12-15 19:51:46,344 [MainThread  ] [INFO ]  evaluate test file into ent_pred_test.json done.
+2026-12-15 19:51:46,350 [MainThread  ] [INFO ]  evaluate test file into ent_pred_test_overlap.json done.

@@ -1,0 +1,995 @@
+2026-12-13 15:52:03,586 [MainThread  ] [WARNI]  Process rank: -1, device: cuda, n_gpu: 1, distributed training: False, 16-bits training: True
+2026-12-13 15:52:03,590 [MainThread  ] [INFO ]  loading configuration file pretrained_models/scibert_scivocab_uncased/config.json
+2026-12-13 15:52:03,590 [MainThread  ] [INFO ]  Model config BertConfig {
+  "architectures": null,
+  "attention_probs_dropout_prob": 0.1,
+  "bos_token_id": null,
+  "do_sample": false,
+  "eos_token_ids": null,
+  "finetuning_task": null,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "id2label": {
+    "0": "LABEL_0",
+    "1": "LABEL_1"
+  },
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "is_decoder": false,
+  "label2id": {
+    "LABEL_0": 0,
+    "LABEL_1": 1
+  },
+  "layer_norm_eps": 1e-12,
+  "length_penalty": 1.0,
+  "max_length": 20,
+  "max_position_embeddings": 512,
+  "model_type": "bert",
+  "num_attention_heads": 12,
+  "num_beams": 1,
+  "num_hidden_layers": 12,
+  "num_labels": 13,
+  "num_return_sequences": 1,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "output_past": true,
+  "pad_token_id": 0,
+  "pruned_heads": {},
+  "repetition_penalty": 1.0,
+  "temperature": 1.0,
+  "top_k": 50,
+  "top_p": 1.0,
+  "torchscript": false,
+  "type_vocab_size": 2,
+  "use_bfloat16": false,
+  "vocab_size": 31090
+}
+
+2026-12-13 15:52:03,590 [MainThread  ] [INFO ]  Model name 'pretrained_models/scibert_scivocab_uncased' not found in model shortcut name list (bert-base-uncased, bert-large-uncased, bert-base-cased, bert-large-cased, bert-base-multilingual-uncased, bert-base-multilingual-cased, bert-base-chinese, bert-base-german-cased, bert-large-uncased-whole-word-masking, bert-large-cased-whole-word-masking, bert-large-uncased-whole-word-masking-finetuned-squad, bert-large-cased-whole-word-masking-finetuned-squad, bert-base-cased-finetuned-mrpc, bert-base-german-dbmdz-cased, bert-base-german-dbmdz-uncased, bert-base-finnish-cased-v1, bert-base-finnish-uncased-v1, bert-base-dutch-cased). Assuming 'pretrained_models/scibert_scivocab_uncased' is a path, a model identifier, or url to a directory containing tokenizer files.
+2026-12-13 15:52:03,591 [MainThread  ] [INFO ]  Didn't find file pretrained_models/scibert_scivocab_uncased/added_tokens.json. We won't load it.
+2026-12-13 15:52:03,591 [MainThread  ] [INFO ]  Didn't find file pretrained_models/scibert_scivocab_uncased/special_tokens_map.json. We won't load it.
+2026-12-13 15:52:03,591 [MainThread  ] [INFO ]  Didn't find file pretrained_models/scibert_scivocab_uncased/tokenizer_config.json. We won't load it.
+2026-12-13 15:52:03,591 [MainThread  ] [INFO ]  loading file pretrained_models/scibert_scivocab_uncased/vocab.txt
+2026-12-13 15:52:03,591 [MainThread  ] [INFO ]  loading file None
+2026-12-13 15:52:03,591 [MainThread  ] [INFO ]  loading file None
+2026-12-13 15:52:03,591 [MainThread  ] [INFO ]  loading file None
+2026-12-13 15:52:03,830 [MainThread  ] [INFO ]  loading weights file pretrained_models/scibert_scivocab_uncased/pytorch_model.bin
+2026-12-13 15:52:04,819 [MainThread  ] [INFO ]  Weights of BertForHyperGNN not initialized from pretrained model: ['sub_encoder.projection.weight', 'sub_encoder.projection.bias', 'obj_encoder.projection.weight', 'obj_encoder.projection.bias', 'rel_encoder.projection.weight', 'rel_encoder.projection.bias', 'htnnlayer.hyperedgelayer1.factor_compose.proj1.weight', 'htnnlayer.hyperedgelayer1.factor_compose.proj1.bias', 'htnnlayer.hyperedgelayer1.factor_compose.proj2.weight', 'htnnlayer.hyperedgelayer1.factor_compose.proj2.bias', 'htnnlayer.hyperedgelayer1.factor_compose.proj3.weight', 'htnnlayer.hyperedgelayer1.factor_compose.proj3.bias', 'htnnlayer.hyperedgelayer1.factor_compose.encode_proj.weight', 'htnnlayer.hyperedgelayer1.factor_compose.encode_proj.bias', 'htnnlayer.hyperedgelayer1.layernorm.weight', 'htnnlayer.hyperedgelayer1.layernorm.bias', 'htnnlayer.hyperedgelayer2.factor_compose1.proj1.weight', 'htnnlayer.hyperedgelayer2.factor_compose1.proj1.bias', 'htnnlayer.hyperedgelayer2.factor_compose1.proj2.weight', 'htnnlayer.hyperedgelayer2.factor_compose1.proj2.bias', 'htnnlayer.hyperedgelayer2.factor_compose1.encoder.weight', 'htnnlayer.hyperedgelayer2.factor_compose1.encoder.bias', 'htnnlayer.hyperedgelayer2.factor_compose2.proj1.weight', 'htnnlayer.hyperedgelayer2.factor_compose2.proj1.bias', 'htnnlayer.hyperedgelayer2.factor_compose2.proj2.weight', 'htnnlayer.hyperedgelayer2.factor_compose2.proj2.bias', 'htnnlayer.hyperedgelayer2.factor_compose2.encoder.weight', 'htnnlayer.hyperedgelayer2.factor_compose2.encoder.bias', 'htnnlayer.hyperedgelayer2.layernorm1.weight', 'htnnlayer.hyperedgelayer2.layernorm1.bias', 'htnnlayer.hyperedgelayer2.layernorm2.weight', 'htnnlayer.hyperedgelayer2.layernorm2.bias', 'htnnlayer.aggregate.proj_s.weight', 'htnnlayer.aggregate.proj_s.bias', 'htnnlayer.aggregate.proj_o.weight', 'htnnlayer.aggregate.proj_o.bias', 'htnnlayer.aggregate.proj_r.weight', 'htnnlayer.aggregate.proj_r.bias', 'htnnlayer.aggregate.attn_combine_s.0.weight', 'htnnlayer.aggregate.attn_combine_s.0.bias', 'htnnlayer.aggregate.attn_combine_o.0.weight', 'htnnlayer.aggregate.attn_combine_o.0.bias', 'htnnlayer.aggregate.attn_combine_r.0.weight', 'htnnlayer.aggregate.attn_combine_r.0.bias', 'htnnlayer.aggregate.sv.weight', 'htnnlayer.aggregate.ov.weight', 'htnnlayer.aggregate.rv.weight', 'htnnlayer.aggregate.fc_s.weight', 'htnnlayer.aggregate.fc_s.bias', 'htnnlayer.aggregate.fc_o.weight', 'htnnlayer.aggregate.fc_o.bias', 'htnnlayer.aggregate.fc_r.weight', 'htnnlayer.aggregate.fc_r.bias', 'htnnlayer.aggregate.layernorm_s.weight', 'htnnlayer.aggregate.layernorm_s.bias', 'htnnlayer.aggregate.layernorm_o.weight', 'htnnlayer.aggregate.layernorm_o.bias', 'htnnlayer.aggregate.layernorm_r.weight', 'htnnlayer.aggregate.layernorm_r.bias', 'rel_cls.weight', 'rel_cls.bias', 'ner_cls.projection.weight', 'ner_cls.projection.bias', 'sub_layernorm.weight', 'sub_layernorm.bias', 'obj_layernorm.weight', 'obj_layernorm.bias', 'rel_layernorm.weight', 'rel_layernorm.bias']
+2026-12-13 15:52:04,819 [MainThread  ] [INFO ]  Weights from pretrained model not used in BertForHyperGNN: ['cls.predictions.bias', 'cls.predictions.transform.dense.weight', 'cls.predictions.transform.dense.bias', 'cls.predictions.transform.LayerNorm.weight', 'cls.predictions.transform.LayerNorm.bias', 'cls.predictions.decoder.weight', 'cls.predictions.decoder.bias', 'cls.seq_relationship.weight', 'cls.seq_relationship.bias']
+2026-12-13 15:52:04,819 [MainThread  ] [INFO ]   subject_id = 2950, object_id = 2567, mask_id = 104
+2026-12-13 15:52:04,922 [MainThread  ] [INFO ]  Training/evaluation parameters Namespace(data_dir='', model_type='hyper', model_name_or_path='pretrained_models/scibert_scivocab_uncased', output_dir='/tmp/hgere_runs/scierc_scibert/seed_43', ner_prediction_dir='saves/sciner_models/pruner/biafencoder-spanlen12-rank768-hid768-span256-entnum3-18-lr2e-5/scierc-scibert-45', config_name='', tokenizer_name='', cache_dir='', max_seq_length=512, do_train=True, do_eval=True, do_test=False, evaluate_during_training=True, do_lower_case=True, per_gpu_train_batch_size=18, per_gpu_eval_batch_size=32, gradient_accumulation_steps=1, learning_rate=2e-05, learning_rate_cls=0.0001, weight_decay=0.0, adam_epsilon=1e-08, max_grad_norm=1.0, num_train_epochs=30.0, max_steps=-1, warmup_steps=-1, logging_steps=5, save_steps=1000, eval_epochs=3, eval_all_checkpoints=True, no_cuda=False, overwrite_output_dir=True, overwrite_cache=False, seed=43, fp16=True, fp16_opt_level='O1', local_rank=-1, server_ip='', server_port='', save_total_limit=1, train_file='ent_pred_train.json', dev_file='ent_pred_dev.json', test_file='ent_pred_test.json', max_pair_length=18, alpha=1.0, save_results=False, no_test=False, eval_logsoftmax=False, eval_softmax=False, shuffle=False, lminit=False, no_sym=False, att_left=False, att_right=False, use_ner_results=False, use_typemarker=False, eval_unidirect=False, nocross=False, warmup_ratio=0.1, eval_logits=False, ent_repr='mix', uni_ent=False, ent_enc='cat', pred_sub=False, ner_cls='cat', rel_enc='cat', ent_dim=400, rel_dim=400, rel_rank=200, rel_factorize=False, baseline='firstorder', factor_type='tersibcop', mem_dim=400, iter=3, layernorm=True, layernorm_1st=True, attn_self=True, aggregate_type='attn', aggregate_func='max', agg_with_self=False, fix_obj=False, edgetype='sib', attn_scorer='biaf', attn_res=False, n_head=8, d_head=32, factor_encoder='biaf', iter1=1, hostname='95465a2573e5', n_gpu=1, device=device(type='cuda'), model_path='pretrained_models/scibert_scivocab_uncased', continue_training=False, global_step=0)
+2026-12-13 15:52:04,923 [MainThread  ] [INFO ]  loading from saves/sciner_models/pruner/biafencoder-spanlen12-rank768-hid768-span256-entnum3-18-lr2e-5/scierc-scibert-45/ent_pred_train.json
+2026-12-13 15:52:05,789 [MainThread  ] [INFO ]  maxR: 114
+2026-12-13 15:52:05,790 [MainThread  ] [INFO ]  maxL: 391
+2026-12-13 15:52:06,582 [MainThread  ] [INFO ]  Using native PyTorch AMP with dtype=torch.bfloat16
+2026-12-13 15:52:06,582 [MainThread  ] [INFO ]  ***** Running training *****
+2026-12-13 15:52:06,582 [MainThread  ] [INFO ]    Num examples = 1861
+2026-12-13 15:52:06,582 [MainThread  ] [INFO ]    Num Epochs = 30
+2026-12-13 15:52:06,582 [MainThread  ] [INFO ]    Instantaneous batch size per GPU = 18
+2026-12-13 15:52:06,582 [MainThread  ] [INFO ]    Total train batch size (w. parallel, distributed & accumulation) = 18
+2026-12-13 15:52:06,582 [MainThread  ] [INFO ]    Gradient Accumulation steps = 1
+2026-12-13 15:52:06,582 [MainThread  ] [INFO ]    Total optimization steps = 30960
+2026-12-13 15:52:06,582 [MainThread  ] [INFO ]    Eval steps = 3096
+2026-12-13 15:52:06,584 [MainThread  ] [INFO ]  >>> Epoch 0 starts.
+2026-12-13 15:52:06,930 [MainThread  ] [INFO ]  Epoch 0 | step 1/1032 | loss=5.2465 | 2.89 it/s
+2026-12-13 15:52:11,599 [MainThread  ] [INFO ]  Epoch 0 | step 50/1032 | loss=3.6003 | 9.97 it/s
+2026-12-13 15:52:16,505 [MainThread  ] [INFO ]  Epoch 0 | step 100/1032 | loss=2.7724 | 10.08 it/s
+2026-12-13 15:52:21,290 [MainThread  ] [INFO ]  Epoch 0 | step 150/1032 | loss=2.7326 | 10.20 it/s
+2026-12-13 15:52:26,157 [MainThread  ] [INFO ]  Epoch 0 | step 200/1032 | loss=1.3780 | 10.22 it/s
+2026-12-13 15:52:30,909 [MainThread  ] [INFO ]  Epoch 0 | step 250/1032 | loss=1.2426 | 10.28 it/s
+2026-12-13 15:52:35,711 [MainThread  ] [INFO ]  Epoch 0 | step 300/1032 | loss=1.9368 | 10.30 it/s
+2026-12-13 15:52:40,399 [MainThread  ] [INFO ]  Epoch 0 | step 350/1032 | loss=1.3783 | 10.35 it/s
+2026-12-13 15:52:45,183 [MainThread  ] [INFO ]  Epoch 0 | step 400/1032 | loss=1.5623 | 10.36 it/s
+2026-12-13 15:52:50,031 [MainThread  ] [INFO ]  Epoch 0 | step 450/1032 | loss=0.5354 | 10.36 it/s
+2026-12-13 15:52:54,798 [MainThread  ] [INFO ]  Epoch 0 | step 500/1032 | loss=1.6052 | 10.37 it/s
+2026-12-13 15:52:59,405 [MainThread  ] [INFO ]  Epoch 0 | step 550/1032 | loss=1.0797 | 10.41 it/s
+2026-12-13 15:53:04,312 [MainThread  ] [INFO ]  Epoch 0 | step 600/1032 | loss=1.1011 | 10.39 it/s
+2026-12-13 15:53:08,962 [MainThread  ] [INFO ]  Epoch 0 | step 650/1032 | loss=1.4348 | 10.42 it/s
+2026-12-13 15:53:13,919 [MainThread  ] [INFO ]  Epoch 0 | step 700/1032 | loss=0.9267 | 10.40 it/s
+2026-12-13 15:53:18,570 [MainThread  ] [INFO ]  Epoch 0 | step 750/1032 | loss=1.1486 | 10.42 it/s
+2026-12-13 15:53:23,153 [MainThread  ] [INFO ]  Epoch 0 | step 800/1032 | loss=1.5663 | 10.45 it/s
+2026-12-13 15:53:27,985 [MainThread  ] [INFO ]  Epoch 0 | step 850/1032 | loss=0.6516 | 10.44 it/s
+2026-12-13 15:53:32,753 [MainThread  ] [INFO ]  Epoch 0 | step 900/1032 | loss=0.4132 | 10.44 it/s
+2026-12-13 15:53:37,359 [MainThread  ] [INFO ]  Epoch 0 | step 950/1032 | loss=1.7015 | 10.47 it/s
+2026-12-13 15:53:42,451 [MainThread  ] [INFO ]  Epoch 0 | step 1000/1032 | loss=0.8648 | 10.43 it/s
+2026-12-13 15:53:45,630 [MainThread  ] [INFO ]  Epoch 0 | step 1032/1032 | loss=0.5082 | 10.42 it/s
+2026-12-13 15:53:45,631 [MainThread  ] [INFO ]  >>> current global steps: 1032
+2026-12-13 15:53:45,631 [MainThread  ] [INFO ]  >>> lr of epoch 0: 6.6667e-06
+2026-12-13 15:53:45,631 [MainThread  ] [INFO ]  >>> Average loss of epoch0: ner_1.035209, re_0.483752
+2026-12-13 15:53:45,631 [MainThread  ] [INFO ]  >>> Epoch 1 starts.
+2026-12-13 15:53:45,694 [MainThread  ] [INFO ]  Epoch 1 | step 1/1032 | loss=0.6087 | 15.83 it/s
+2026-12-13 15:53:50,256 [MainThread  ] [INFO ]  Epoch 1 | step 50/1032 | loss=0.9048 | 10.81 it/s
+2026-12-13 15:53:55,161 [MainThread  ] [INFO ]  Epoch 1 | step 100/1032 | loss=0.6670 | 10.49 it/s
+2026-12-13 15:54:00,006 [MainThread  ] [INFO ]  Epoch 1 | step 150/1032 | loss=1.4520 | 10.43 it/s
+2026-12-13 15:54:04,945 [MainThread  ] [INFO ]  Epoch 1 | step 200/1032 | loss=0.6682 | 10.35 it/s
+2026-12-13 15:54:09,788 [MainThread  ] [INFO ]  Epoch 1 | step 250/1032 | loss=0.9634 | 10.35 it/s
+2026-12-13 15:54:14,681 [MainThread  ] [INFO ]  Epoch 1 | step 300/1032 | loss=1.1366 | 10.33 it/s
+2026-12-13 15:54:19,463 [MainThread  ] [INFO ]  Epoch 1 | step 350/1032 | loss=1.0231 | 10.35 it/s
+2026-12-13 15:54:24,336 [MainThread  ] [INFO ]  Epoch 1 | step 400/1032 | loss=0.9806 | 10.33 it/s
+2026-12-13 15:54:29,246 [MainThread  ] [INFO ]  Epoch 1 | step 450/1032 | loss=0.2706 | 10.32 it/s
+2026-12-13 15:54:34,106 [MainThread  ] [INFO ]  Epoch 1 | step 500/1032 | loss=1.1325 | 10.31 it/s
+2026-12-13 15:54:38,796 [MainThread  ] [INFO ]  Epoch 1 | step 550/1032 | loss=0.4843 | 10.35 it/s
+2026-12-13 15:54:43,786 [MainThread  ] [INFO ]  Epoch 1 | step 600/1032 | loss=0.8106 | 10.32 it/s
+2026-12-13 15:54:48,513 [MainThread  ] [INFO ]  Epoch 1 | step 650/1032 | loss=0.9582 | 10.34 it/s
+2026-12-13 15:54:53,544 [MainThread  ] [INFO ]  Epoch 1 | step 700/1032 | loss=0.3411 | 10.31 it/s
+2026-12-13 15:54:58,281 [MainThread  ] [INFO ]  Epoch 1 | step 750/1032 | loss=0.8474 | 10.32 it/s
+2026-12-13 15:55:02,955 [MainThread  ] [INFO ]  Epoch 1 | step 800/1032 | loss=1.1795 | 10.35 it/s
+2026-12-13 15:55:07,876 [MainThread  ] [INFO ]  Epoch 1 | step 850/1032 | loss=0.5689 | 10.33 it/s
+2026-12-13 15:55:12,722 [MainThread  ] [INFO ]  Epoch 1 | step 900/1032 | loss=0.2201 | 10.33 it/s
+2026-12-13 15:55:17,418 [MainThread  ] [INFO ]  Epoch 1 | step 950/1032 | loss=1.5981 | 10.35 it/s
+2026-12-13 15:55:22,595 [MainThread  ] [INFO ]  Epoch 1 | step 1000/1032 | loss=0.4267 | 10.31 it/s
+2026-12-13 15:55:25,823 [MainThread  ] [INFO ]  Epoch 1 | step 1032/1032 | loss=0.2321 | 10.30 it/s
+2026-12-13 15:55:25,823 [MainThread  ] [INFO ]  >>> current global steps: 2064
+2026-12-13 15:55:25,823 [MainThread  ] [INFO ]  >>> lr of epoch 1: 1.3333e-05
+2026-12-13 15:55:25,823 [MainThread  ] [INFO ]  >>> Average loss of epoch1: ner_0.572747, re_0.239480
+2026-12-13 15:55:25,823 [MainThread  ] [INFO ]  >>> Epoch 2 starts.
+2026-12-13 15:55:25,888 [MainThread  ] [INFO ]  Epoch 2 | step 1/1032 | loss=0.1677 | 15.45 it/s
+2026-12-13 15:55:30,491 [MainThread  ] [INFO ]  Epoch 2 | step 50/1032 | loss=0.6155 | 10.71 it/s
+2026-12-13 15:55:35,433 [MainThread  ] [INFO ]  Epoch 2 | step 100/1032 | loss=0.7236 | 10.41 it/s
+2026-12-13 15:55:40,272 [MainThread  ] [INFO ]  Epoch 2 | step 150/1032 | loss=1.4920 | 10.38 it/s
+2026-12-13 15:55:45,208 [MainThread  ] [INFO ]  Epoch 2 | step 200/1032 | loss=0.3764 | 10.32 it/s
+2026-12-13 15:55:50,045 [MainThread  ] [INFO ]  Epoch 2 | step 250/1032 | loss=1.1637 | 10.32 it/s
+2026-12-13 15:55:54,929 [MainThread  ] [INFO ]  Epoch 2 | step 300/1032 | loss=0.7095 | 10.31 it/s
+2026-12-13 15:55:59,701 [MainThread  ] [INFO ]  Epoch 2 | step 350/1032 | loss=0.7444 | 10.33 it/s
+2026-12-13 15:56:04,569 [MainThread  ] [INFO ]  Epoch 2 | step 400/1032 | loss=0.9391 | 10.32 it/s
+2026-12-13 15:56:09,485 [MainThread  ] [INFO ]  Epoch 2 | step 450/1032 | loss=0.0175 | 10.31 it/s
+2026-12-13 15:56:14,322 [MainThread  ] [INFO ]  Epoch 2 | step 500/1032 | loss=0.6389 | 10.31 it/s
+2026-12-13 15:56:19,000 [MainThread  ] [INFO ]  Epoch 2 | step 550/1032 | loss=0.2282 | 10.34 it/s
+2026-12-13 15:56:23,967 [MainThread  ] [INFO ]  Epoch 2 | step 600/1032 | loss=0.5145 | 10.32 it/s
+2026-12-13 15:56:28,683 [MainThread  ] [INFO ]  Epoch 2 | step 650/1032 | loss=0.5229 | 10.34 it/s
+2026-12-13 15:56:33,712 [MainThread  ] [INFO ]  Epoch 2 | step 700/1032 | loss=0.2183 | 10.31 it/s
+2026-12-13 15:56:38,443 [MainThread  ] [INFO ]  Epoch 2 | step 750/1032 | loss=0.7421 | 10.33 it/s
+2026-12-13 15:56:43,107 [MainThread  ] [INFO ]  Epoch 2 | step 800/1032 | loss=0.5352 | 10.35 it/s
+2026-12-13 15:56:48,033 [MainThread  ] [INFO ]  Epoch 2 | step 850/1032 | loss=0.2934 | 10.34 it/s
+2026-12-13 15:56:52,886 [MainThread  ] [INFO ]  Epoch 2 | step 900/1032 | loss=0.0590 | 10.34 it/s
+2026-12-13 15:56:57,582 [MainThread  ] [INFO ]  Epoch 2 | step 950/1032 | loss=1.5194 | 10.35 it/s
+2026-12-13 15:57:02,756 [MainThread  ] [INFO ]  Epoch 2 | step 1000/1032 | loss=0.1469 | 10.32 it/s
+2026-12-13 15:57:05,991 [MainThread  ] [INFO ]  Epoch 2 | step 1032/1032 | loss=0.0443 | 10.30 it/s
+2026-12-13 15:57:05,991 [MainThread  ] [INFO ]  evaluate dev file.
+2026-12-13 15:57:05,991 [MainThread  ] [INFO ]  ***** Running evaluation  *****
+2026-12-13 15:57:05,991 [MainThread  ] [INFO ]    Batch size = 32
+2026-12-13 15:57:05,992 [MainThread  ] [INFO ]  loading from saves/sciner_models/pruner/biafencoder-spanlen12-rank768-hid768-span256-entnum3-18-lr2e-5/scierc-scibert-45/ent_pred_dev.json
+2026-12-13 15:57:06,117 [MainThread  ] [INFO ]  maxR: 108
+2026-12-13 15:57:06,117 [MainThread  ] [INFO ]  maxL: 293
+2026-12-13 15:57:06,117 [MainThread  ] [INFO ]    Num examples = 275
+2026-12-13 15:57:11,064 [MainThread  ] [INFO ]    Evaluation done in total 4.947013 secs (55.589100 example per second)
+2026-12-13 15:57:11,064 [MainThread  ] [INFO ]  Result:ner_p:0.6991, ner_r:0.7078, ner_f1:0.7034; rel_p:0.4845, rel_r:0.1033, rel_f1:0.1703; rel_p+:0.4330, rel_r+:0.0923, rel_f1+:0.1522
+2026-12-13 15:57:11,067 [MainThread  ] [INFO ]  Configuration saved in /tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-3096/config.json
+2026-12-13 15:57:11,224 [MainThread  ] [INFO ]  Model weights saved in /tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-3096/pytorch_model.bin
+2026-12-13 15:57:11,533 [MainThread  ] [INFO ]  Saving model checkpoint to /tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-3096
+2026-12-13 15:57:11,533 [MainThread  ] [INFO ]  >>> current global steps: 3096
+2026-12-13 15:57:11,533 [MainThread  ] [INFO ]  >>> lr of epoch 2: 2.0000e-05
+2026-12-13 15:57:11,533 [MainThread  ] [INFO ]  >>> Average loss of epoch2: ner_0.352129, re_0.195524
+2026-12-13 15:57:11,534 [MainThread  ] [INFO ]  >>> Epoch 3 starts.
+2026-12-13 15:57:11,601 [MainThread  ] [INFO ]  Epoch 3 | step 1/1032 | loss=0.3312 | 14.93 it/s
+2026-12-13 15:57:16,206 [MainThread  ] [INFO ]  Epoch 3 | step 50/1032 | loss=0.3295 | 10.70 it/s
+2026-12-13 15:57:21,153 [MainThread  ] [INFO ]  Epoch 3 | step 100/1032 | loss=0.1814 | 10.40 it/s
+2026-12-13 15:57:26,010 [MainThread  ] [INFO ]  Epoch 3 | step 150/1032 | loss=1.5565 | 10.36 it/s
+2026-12-13 15:57:30,958 [MainThread  ] [INFO ]  Epoch 3 | step 200/1032 | loss=0.3921 | 10.30 it/s
+2026-12-13 15:57:35,795 [MainThread  ] [INFO ]  Epoch 3 | step 250/1032 | loss=0.7057 | 10.30 it/s
+2026-12-13 15:57:40,682 [MainThread  ] [INFO ]  Epoch 3 | step 300/1032 | loss=0.5140 | 10.29 it/s
+2026-12-13 15:57:45,471 [MainThread  ] [INFO ]  Epoch 3 | step 350/1032 | loss=0.4139 | 10.31 it/s
+2026-12-13 15:57:50,352 [MainThread  ] [INFO ]  Epoch 3 | step 400/1032 | loss=0.4028 | 10.30 it/s
+2026-12-13 15:57:55,311 [MainThread  ] [INFO ]  Epoch 3 | step 450/1032 | loss=0.0213 | 10.28 it/s
+2026-12-13 15:58:00,166 [MainThread  ] [INFO ]  Epoch 3 | step 500/1032 | loss=0.6973 | 10.28 it/s
+2026-12-13 15:58:04,851 [MainThread  ] [INFO ]  Epoch 3 | step 550/1032 | loss=0.1671 | 10.32 it/s
+2026-12-13 15:58:09,842 [MainThread  ] [INFO ]  Epoch 3 | step 600/1032 | loss=0.2350 | 10.29 it/s
+2026-12-13 15:58:14,574 [MainThread  ] [INFO ]  Epoch 3 | step 650/1032 | loss=0.3479 | 10.31 it/s
+2026-12-13 15:58:19,621 [MainThread  ] [INFO ]  Epoch 3 | step 700/1032 | loss=0.0900 | 10.28 it/s
+2026-12-13 15:58:24,347 [MainThread  ] [INFO ]  Epoch 3 | step 750/1032 | loss=0.9198 | 10.30 it/s
+2026-12-13 15:58:29,021 [MainThread  ] [INFO ]  Epoch 3 | step 800/1032 | loss=0.6088 | 10.32 it/s
+2026-12-13 15:58:33,941 [MainThread  ] [INFO ]  Epoch 3 | step 850/1032 | loss=0.1589 | 10.31 it/s
+2026-12-13 15:58:38,792 [MainThread  ] [INFO ]  Epoch 3 | step 900/1032 | loss=0.0185 | 10.31 it/s
+2026-12-13 15:58:43,488 [MainThread  ] [INFO ]  Epoch 3 | step 950/1032 | loss=0.5572 | 10.33 it/s
+2026-12-13 15:58:48,651 [MainThread  ] [INFO ]  Epoch 3 | step 1000/1032 | loss=0.1543 | 10.30 it/s
+2026-12-13 15:58:51,880 [MainThread  ] [INFO ]  Epoch 3 | step 1032/1032 | loss=0.0052 | 10.28 it/s
+2026-12-13 15:58:51,881 [MainThread  ] [INFO ]  >>> current global steps: 4128
+2026-12-13 15:58:51,881 [MainThread  ] [INFO ]  >>> lr of epoch 3: 1.9259e-05
+2026-12-13 15:58:51,881 [MainThread  ] [INFO ]  >>> Average loss of epoch3: ner_0.226861, re_0.164407
+2026-12-13 15:58:51,881 [MainThread  ] [INFO ]  >>> Epoch 4 starts.
+2026-12-13 15:58:51,946 [MainThread  ] [INFO ]  Epoch 4 | step 1/1032 | loss=0.0396 | 15.36 it/s
+2026-12-13 15:58:56,559 [MainThread  ] [INFO ]  Epoch 4 | step 50/1032 | loss=0.6430 | 10.69 it/s
+2026-12-13 15:59:01,511 [MainThread  ] [INFO ]  Epoch 4 | step 100/1032 | loss=0.0652 | 10.38 it/s
+2026-12-13 15:59:06,369 [MainThread  ] [INFO ]  Epoch 4 | step 150/1032 | loss=0.9192 | 10.35 it/s
+2026-12-13 15:59:11,324 [MainThread  ] [INFO ]  Epoch 4 | step 200/1032 | loss=0.2244 | 10.29 it/s
+2026-12-13 15:59:16,166 [MainThread  ] [INFO ]  Epoch 4 | step 250/1032 | loss=0.5401 | 10.29 it/s
+2026-12-13 15:59:21,058 [MainThread  ] [INFO ]  Epoch 4 | step 300/1032 | loss=0.1852 | 10.28 it/s
+2026-12-13 15:59:25,825 [MainThread  ] [INFO ]  Epoch 4 | step 350/1032 | loss=0.3242 | 10.31 it/s
+2026-12-13 15:59:30,693 [MainThread  ] [INFO ]  Epoch 4 | step 400/1032 | loss=0.3073 | 10.31 it/s
+2026-12-13 15:59:35,623 [MainThread  ] [INFO ]  Epoch 4 | step 450/1032 | loss=0.0206 | 10.29 it/s
+2026-12-13 15:59:40,471 [MainThread  ] [INFO ]  Epoch 4 | step 500/1032 | loss=0.1461 | 10.29 it/s
+2026-12-13 15:59:45,162 [MainThread  ] [INFO ]  Epoch 4 | step 550/1032 | loss=0.2017 | 10.32 it/s
+2026-12-13 15:59:50,158 [MainThread  ] [INFO ]  Epoch 4 | step 600/1032 | loss=0.2058 | 10.30 it/s
+2026-12-13 15:59:54,886 [MainThread  ] [INFO ]  Epoch 4 | step 650/1032 | loss=0.1851 | 10.32 it/s
+2026-12-13 15:59:59,936 [MainThread  ] [INFO ]  Epoch 4 | step 700/1032 | loss=0.0389 | 10.29 it/s
+2026-12-13 16:00:04,664 [MainThread  ] [INFO ]  Epoch 4 | step 750/1032 | loss=0.2429 | 10.30 it/s
+2026-12-13 16:00:09,331 [MainThread  ] [INFO ]  Epoch 4 | step 800/1032 | loss=0.2586 | 10.33 it/s
+2026-12-13 16:00:14,248 [MainThread  ] [INFO ]  Epoch 4 | step 850/1032 | loss=0.0701 | 10.32 it/s
+2026-12-13 16:00:19,096 [MainThread  ] [INFO ]  Epoch 4 | step 900/1032 | loss=0.2015 | 10.32 it/s
+2026-12-13 16:00:23,796 [MainThread  ] [INFO ]  Epoch 4 | step 950/1032 | loss=0.8965 | 10.34 it/s
+2026-12-13 16:00:28,967 [MainThread  ] [INFO ]  Epoch 4 | step 1000/1032 | loss=0.0782 | 10.30 it/s
+2026-12-13 16:00:32,192 [MainThread  ] [INFO ]  Epoch 4 | step 1032/1032 | loss=0.0018 | 10.29 it/s
+2026-12-13 16:00:32,192 [MainThread  ] [INFO ]  >>> current global steps: 5160
+2026-12-13 16:00:32,192 [MainThread  ] [INFO ]  >>> lr of epoch 4: 1.8519e-05
+2026-12-13 16:00:32,192 [MainThread  ] [INFO ]  >>> Average loss of epoch4: ner_0.139489, re_0.127959
+2026-12-13 16:00:32,192 [MainThread  ] [INFO ]  >>> Epoch 5 starts.
+2026-12-13 16:00:32,257 [MainThread  ] [INFO ]  Epoch 5 | step 1/1032 | loss=0.0354 | 15.43 it/s
+2026-12-13 16:00:36,867 [MainThread  ] [INFO ]  Epoch 5 | step 50/1032 | loss=0.2077 | 10.70 it/s
+2026-12-13 16:00:41,808 [MainThread  ] [INFO ]  Epoch 5 | step 100/1032 | loss=0.0292 | 10.40 it/s
+2026-12-13 16:00:46,683 [MainThread  ] [INFO ]  Epoch 5 | step 150/1032 | loss=0.4321 | 10.35 it/s
+2026-12-13 16:00:51,640 [MainThread  ] [INFO ]  Epoch 5 | step 200/1032 | loss=0.0620 | 10.28 it/s
+2026-12-13 16:00:56,473 [MainThread  ] [INFO ]  Epoch 5 | step 250/1032 | loss=0.0963 | 10.30 it/s
+2026-12-13 16:01:01,359 [MainThread  ] [INFO ]  Epoch 5 | step 300/1032 | loss=0.1595 | 10.29 it/s
+2026-12-13 16:01:06,139 [MainThread  ] [INFO ]  Epoch 5 | step 350/1032 | loss=0.2232 | 10.31 it/s
+2026-12-13 16:01:11,000 [MainThread  ] [INFO ]  Epoch 5 | step 400/1032 | loss=0.1833 | 10.31 it/s
+2026-12-13 16:01:15,929 [MainThread  ] [INFO ]  Epoch 5 | step 450/1032 | loss=0.0002 | 10.29 it/s
+2026-12-13 16:01:20,777 [MainThread  ] [INFO ]  Epoch 5 | step 500/1032 | loss=0.2686 | 10.29 it/s
+2026-12-13 16:01:25,461 [MainThread  ] [INFO ]  Epoch 5 | step 550/1032 | loss=0.0329 | 10.33 it/s
+2026-12-13 16:01:30,448 [MainThread  ] [INFO ]  Epoch 5 | step 600/1032 | loss=0.3624 | 10.30 it/s
+2026-12-13 16:01:35,188 [MainThread  ] [INFO ]  Epoch 5 | step 650/1032 | loss=0.1135 | 10.32 it/s
+2026-12-13 16:01:40,240 [MainThread  ] [INFO ]  Epoch 5 | step 700/1032 | loss=0.0276 | 10.29 it/s
+2026-12-13 16:01:44,973 [MainThread  ] [INFO ]  Epoch 5 | step 750/1032 | loss=0.0675 | 10.30 it/s
+2026-12-13 16:01:49,635 [MainThread  ] [INFO ]  Epoch 5 | step 800/1032 | loss=0.1614 | 10.33 it/s
+2026-12-13 16:01:54,545 [MainThread  ] [INFO ]  Epoch 5 | step 850/1032 | loss=0.7905 | 10.32 it/s
+2026-12-13 16:01:59,390 [MainThread  ] [INFO ]  Epoch 5 | step 900/1032 | loss=0.0003 | 10.32 it/s
+2026-12-13 16:02:04,086 [MainThread  ] [INFO ]  Epoch 5 | step 950/1032 | loss=0.2122 | 10.34 it/s
+2026-12-13 16:02:09,245 [MainThread  ] [INFO ]  Epoch 5 | step 1000/1032 | loss=0.0159 | 10.30 it/s
+2026-12-13 16:02:12,489 [MainThread  ] [INFO ]  Epoch 5 | step 1032/1032 | loss=0.0010 | 10.29 it/s
+2026-12-13 16:02:12,489 [MainThread  ] [INFO ]  evaluate dev file.
+2026-12-13 16:02:12,489 [MainThread  ] [INFO ]  ***** Running evaluation  *****
+2026-12-13 16:02:12,489 [MainThread  ] [INFO ]    Batch size = 32
+2026-12-13 16:02:12,490 [MainThread  ] [INFO ]  loading from saves/sciner_models/pruner/biafencoder-spanlen12-rank768-hid768-span256-entnum3-18-lr2e-5/scierc-scibert-45/ent_pred_dev.json
+2026-12-13 16:02:12,615 [MainThread  ] [INFO ]  maxR: 108
+2026-12-13 16:02:12,615 [MainThread  ] [INFO ]  maxL: 293
+2026-12-13 16:02:12,615 [MainThread  ] [INFO ]    Num examples = 275
+2026-12-13 16:02:17,541 [MainThread  ] [INFO ]    Evaluation done in total 4.925403 secs (55.832994 example per second)
+2026-12-13 16:02:17,541 [MainThread  ] [INFO ]  Result:ner_p:0.7552, ner_r:0.7115, ner_f1:0.7327; rel_p:0.5740, rel_r:0.3495, rel_f1:0.4344; rel_p+:0.4801, rel_r+:0.2923, rel_f1+:0.3634
+2026-12-13 16:02:17,544 [MainThread  ] [INFO ]  Configuration saved in /tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-6192/config.json
+2026-12-13 16:02:17,701 [MainThread  ] [INFO ]  Model weights saved in /tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-6192/pytorch_model.bin
+2026-12-13 16:02:18,010 [MainThread  ] [INFO ]  Saving model checkpoint to /tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-6192
+2026-12-13 16:02:18,011 [MainThread  ] [INFO ]  Deleting older checkpoint [/tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-3096] due to args.save_total_limit
+2026-12-13 16:02:18,045 [MainThread  ] [INFO ]  >>> current global steps: 6192
+2026-12-13 16:02:18,045 [MainThread  ] [INFO ]  >>> lr of epoch 5: 1.7778e-05
+2026-12-13 16:02:18,045 [MainThread  ] [INFO ]  >>> Average loss of epoch5: ner_0.080496, re_0.094197
+2026-12-13 16:02:18,045 [MainThread  ] [INFO ]  >>> Epoch 6 starts.
+2026-12-13 16:02:18,113 [MainThread  ] [INFO ]  Epoch 6 | step 1/1032 | loss=0.2068 | 14.78 it/s
+2026-12-13 16:02:22,726 [MainThread  ] [INFO ]  Epoch 6 | step 50/1032 | loss=0.0716 | 10.68 it/s
+2026-12-13 16:02:27,694 [MainThread  ] [INFO ]  Epoch 6 | step 100/1032 | loss=0.0111 | 10.36 it/s
+2026-12-13 16:02:32,566 [MainThread  ] [INFO ]  Epoch 6 | step 150/1032 | loss=0.3032 | 10.33 it/s
+2026-12-13 16:02:37,527 [MainThread  ] [INFO ]  Epoch 6 | step 200/1032 | loss=0.3954 | 10.27 it/s
+2026-12-13 16:02:42,336 [MainThread  ] [INFO ]  Epoch 6 | step 250/1032 | loss=0.0873 | 10.29 it/s
+2026-12-13 16:02:47,224 [MainThread  ] [INFO ]  Epoch 6 | step 300/1032 | loss=0.2073 | 10.28 it/s
+2026-12-13 16:02:51,995 [MainThread  ] [INFO ]  Epoch 6 | step 350/1032 | loss=0.1951 | 10.31 it/s
+2026-12-13 16:02:56,867 [MainThread  ] [INFO ]  Epoch 6 | step 400/1032 | loss=0.0342 | 10.30 it/s
+2026-12-13 16:03:01,807 [MainThread  ] [INFO ]  Epoch 6 | step 450/1032 | loss=0.0011 | 10.28 it/s
+2026-12-13 16:03:06,655 [MainThread  ] [INFO ]  Epoch 6 | step 500/1032 | loss=0.1937 | 10.29 it/s
+2026-12-13 16:03:11,362 [MainThread  ] [INFO ]  Epoch 6 | step 550/1032 | loss=0.0165 | 10.32 it/s
+2026-12-13 16:03:16,346 [MainThread  ] [INFO ]  Epoch 6 | step 600/1032 | loss=0.3554 | 10.29 it/s
+2026-12-13 16:03:21,081 [MainThread  ] [INFO ]  Epoch 6 | step 650/1032 | loss=0.1241 | 10.31 it/s
+2026-12-13 16:03:26,121 [MainThread  ] [INFO ]  Epoch 6 | step 700/1032 | loss=0.0469 | 10.28 it/s
+2026-12-13 16:03:30,856 [MainThread  ] [INFO ]  Epoch 6 | step 750/1032 | loss=0.0465 | 10.30 it/s
+2026-12-13 16:03:35,534 [MainThread  ] [INFO ]  Epoch 6 | step 800/1032 | loss=0.0754 | 10.32 it/s
+2026-12-13 16:03:40,453 [MainThread  ] [INFO ]  Epoch 6 | step 850/1032 | loss=0.0451 | 10.31 it/s
+2026-12-13 16:03:45,295 [MainThread  ] [INFO ]  Epoch 6 | step 900/1032 | loss=0.0001 | 10.32 it/s
+2026-12-13 16:03:49,991 [MainThread  ] [INFO ]  Epoch 6 | step 950/1032 | loss=0.1456 | 10.33 it/s
+2026-12-13 16:03:55,150 [MainThread  ] [INFO ]  Epoch 6 | step 1000/1032 | loss=0.0238 | 10.30 it/s
+2026-12-13 16:03:58,377 [MainThread  ] [INFO ]  Epoch 6 | step 1032/1032 | loss=0.0001 | 10.29 it/s
+2026-12-13 16:03:58,377 [MainThread  ] [INFO ]  >>> current global steps: 7224
+2026-12-13 16:03:58,377 [MainThread  ] [INFO ]  >>> lr of epoch 6: 1.7037e-05
+2026-12-13 16:03:58,377 [MainThread  ] [INFO ]  >>> Average loss of epoch6: ner_0.052610, re_0.071341
+2026-12-13 16:03:58,377 [MainThread  ] [INFO ]  >>> Epoch 7 starts.
+2026-12-13 16:03:58,442 [MainThread  ] [INFO ]  Epoch 7 | step 1/1032 | loss=0.0699 | 15.45 it/s
+2026-12-13 16:04:03,062 [MainThread  ] [INFO ]  Epoch 7 | step 50/1032 | loss=0.0521 | 10.67 it/s
+2026-12-13 16:04:08,013 [MainThread  ] [INFO ]  Epoch 7 | step 100/1032 | loss=0.0093 | 10.38 it/s
+2026-12-13 16:04:12,889 [MainThread  ] [INFO ]  Epoch 7 | step 150/1032 | loss=0.2844 | 10.34 it/s
+2026-12-13 16:04:17,856 [MainThread  ] [INFO ]  Epoch 7 | step 200/1032 | loss=0.0236 | 10.27 it/s
+2026-12-13 16:04:22,689 [MainThread  ] [INFO ]  Epoch 7 | step 250/1032 | loss=0.1410 | 10.28 it/s
+2026-12-13 16:04:27,571 [MainThread  ] [INFO ]  Epoch 7 | step 300/1032 | loss=0.0865 | 10.28 it/s
+2026-12-13 16:04:32,339 [MainThread  ] [INFO ]  Epoch 7 | step 350/1032 | loss=0.1818 | 10.31 it/s
+2026-12-13 16:04:37,215 [MainThread  ] [INFO ]  Epoch 7 | step 400/1032 | loss=0.0194 | 10.30 it/s
+2026-12-13 16:04:42,151 [MainThread  ] [INFO ]  Epoch 7 | step 450/1032 | loss=0.0002 | 10.28 it/s
+2026-12-13 16:04:46,993 [MainThread  ] [INFO ]  Epoch 7 | step 500/1032 | loss=0.3591 | 10.28 it/s
+2026-12-13 16:04:51,677 [MainThread  ] [INFO ]  Epoch 7 | step 550/1032 | loss=0.0072 | 10.32 it/s
+2026-12-13 16:04:56,658 [MainThread  ] [INFO ]  Epoch 7 | step 600/1032 | loss=0.1821 | 10.30 it/s
+2026-12-13 16:05:01,382 [MainThread  ] [INFO ]  Epoch 7 | step 650/1032 | loss=0.1042 | 10.32 it/s
+2026-12-13 16:05:06,415 [MainThread  ] [INFO ]  Epoch 7 | step 700/1032 | loss=0.0255 | 10.29 it/s
+2026-12-13 16:05:11,143 [MainThread  ] [INFO ]  Epoch 7 | step 750/1032 | loss=0.0192 | 10.31 it/s
+2026-12-13 16:05:15,820 [MainThread  ] [INFO ]  Epoch 7 | step 800/1032 | loss=0.0209 | 10.33 it/s
+2026-12-13 16:05:20,732 [MainThread  ] [INFO ]  Epoch 7 | step 850/1032 | loss=0.1655 | 10.32 it/s
+2026-12-13 16:05:25,604 [MainThread  ] [INFO ]  Epoch 7 | step 900/1032 | loss=0.0000 | 10.32 it/s
+2026-12-13 16:05:30,263 [MainThread  ] [INFO ]  Epoch 7 | step 950/1032 | loss=0.0836 | 10.34 it/s
+2026-12-13 16:05:35,433 [MainThread  ] [INFO ]  Epoch 7 | step 1000/1032 | loss=0.0051 | 10.30 it/s
+2026-12-13 16:05:38,663 [MainThread  ] [INFO ]  Epoch 7 | step 1032/1032 | loss=0.0001 | 10.29 it/s
+2026-12-13 16:05:38,663 [MainThread  ] [INFO ]  >>> current global steps: 8256
+2026-12-13 16:05:38,664 [MainThread  ] [INFO ]  >>> lr of epoch 7: 1.6296e-05
+2026-12-13 16:05:38,664 [MainThread  ] [INFO ]  >>> Average loss of epoch7: ner_0.042302, re_0.054717
+2026-12-13 16:05:38,664 [MainThread  ] [INFO ]  >>> Epoch 8 starts.
+2026-12-13 16:05:38,729 [MainThread  ] [INFO ]  Epoch 8 | step 1/1032 | loss=0.0288 | 15.41 it/s
+2026-12-13 16:05:43,332 [MainThread  ] [INFO ]  Epoch 8 | step 50/1032 | loss=0.0515 | 10.71 it/s
+2026-12-13 16:05:48,272 [MainThread  ] [INFO ]  Epoch 8 | step 100/1032 | loss=0.0062 | 10.41 it/s
+2026-12-13 16:05:53,135 [MainThread  ] [INFO ]  Epoch 8 | step 150/1032 | loss=0.4049 | 10.37 it/s
+2026-12-13 16:05:58,124 [MainThread  ] [INFO ]  Epoch 8 | step 200/1032 | loss=0.0086 | 10.28 it/s
+2026-12-13 16:06:02,984 [MainThread  ] [INFO ]  Epoch 8 | step 250/1032 | loss=0.1384 | 10.28 it/s
+2026-12-13 16:06:07,901 [MainThread  ] [INFO ]  Epoch 8 | step 300/1032 | loss=0.0524 | 10.26 it/s
+2026-12-13 16:06:12,692 [MainThread  ] [INFO ]  Epoch 8 | step 350/1032 | loss=0.0776 | 10.29 it/s
+2026-12-13 16:06:17,571 [MainThread  ] [INFO ]  Epoch 8 | step 400/1032 | loss=0.0142 | 10.28 it/s
+2026-12-13 16:06:22,514 [MainThread  ] [INFO ]  Epoch 8 | step 450/1032 | loss=0.0000 | 10.26 it/s
+2026-12-13 16:06:27,346 [MainThread  ] [INFO ]  Epoch 8 | step 500/1032 | loss=0.0619 | 10.27 it/s
+2026-12-13 16:06:32,027 [MainThread  ] [INFO ]  Epoch 8 | step 550/1032 | loss=0.0051 | 10.31 it/s
+2026-12-13 16:06:36,995 [MainThread  ] [INFO ]  Epoch 8 | step 600/1032 | loss=0.1370 | 10.29 it/s
+2026-12-13 16:06:41,734 [MainThread  ] [INFO ]  Epoch 8 | step 650/1032 | loss=0.0315 | 10.31 it/s
+2026-12-13 16:06:46,765 [MainThread  ] [INFO ]  Epoch 8 | step 700/1032 | loss=0.0041 | 10.28 it/s
+2026-12-13 16:06:51,497 [MainThread  ] [INFO ]  Epoch 8 | step 750/1032 | loss=0.0057 | 10.30 it/s
+2026-12-13 16:06:56,159 [MainThread  ] [INFO ]  Epoch 8 | step 800/1032 | loss=0.0082 | 10.32 it/s
+2026-12-13 16:07:01,061 [MainThread  ] [INFO ]  Epoch 8 | step 850/1032 | loss=0.0147 | 10.32 it/s
+2026-12-13 16:07:05,909 [MainThread  ] [INFO ]  Epoch 8 | step 900/1032 | loss=0.0000 | 10.32 it/s
+2026-12-13 16:07:10,626 [MainThread  ] [INFO ]  Epoch 8 | step 950/1032 | loss=0.0655 | 10.33 it/s
+2026-12-13 16:07:15,790 [MainThread  ] [INFO ]  Epoch 8 | step 1000/1032 | loss=0.0056 | 10.30 it/s
+2026-12-13 16:07:19,009 [MainThread  ] [INFO ]  Epoch 8 | step 1032/1032 | loss=0.0000 | 10.28 it/s
+2026-12-13 16:07:19,009 [MainThread  ] [INFO ]  evaluate dev file.
+2026-12-13 16:07:19,009 [MainThread  ] [INFO ]  ***** Running evaluation  *****
+2026-12-13 16:07:19,009 [MainThread  ] [INFO ]    Batch size = 32
+2026-12-13 16:07:19,009 [MainThread  ] [INFO ]  loading from saves/sciner_models/pruner/biafencoder-spanlen12-rank768-hid768-span256-entnum3-18-lr2e-5/scierc-scibert-45/ent_pred_dev.json
+2026-12-13 16:07:19,131 [MainThread  ] [INFO ]  maxR: 108
+2026-12-13 16:07:19,131 [MainThread  ] [INFO ]  maxL: 293
+2026-12-13 16:07:19,131 [MainThread  ] [INFO ]    Num examples = 275
+2026-12-13 16:07:24,064 [MainThread  ] [INFO ]    Evaluation done in total 4.932251 secs (55.755471 example per second)
+2026-12-13 16:07:24,064 [MainThread  ] [INFO ]  Result:ner_p:0.7271, ner_r:0.7324, ner_f1:0.7297; rel_p:0.6000, rel_r:0.4352, rel_f1:0.5045; rel_p+:0.4758, rel_r+:0.3451, rel_f1+:0.4000
+2026-12-13 16:07:24,066 [MainThread  ] [INFO ]  Configuration saved in /tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-9288/config.json
+2026-12-13 16:07:24,224 [MainThread  ] [INFO ]  Model weights saved in /tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-9288/pytorch_model.bin
+2026-12-13 16:07:24,533 [MainThread  ] [INFO ]  Saving model checkpoint to /tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-9288
+2026-12-13 16:07:24,533 [MainThread  ] [INFO ]  Deleting older checkpoint [/tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-6192] due to args.save_total_limit
+2026-12-13 16:07:24,566 [MainThread  ] [INFO ]  >>> current global steps: 9288
+2026-12-13 16:07:24,566 [MainThread  ] [INFO ]  >>> lr of epoch 8: 1.5556e-05
+2026-12-13 16:07:24,566 [MainThread  ] [INFO ]  >>> Average loss of epoch8: ner_0.034564, re_0.037837
+2026-12-13 16:07:24,566 [MainThread  ] [INFO ]  >>> Epoch 9 starts.
+2026-12-13 16:07:24,634 [MainThread  ] [INFO ]  Epoch 9 | step 1/1032 | loss=0.0008 | 14.73 it/s
+2026-12-13 16:07:29,253 [MainThread  ] [INFO ]  Epoch 9 | step 50/1032 | loss=0.3711 | 10.67 it/s
+2026-12-13 16:07:34,144 [MainThread  ] [INFO ]  Epoch 9 | step 100/1032 | loss=0.0677 | 10.44 it/s
+2026-12-13 16:07:38,933 [MainThread  ] [INFO ]  Epoch 9 | step 150/1032 | loss=0.1089 | 10.44 it/s
+2026-12-13 16:07:43,821 [MainThread  ] [INFO ]  Epoch 9 | step 200/1032 | loss=0.1680 | 10.39 it/s
+2026-12-13 16:07:48,571 [MainThread  ] [INFO ]  Epoch 9 | step 250/1032 | loss=0.0237 | 10.41 it/s
+2026-12-13 16:07:53,385 [MainThread  ] [INFO ]  Epoch 9 | step 300/1032 | loss=0.0789 | 10.41 it/s
+2026-12-13 16:07:58,105 [MainThread  ] [INFO ]  Epoch 9 | step 350/1032 | loss=0.0985 | 10.44 it/s
+2026-12-13 16:08:02,904 [MainThread  ] [INFO ]  Epoch 9 | step 400/1032 | loss=0.0102 | 10.43 it/s
+2026-12-13 16:08:07,753 [MainThread  ] [INFO ]  Epoch 9 | step 450/1032 | loss=0.0000 | 10.42 it/s
+2026-12-13 16:08:12,531 [MainThread  ] [INFO ]  Epoch 9 | step 500/1032 | loss=0.2165 | 10.42 it/s
+2026-12-13 16:08:17,129 [MainThread  ] [INFO ]  Epoch 9 | step 550/1032 | loss=0.0013 | 10.46 it/s
+2026-12-13 16:08:22,032 [MainThread  ] [INFO ]  Epoch 9 | step 600/1032 | loss=0.2561 | 10.44 it/s
+2026-12-13 16:08:26,682 [MainThread  ] [INFO ]  Epoch 9 | step 650/1032 | loss=0.0522 | 10.46 it/s
+2026-12-13 16:08:31,652 [MainThread  ] [INFO ]  Epoch 9 | step 700/1032 | loss=0.0007 | 10.43 it/s
+2026-12-13 16:08:36,305 [MainThread  ] [INFO ]  Epoch 9 | step 750/1032 | loss=0.0435 | 10.45 it/s
+2026-12-13 16:08:40,888 [MainThread  ] [INFO ]  Epoch 9 | step 800/1032 | loss=0.0060 | 10.48 it/s
+2026-12-13 16:08:45,718 [MainThread  ] [INFO ]  Epoch 9 | step 850/1032 | loss=0.0071 | 10.47 it/s
+2026-12-13 16:08:50,479 [MainThread  ] [INFO ]  Epoch 9 | step 900/1032 | loss=0.0001 | 10.48 it/s
+2026-12-13 16:08:55,092 [MainThread  ] [INFO ]  Epoch 9 | step 950/1032 | loss=0.0180 | 10.49 it/s
+2026-12-13 16:09:00,162 [MainThread  ] [INFO ]  Epoch 9 | step 1000/1032 | loss=0.0012 | 10.46 it/s
+2026-12-13 16:09:03,332 [MainThread  ] [INFO ]  Epoch 9 | step 1032/1032 | loss=0.0000 | 10.45 it/s
+2026-12-13 16:09:03,332 [MainThread  ] [INFO ]  >>> current global steps: 10320
+2026-12-13 16:09:03,332 [MainThread  ] [INFO ]  >>> lr of epoch 9: 1.4815e-05
+2026-12-13 16:09:03,333 [MainThread  ] [INFO ]  >>> Average loss of epoch9: ner_0.018087, re_0.028824
+2026-12-13 16:09:03,333 [MainThread  ] [INFO ]  >>> Epoch 10 starts.
+2026-12-13 16:09:03,396 [MainThread  ] [INFO ]  Epoch 10 | step 1/1032 | loss=0.0000 | 15.89 it/s
+2026-12-13 16:09:07,920 [MainThread  ] [INFO ]  Epoch 10 | step 50/1032 | loss=0.0585 | 10.90 it/s
+2026-12-13 16:09:12,775 [MainThread  ] [INFO ]  Epoch 10 | step 100/1032 | loss=0.0010 | 10.59 it/s
+2026-12-13 16:09:17,560 [MainThread  ] [INFO ]  Epoch 10 | step 150/1032 | loss=0.0555 | 10.54 it/s
+2026-12-13 16:09:22,431 [MainThread  ] [INFO ]  Epoch 10 | step 200/1032 | loss=0.0062 | 10.47 it/s
+2026-12-13 16:09:27,188 [MainThread  ] [INFO ]  Epoch 10 | step 250/1032 | loss=0.3010 | 10.48 it/s
+2026-12-13 16:09:31,994 [MainThread  ] [INFO ]  Epoch 10 | step 300/1032 | loss=0.0224 | 10.47 it/s
+2026-12-13 16:09:36,702 [MainThread  ] [INFO ]  Epoch 10 | step 350/1032 | loss=0.1013 | 10.49 it/s
+2026-12-13 16:09:41,490 [MainThread  ] [INFO ]  Epoch 10 | step 400/1032 | loss=0.0018 | 10.48 it/s
+2026-12-13 16:09:46,338 [MainThread  ] [INFO ]  Epoch 10 | step 450/1032 | loss=0.0000 | 10.46 it/s
+2026-12-13 16:09:51,115 [MainThread  ] [INFO ]  Epoch 10 | step 500/1032 | loss=0.0948 | 10.46 it/s
+2026-12-13 16:09:55,725 [MainThread  ] [INFO ]  Epoch 10 | step 550/1032 | loss=0.0014 | 10.50 it/s
+2026-12-13 16:10:00,625 [MainThread  ] [INFO ]  Epoch 10 | step 600/1032 | loss=0.1381 | 10.47 it/s
+2026-12-13 16:10:05,268 [MainThread  ] [INFO ]  Epoch 10 | step 650/1032 | loss=0.0053 | 10.49 it/s
+2026-12-13 16:10:10,220 [MainThread  ] [INFO ]  Epoch 10 | step 700/1032 | loss=0.0111 | 10.47 it/s
+2026-12-13 16:10:14,866 [MainThread  ] [INFO ]  Epoch 10 | step 750/1032 | loss=0.0002 | 10.48 it/s
+2026-12-13 16:10:19,451 [MainThread  ] [INFO ]  Epoch 10 | step 800/1032 | loss=0.0049 | 10.51 it/s
+2026-12-13 16:10:24,282 [MainThread  ] [INFO ]  Epoch 10 | step 850/1032 | loss=0.1174 | 10.50 it/s
+2026-12-13 16:10:29,033 [MainThread  ] [INFO ]  Epoch 10 | step 900/1032 | loss=0.0000 | 10.50 it/s
+2026-12-13 16:10:33,646 [MainThread  ] [INFO ]  Epoch 10 | step 950/1032 | loss=0.0759 | 10.52 it/s
+2026-12-13 16:10:38,720 [MainThread  ] [INFO ]  Epoch 10 | step 1000/1032 | loss=0.0084 | 10.48 it/s
+2026-12-13 16:10:41,889 [MainThread  ] [INFO ]  Epoch 10 | step 1032/1032 | loss=0.0000 | 10.47 it/s
+2026-12-13 16:10:41,890 [MainThread  ] [INFO ]  >>> current global steps: 11352
+2026-12-13 16:10:41,890 [MainThread  ] [INFO ]  >>> lr of epoch 10: 1.4074e-05
+2026-12-13 16:10:41,890 [MainThread  ] [INFO ]  >>> Average loss of epoch10: ner_0.018882, re_0.021879
+2026-12-13 16:10:41,890 [MainThread  ] [INFO ]  >>> Epoch 11 starts.
+2026-12-13 16:10:41,953 [MainThread  ] [INFO ]  Epoch 11 | step 1/1032 | loss=0.0161 | 15.89 it/s
+2026-12-13 16:10:46,476 [MainThread  ] [INFO ]  Epoch 11 | step 50/1032 | loss=0.0219 | 10.90 it/s
+2026-12-13 16:10:51,332 [MainThread  ] [INFO ]  Epoch 11 | step 100/1032 | loss=0.0001 | 10.59 it/s
+2026-12-13 16:10:56,116 [MainThread  ] [INFO ]  Epoch 11 | step 150/1032 | loss=0.0223 | 10.54 it/s
+2026-12-13 16:11:00,974 [MainThread  ] [INFO ]  Epoch 11 | step 200/1032 | loss=0.3546 | 10.48 it/s
+2026-12-13 16:11:05,712 [MainThread  ] [INFO ]  Epoch 11 | step 250/1032 | loss=0.0127 | 10.49 it/s
+2026-12-13 16:11:10,504 [MainThread  ] [INFO ]  Epoch 11 | step 300/1032 | loss=0.0393 | 10.48 it/s
+2026-12-13 16:11:15,192 [MainThread  ] [INFO ]  Epoch 11 | step 350/1032 | loss=0.0314 | 10.51 it/s
+2026-12-13 16:11:19,972 [MainThread  ] [INFO ]  Epoch 11 | step 400/1032 | loss=0.0006 | 10.50 it/s
+2026-12-13 16:11:24,813 [MainThread  ] [INFO ]  Epoch 11 | step 450/1032 | loss=0.0000 | 10.48 it/s
+2026-12-13 16:11:29,580 [MainThread  ] [INFO ]  Epoch 11 | step 500/1032 | loss=0.0217 | 10.48 it/s
+2026-12-13 16:11:34,178 [MainThread  ] [INFO ]  Epoch 11 | step 550/1032 | loss=0.0007 | 10.52 it/s
+2026-12-13 16:11:39,081 [MainThread  ] [INFO ]  Epoch 11 | step 600/1032 | loss=0.1245 | 10.49 it/s
+2026-12-13 16:11:43,735 [MainThread  ] [INFO ]  Epoch 11 | step 650/1032 | loss=0.0607 | 10.51 it/s
+2026-12-13 16:11:48,700 [MainThread  ] [INFO ]  Epoch 11 | step 700/1032 | loss=0.1059 | 10.48 it/s
+2026-12-13 16:11:53,342 [MainThread  ] [INFO ]  Epoch 11 | step 750/1032 | loss=0.0002 | 10.50 it/s
+2026-12-13 16:11:57,919 [MainThread  ] [INFO ]  Epoch 11 | step 800/1032 | loss=0.0606 | 10.52 it/s
+2026-12-13 16:12:02,749 [MainThread  ] [INFO ]  Epoch 11 | step 850/1032 | loss=0.0009 | 10.51 it/s
+2026-12-13 16:12:07,498 [MainThread  ] [INFO ]  Epoch 11 | step 900/1032 | loss=0.0000 | 10.51 it/s
+2026-12-13 16:12:12,116 [MainThread  ] [INFO ]  Epoch 11 | step 950/1032 | loss=0.0338 | 10.53 it/s
+2026-12-13 16:12:17,188 [MainThread  ] [INFO ]  Epoch 11 | step 1000/1032 | loss=0.0003 | 10.49 it/s
+2026-12-13 16:12:20,353 [MainThread  ] [INFO ]  Epoch 11 | step 1032/1032 | loss=0.0000 | 10.48 it/s
+2026-12-13 16:12:20,353 [MainThread  ] [INFO ]  evaluate dev file.
+2026-12-13 16:12:20,353 [MainThread  ] [INFO ]  ***** Running evaluation  *****
+2026-12-13 16:12:20,353 [MainThread  ] [INFO ]    Batch size = 32
+2026-12-13 16:12:20,353 [MainThread  ] [INFO ]  loading from saves/sciner_models/pruner/biafencoder-spanlen12-rank768-hid768-span256-entnum3-18-lr2e-5/scierc-scibert-45/ent_pred_dev.json
+2026-12-13 16:12:20,874 [MainThread  ] [INFO ]  maxR: 108
+2026-12-13 16:12:20,874 [MainThread  ] [INFO ]  maxL: 293
+2026-12-13 16:12:20,875 [MainThread  ] [INFO ]    Num examples = 275
+2026-12-13 16:12:25,873 [MainThread  ] [INFO ]    Evaluation done in total 4.998165 secs (55.020190 example per second)
+2026-12-13 16:12:25,873 [MainThread  ] [INFO ]  Result:ner_p:0.7448, ner_r:0.7485, ner_f1:0.7466; rel_p:0.5880, rel_r:0.5363, rel_f1:0.5609; rel_p+:0.4771, rel_r+:0.4352, rel_f1+:0.4552
+2026-12-13 16:12:25,876 [MainThread  ] [INFO ]  Configuration saved in /tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-12384/config.json
+2026-12-13 16:12:26,036 [MainThread  ] [INFO ]  Model weights saved in /tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-12384/pytorch_model.bin
+2026-12-13 16:12:26,344 [MainThread  ] [INFO ]  Saving model checkpoint to /tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-12384
+2026-12-13 16:12:26,344 [MainThread  ] [INFO ]  Deleting older checkpoint [/tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-9288] due to args.save_total_limit
+2026-12-13 16:12:26,378 [MainThread  ] [INFO ]  >>> current global steps: 12384
+2026-12-13 16:12:26,378 [MainThread  ] [INFO ]  >>> lr of epoch 11: 1.3333e-05
+2026-12-13 16:12:26,378 [MainThread  ] [INFO ]  >>> Average loss of epoch11: ner_0.014241, re_0.017301
+2026-12-13 16:12:26,378 [MainThread  ] [INFO ]  >>> Epoch 12 starts.
+2026-12-13 16:12:26,444 [MainThread  ] [INFO ]  Epoch 12 | step 1/1032 | loss=0.0003 | 15.15 it/s
+2026-12-13 16:12:30,914 [MainThread  ] [INFO ]  Epoch 12 | step 50/1032 | loss=0.1085 | 11.02 it/s
+2026-12-13 16:12:35,733 [MainThread  ] [INFO ]  Epoch 12 | step 100/1032 | loss=0.0044 | 10.69 it/s
+2026-12-13 16:12:40,468 [MainThread  ] [INFO ]  Epoch 12 | step 150/1032 | loss=0.0250 | 10.65 it/s
+2026-12-13 16:12:45,279 [MainThread  ] [INFO ]  Epoch 12 | step 200/1032 | loss=0.0393 | 10.58 it/s
+2026-12-13 16:12:49,963 [MainThread  ] [INFO ]  Epoch 12 | step 250/1032 | loss=0.0008 | 10.60 it/s
+2026-12-13 16:12:54,705 [MainThread  ] [INFO ]  Epoch 12 | step 300/1032 | loss=0.0110 | 10.59 it/s
+2026-12-13 16:12:59,390 [MainThread  ] [INFO ]  Epoch 12 | step 350/1032 | loss=0.0279 | 10.60 it/s
+2026-12-13 16:13:04,103 [MainThread  ] [INFO ]  Epoch 12 | step 400/1032 | loss=0.0012 | 10.60 it/s
+2026-12-13 16:13:08,871 [MainThread  ] [INFO ]  Epoch 12 | step 450/1032 | loss=0.0000 | 10.59 it/s
+2026-12-13 16:13:13,566 [MainThread  ] [INFO ]  Epoch 12 | step 500/1032 | loss=0.0438 | 10.60 it/s
+2026-12-13 16:13:18,100 [MainThread  ] [INFO ]  Epoch 12 | step 550/1032 | loss=0.0004 | 10.63 it/s
+2026-12-13 16:13:22,882 [MainThread  ] [INFO ]  Epoch 12 | step 600/1032 | loss=0.0885 | 10.62 it/s
+2026-12-13 16:13:27,463 [MainThread  ] [INFO ]  Epoch 12 | step 650/1032 | loss=0.0022 | 10.64 it/s
+2026-12-13 16:13:32,317 [MainThread  ] [INFO ]  Epoch 12 | step 700/1032 | loss=0.0003 | 10.62 it/s
+2026-12-13 16:13:36,912 [MainThread  ] [INFO ]  Epoch 12 | step 750/1032 | loss=0.0002 | 10.63 it/s
+2026-12-13 16:13:41,436 [MainThread  ] [INFO ]  Epoch 12 | step 800/1032 | loss=0.0407 | 10.66 it/s
+2026-12-13 16:13:46,172 [MainThread  ] [INFO ]  Epoch 12 | step 850/1032 | loss=0.0012 | 10.65 it/s
+2026-12-13 16:13:50,858 [MainThread  ] [INFO ]  Epoch 12 | step 900/1032 | loss=0.0000 | 10.65 it/s
+2026-12-13 16:13:55,392 [MainThread  ] [INFO ]  Epoch 12 | step 950/1032 | loss=0.0698 | 10.67 it/s
+2026-12-13 16:14:00,420 [MainThread  ] [INFO ]  Epoch 12 | step 1000/1032 | loss=0.0003 | 10.63 it/s
+2026-12-13 16:14:03,553 [MainThread  ] [INFO ]  Epoch 12 | step 1032/1032 | loss=0.0000 | 10.62 it/s
+2026-12-13 16:14:03,553 [MainThread  ] [INFO ]  >>> current global steps: 13416
+2026-12-13 16:14:03,553 [MainThread  ] [INFO ]  >>> lr of epoch 12: 1.2593e-05
+2026-12-13 16:14:03,553 [MainThread  ] [INFO ]  >>> Average loss of epoch12: ner_0.010025, re_0.013645
+2026-12-13 16:14:03,553 [MainThread  ] [INFO ]  >>> Epoch 13 starts.
+2026-12-13 16:14:03,616 [MainThread  ] [INFO ]  Epoch 13 | step 1/1032 | loss=0.0015 | 15.93 it/s
+2026-12-13 16:14:08,082 [MainThread  ] [INFO ]  Epoch 13 | step 50/1032 | loss=0.0004 | 11.04 it/s
+2026-12-13 16:14:12,874 [MainThread  ] [INFO ]  Epoch 13 | step 100/1032 | loss=0.0026 | 10.73 it/s
+2026-12-13 16:14:17,576 [MainThread  ] [INFO ]  Epoch 13 | step 150/1032 | loss=0.0641 | 10.70 it/s
+2026-12-13 16:14:22,384 [MainThread  ] [INFO ]  Epoch 13 | step 200/1032 | loss=0.0002 | 10.62 it/s
+2026-12-13 16:14:27,064 [MainThread  ] [INFO ]  Epoch 13 | step 250/1032 | loss=0.0001 | 10.63 it/s
+2026-12-13 16:14:31,807 [MainThread  ] [INFO ]  Epoch 13 | step 300/1032 | loss=0.0028 | 10.62 it/s
+2026-12-13 16:14:36,457 [MainThread  ] [INFO ]  Epoch 13 | step 350/1032 | loss=0.0025 | 10.64 it/s
+2026-12-13 16:14:41,187 [MainThread  ] [INFO ]  Epoch 13 | step 400/1032 | loss=0.0001 | 10.63 it/s
+2026-12-13 16:14:45,960 [MainThread  ] [INFO ]  Epoch 13 | step 450/1032 | loss=0.0000 | 10.61 it/s
+2026-12-13 16:14:50,662 [MainThread  ] [INFO ]  Epoch 13 | step 500/1032 | loss=0.1047 | 10.61 it/s
+2026-12-13 16:14:55,209 [MainThread  ] [INFO ]  Epoch 13 | step 550/1032 | loss=0.0005 | 10.65 it/s
+2026-12-13 16:14:59,997 [MainThread  ] [INFO ]  Epoch 13 | step 600/1032 | loss=0.0414 | 10.63 it/s
+2026-12-13 16:15:04,584 [MainThread  ] [INFO ]  Epoch 13 | step 650/1032 | loss=0.0086 | 10.65 it/s
+2026-12-13 16:15:09,437 [MainThread  ] [INFO ]  Epoch 13 | step 700/1032 | loss=0.0000 | 10.62 it/s
+2026-12-13 16:15:14,036 [MainThread  ] [INFO ]  Epoch 13 | step 750/1032 | loss=0.0000 | 10.64 it/s
+2026-12-13 16:15:18,566 [MainThread  ] [INFO ]  Epoch 13 | step 800/1032 | loss=0.0317 | 10.66 it/s
+2026-12-13 16:15:23,312 [MainThread  ] [INFO ]  Epoch 13 | step 850/1032 | loss=0.0021 | 10.66 it/s
+2026-12-13 16:15:28,002 [MainThread  ] [INFO ]  Epoch 13 | step 900/1032 | loss=0.0000 | 10.66 it/s
+2026-12-13 16:15:32,544 [MainThread  ] [INFO ]  Epoch 13 | step 950/1032 | loss=0.0132 | 10.68 it/s
+2026-12-13 16:15:37,590 [MainThread  ] [INFO ]  Epoch 13 | step 1000/1032 | loss=0.0002 | 10.63 it/s
+2026-12-13 16:15:40,727 [MainThread  ] [INFO ]  Epoch 13 | step 1032/1032 | loss=0.0000 | 10.62 it/s
+2026-12-13 16:15:40,727 [MainThread  ] [INFO ]  >>> current global steps: 14448
+2026-12-13 16:15:40,727 [MainThread  ] [INFO ]  >>> lr of epoch 13: 1.1852e-05
+2026-12-13 16:15:40,727 [MainThread  ] [INFO ]  >>> Average loss of epoch13: ner_0.010872, re_0.009639
+2026-12-13 16:15:40,727 [MainThread  ] [INFO ]  >>> Epoch 14 starts.
+2026-12-13 16:15:40,790 [MainThread  ] [INFO ]  Epoch 14 | step 1/1032 | loss=0.0000 | 15.95 it/s
+2026-12-13 16:15:45,268 [MainThread  ] [INFO ]  Epoch 14 | step 50/1032 | loss=0.0038 | 11.01 it/s
+2026-12-13 16:15:50,079 [MainThread  ] [INFO ]  Epoch 14 | step 100/1032 | loss=0.0005 | 10.69 it/s
+2026-12-13 16:15:54,802 [MainThread  ] [INFO ]  Epoch 14 | step 150/1032 | loss=0.0193 | 10.66 it/s
+2026-12-13 16:15:59,621 [MainThread  ] [INFO ]  Epoch 14 | step 200/1032 | loss=0.0002 | 10.59 it/s
+2026-12-13 16:16:04,307 [MainThread  ] [INFO ]  Epoch 14 | step 250/1032 | loss=0.0001 | 10.60 it/s
+2026-12-13 16:16:09,070 [MainThread  ] [INFO ]  Epoch 14 | step 300/1032 | loss=0.0008 | 10.58 it/s
+2026-12-13 16:16:13,710 [MainThread  ] [INFO ]  Epoch 14 | step 350/1032 | loss=0.0519 | 10.61 it/s
+2026-12-13 16:16:18,436 [MainThread  ] [INFO ]  Epoch 14 | step 400/1032 | loss=0.0005 | 10.61 it/s
+2026-12-13 16:16:23,221 [MainThread  ] [INFO ]  Epoch 14 | step 450/1032 | loss=0.0000 | 10.59 it/s
+2026-12-13 16:16:27,934 [MainThread  ] [INFO ]  Epoch 14 | step 500/1032 | loss=0.0085 | 10.59 it/s
+2026-12-13 16:16:32,489 [MainThread  ] [INFO ]  Epoch 14 | step 550/1032 | loss=0.0075 | 10.63 it/s
+2026-12-13 16:16:37,285 [MainThread  ] [INFO ]  Epoch 14 | step 600/1032 | loss=0.0021 | 10.61 it/s
+2026-12-13 16:16:41,905 [MainThread  ] [INFO ]  Epoch 14 | step 650/1032 | loss=0.0040 | 10.62 it/s
+2026-12-13 16:16:46,775 [MainThread  ] [INFO ]  Epoch 14 | step 700/1032 | loss=0.0000 | 10.60 it/s
+2026-12-13 16:16:51,389 [MainThread  ] [INFO ]  Epoch 14 | step 750/1032 | loss=0.0000 | 10.61 it/s
+2026-12-13 16:16:55,931 [MainThread  ] [INFO ]  Epoch 14 | step 800/1032 | loss=0.0027 | 10.64 it/s
+2026-12-13 16:17:00,686 [MainThread  ] [INFO ]  Epoch 14 | step 850/1032 | loss=0.0001 | 10.63 it/s
+2026-12-13 16:17:05,380 [MainThread  ] [INFO ]  Epoch 14 | step 900/1032 | loss=0.0000 | 10.63 it/s
+2026-12-13 16:17:09,930 [MainThread  ] [INFO ]  Epoch 14 | step 950/1032 | loss=0.3411 | 10.65 it/s
+2026-12-13 16:17:14,968 [MainThread  ] [INFO ]  Epoch 14 | step 1000/1032 | loss=0.0001 | 10.61 it/s
+2026-12-13 16:17:18,116 [MainThread  ] [INFO ]  Epoch 14 | step 1032/1032 | loss=0.0000 | 10.60 it/s
+2026-12-13 16:17:18,116 [MainThread  ] [INFO ]  evaluate dev file.
+2026-12-13 16:17:18,116 [MainThread  ] [INFO ]  ***** Running evaluation  *****
+2026-12-13 16:17:18,116 [MainThread  ] [INFO ]    Batch size = 32
+2026-12-13 16:17:18,117 [MainThread  ] [INFO ]  loading from saves/sciner_models/pruner/biafencoder-spanlen12-rank768-hid768-span256-entnum3-18-lr2e-5/scierc-scibert-45/ent_pred_dev.json
+2026-12-13 16:17:18,240 [MainThread  ] [INFO ]  maxR: 108
+2026-12-13 16:17:18,240 [MainThread  ] [INFO ]  maxL: 293
+2026-12-13 16:17:18,240 [MainThread  ] [INFO ]    Num examples = 275
+2026-12-13 16:17:23,258 [MainThread  ] [INFO ]    Evaluation done in total 5.018366 secs (54.798715 example per second)
+2026-12-13 16:17:23,258 [MainThread  ] [INFO ]  Result:ner_p:0.7328, ner_r:0.7472, ner_f1:0.7399; rel_p:0.5777, rel_r:0.5231, rel_f1:0.5490; rel_p+:0.4733, rel_r+:0.4286, rel_f1+:0.4498
+2026-12-13 16:17:23,261 [MainThread  ] [INFO ]  >>> current global steps: 15480
+2026-12-13 16:17:23,261 [MainThread  ] [INFO ]  >>> lr of epoch 14: 1.1111e-05
+2026-12-13 16:17:23,261 [MainThread  ] [INFO ]  >>> Average loss of epoch14: ner_0.008082, re_0.009012
+2026-12-13 16:17:23,261 [MainThread  ] [INFO ]  >>> Epoch 15 starts.
+2026-12-13 16:17:23,327 [MainThread  ] [INFO ]  Epoch 15 | step 1/1032 | loss=0.0003 | 15.15 it/s
+2026-12-13 16:17:27,807 [MainThread  ] [INFO ]  Epoch 15 | step 50/1032 | loss=0.0012 | 11.00 it/s
+2026-12-13 16:17:32,618 [MainThread  ] [INFO ]  Epoch 15 | step 100/1032 | loss=0.0000 | 10.69 it/s
+2026-12-13 16:17:37,358 [MainThread  ] [INFO ]  Epoch 15 | step 150/1032 | loss=0.0149 | 10.64 it/s
+2026-12-13 16:17:42,190 [MainThread  ] [INFO ]  Epoch 15 | step 200/1032 | loss=0.0002 | 10.57 it/s
+2026-12-13 16:17:46,889 [MainThread  ] [INFO ]  Epoch 15 | step 250/1032 | loss=0.0000 | 10.58 it/s
+2026-12-13 16:17:51,644 [MainThread  ] [INFO ]  Epoch 15 | step 300/1032 | loss=0.3147 | 10.57 it/s
+2026-12-13 16:17:56,284 [MainThread  ] [INFO ]  Epoch 15 | step 350/1032 | loss=0.0013 | 10.60 it/s
+2026-12-13 16:18:01,015 [MainThread  ] [INFO ]  Epoch 15 | step 400/1032 | loss=0.0002 | 10.59 it/s
+2026-12-13 16:18:05,823 [MainThread  ] [INFO ]  Epoch 15 | step 450/1032 | loss=0.0000 | 10.57 it/s
+2026-12-13 16:18:10,561 [MainThread  ] [INFO ]  Epoch 15 | step 500/1032 | loss=0.0010 | 10.57 it/s
+2026-12-13 16:18:15,138 [MainThread  ] [INFO ]  Epoch 15 | step 550/1032 | loss=0.0004 | 10.60 it/s
+2026-12-13 16:18:19,961 [MainThread  ] [INFO ]  Epoch 15 | step 600/1032 | loss=0.0353 | 10.58 it/s
+2026-12-13 16:18:24,585 [MainThread  ] [INFO ]  Epoch 15 | step 650/1032 | loss=0.0805 | 10.60 it/s
+2026-12-13 16:18:29,476 [MainThread  ] [INFO ]  Epoch 15 | step 700/1032 | loss=0.0000 | 10.57 it/s
+2026-12-13 16:18:34,102 [MainThread  ] [INFO ]  Epoch 15 | step 750/1032 | loss=0.0000 | 10.59 it/s
+2026-12-13 16:18:38,658 [MainThread  ] [INFO ]  Epoch 15 | step 800/1032 | loss=0.0022 | 10.61 it/s
+2026-12-13 16:18:43,432 [MainThread  ] [INFO ]  Epoch 15 | step 850/1032 | loss=0.0003 | 10.60 it/s
+2026-12-13 16:18:48,175 [MainThread  ] [INFO ]  Epoch 15 | step 900/1032 | loss=0.0005 | 10.60 it/s
+2026-12-13 16:18:52,745 [MainThread  ] [INFO ]  Epoch 15 | step 950/1032 | loss=0.0005 | 10.62 it/s
+2026-12-13 16:18:57,802 [MainThread  ] [INFO ]  Epoch 15 | step 1000/1032 | loss=0.0005 | 10.58 it/s
+2026-12-13 16:19:00,965 [MainThread  ] [INFO ]  Epoch 15 | step 1032/1032 | loss=0.0000 | 10.56 it/s
+2026-12-13 16:19:00,965 [MainThread  ] [INFO ]  >>> current global steps: 16512
+2026-12-13 16:19:00,965 [MainThread  ] [INFO ]  >>> lr of epoch 15: 1.0370e-05
+2026-12-13 16:19:00,965 [MainThread  ] [INFO ]  >>> Average loss of epoch15: ner_0.007260, re_0.006223
+2026-12-13 16:19:00,965 [MainThread  ] [INFO ]  >>> Epoch 16 starts.
+2026-12-13 16:19:01,029 [MainThread  ] [INFO ]  Epoch 16 | step 1/1032 | loss=0.0000 | 15.78 it/s
+2026-12-13 16:19:05,527 [MainThread  ] [INFO ]  Epoch 16 | step 50/1032 | loss=0.0020 | 10.96 it/s
+2026-12-13 16:19:10,352 [MainThread  ] [INFO ]  Epoch 16 | step 100/1032 | loss=0.0000 | 10.65 it/s
+2026-12-13 16:19:15,098 [MainThread  ] [INFO ]  Epoch 16 | step 150/1032 | loss=0.1637 | 10.61 it/s
+2026-12-13 16:19:19,942 [MainThread  ] [INFO ]  Epoch 16 | step 200/1032 | loss=0.0054 | 10.54 it/s
+2026-12-13 16:19:24,654 [MainThread  ] [INFO ]  Epoch 16 | step 250/1032 | loss=0.0000 | 10.55 it/s
+2026-12-13 16:19:29,421 [MainThread  ] [INFO ]  Epoch 16 | step 300/1032 | loss=0.0010 | 10.54 it/s
+2026-12-13 16:19:34,083 [MainThread  ] [INFO ]  Epoch 16 | step 350/1032 | loss=0.0005 | 10.57 it/s
+2026-12-13 16:19:38,828 [MainThread  ] [INFO ]  Epoch 16 | step 400/1032 | loss=0.0014 | 10.56 it/s
+2026-12-13 16:19:43,629 [MainThread  ] [INFO ]  Epoch 16 | step 450/1032 | loss=0.0000 | 10.55 it/s
+2026-12-13 16:19:48,360 [MainThread  ] [INFO ]  Epoch 16 | step 500/1032 | loss=0.0001 | 10.55 it/s
+2026-12-13 16:19:52,933 [MainThread  ] [INFO ]  Epoch 16 | step 550/1032 | loss=0.0001 | 10.58 it/s
+2026-12-13 16:19:57,750 [MainThread  ] [INFO ]  Epoch 16 | step 600/1032 | loss=0.0110 | 10.57 it/s
+2026-12-13 16:20:02,374 [MainThread  ] [INFO ]  Epoch 16 | step 650/1032 | loss=0.0001 | 10.58 it/s
+2026-12-13 16:20:07,266 [MainThread  ] [INFO ]  Epoch 16 | step 700/1032 | loss=0.0000 | 10.56 it/s
+2026-12-13 16:20:11,915 [MainThread  ] [INFO ]  Epoch 16 | step 750/1032 | loss=0.0000 | 10.57 it/s
+2026-12-13 16:20:16,477 [MainThread  ] [INFO ]  Epoch 16 | step 800/1032 | loss=0.0049 | 10.59 it/s
+2026-12-13 16:20:21,255 [MainThread  ] [INFO ]  Epoch 16 | step 850/1032 | loss=0.0070 | 10.59 it/s
+2026-12-13 16:20:25,976 [MainThread  ] [INFO ]  Epoch 16 | step 900/1032 | loss=0.0000 | 10.59 it/s
+2026-12-13 16:20:30,552 [MainThread  ] [INFO ]  Epoch 16 | step 950/1032 | loss=0.0492 | 10.60 it/s
+2026-12-13 16:20:35,618 [MainThread  ] [INFO ]  Epoch 16 | step 1000/1032 | loss=0.0005 | 10.56 it/s
+2026-12-13 16:20:38,783 [MainThread  ] [INFO ]  Epoch 16 | step 1032/1032 | loss=0.0000 | 10.55 it/s
+2026-12-13 16:20:38,783 [MainThread  ] [INFO ]  >>> current global steps: 17544
+2026-12-13 16:20:38,783 [MainThread  ] [INFO ]  >>> lr of epoch 16: 9.6296e-06
+2026-12-13 16:20:38,783 [MainThread  ] [INFO ]  >>> Average loss of epoch16: ner_0.005169, re_0.006221
+2026-12-13 16:20:38,783 [MainThread  ] [INFO ]  >>> Epoch 17 starts.
+2026-12-13 16:20:38,847 [MainThread  ] [INFO ]  Epoch 17 | step 1/1032 | loss=0.0000 | 15.76 it/s
+2026-12-13 16:20:43,355 [MainThread  ] [INFO ]  Epoch 17 | step 50/1032 | loss=0.0017 | 10.94 it/s
+2026-12-13 16:20:48,188 [MainThread  ] [INFO ]  Epoch 17 | step 100/1032 | loss=0.0017 | 10.63 it/s
+2026-12-13 16:20:52,933 [MainThread  ] [INFO ]  Epoch 17 | step 150/1032 | loss=0.0119 | 10.60 it/s
+2026-12-13 16:20:57,770 [MainThread  ] [INFO ]  Epoch 17 | step 200/1032 | loss=0.0001 | 10.53 it/s
+2026-12-13 16:21:02,485 [MainThread  ] [INFO ]  Epoch 17 | step 250/1032 | loss=0.0001 | 10.55 it/s
+2026-12-13 16:21:07,258 [MainThread  ] [INFO ]  Epoch 17 | step 300/1032 | loss=0.0063 | 10.54 it/s
+2026-12-13 16:21:11,918 [MainThread  ] [INFO ]  Epoch 17 | step 350/1032 | loss=0.0187 | 10.56 it/s
+2026-12-13 16:21:16,662 [MainThread  ] [INFO ]  Epoch 17 | step 400/1032 | loss=0.0002 | 10.56 it/s
+2026-12-13 16:21:21,470 [MainThread  ] [INFO ]  Epoch 17 | step 450/1032 | loss=0.0000 | 10.54 it/s
+2026-12-13 16:21:26,204 [MainThread  ] [INFO ]  Epoch 17 | step 500/1032 | loss=0.0005 | 10.54 it/s
+2026-12-13 16:21:30,784 [MainThread  ] [INFO ]  Epoch 17 | step 550/1032 | loss=0.0001 | 10.58 it/s
+2026-12-13 16:21:35,607 [MainThread  ] [INFO ]  Epoch 17 | step 600/1032 | loss=0.0114 | 10.56 it/s
+2026-12-13 16:21:40,233 [MainThread  ] [INFO ]  Epoch 17 | step 650/1032 | loss=0.0001 | 10.58 it/s
+2026-12-13 16:21:45,136 [MainThread  ] [INFO ]  Epoch 17 | step 700/1032 | loss=0.0055 | 10.55 it/s
+2026-12-13 16:21:49,770 [MainThread  ] [INFO ]  Epoch 17 | step 750/1032 | loss=0.0000 | 10.57 it/s
+2026-12-13 16:21:54,336 [MainThread  ] [INFO ]  Epoch 17 | step 800/1032 | loss=0.0005 | 10.59 it/s
+2026-12-13 16:21:59,114 [MainThread  ] [INFO ]  Epoch 17 | step 850/1032 | loss=0.0001 | 10.58 it/s
+2026-12-13 16:22:03,842 [MainThread  ] [INFO ]  Epoch 17 | step 900/1032 | loss=0.0000 | 10.58 it/s
+2026-12-13 16:22:08,493 [MainThread  ] [INFO ]  Epoch 17 | step 950/1032 | loss=0.0006 | 10.59 it/s
+2026-12-13 16:22:13,614 [MainThread  ] [INFO ]  Epoch 17 | step 1000/1032 | loss=0.0001 | 10.55 it/s
+2026-12-13 16:22:16,832 [MainThread  ] [INFO ]  Epoch 17 | step 1032/1032 | loss=0.0000 | 10.53 it/s
+2026-12-13 16:22:16,832 [MainThread  ] [INFO ]  evaluate dev file.
+2026-12-13 16:22:16,832 [MainThread  ] [INFO ]  ***** Running evaluation  *****
+2026-12-13 16:22:16,832 [MainThread  ] [INFO ]    Batch size = 32
+2026-12-13 16:22:16,832 [MainThread  ] [INFO ]  loading from saves/sciner_models/pruner/biafencoder-spanlen12-rank768-hid768-span256-entnum3-18-lr2e-5/scierc-scibert-45/ent_pred_dev.json
+2026-12-13 16:22:16,957 [MainThread  ] [INFO ]  maxR: 108
+2026-12-13 16:22:16,957 [MainThread  ] [INFO ]  maxL: 293
+2026-12-13 16:22:16,957 [MainThread  ] [INFO ]    Num examples = 275
+2026-12-13 16:22:21,976 [MainThread  ] [INFO ]    Evaluation done in total 5.019163 secs (54.790013 example per second)
+2026-12-13 16:22:21,976 [MainThread  ] [INFO ]  Result:ner_p:0.7632, ner_r:0.7509, ner_f1:0.7570; rel_p:0.6267, rel_r:0.5055, rel_f1:0.5596; rel_p+:0.5041, rel_r+:0.4066, rel_f1+:0.4501
+2026-12-13 16:22:21,978 [MainThread  ] [INFO ]  >>> current global steps: 18576
+2026-12-13 16:22:21,979 [MainThread  ] [INFO ]  >>> lr of epoch 17: 8.8889e-06
+2026-12-13 16:22:21,979 [MainThread  ] [INFO ]  >>> Average loss of epoch17: ner_0.003735, re_0.005047
+2026-12-13 16:22:21,979 [MainThread  ] [INFO ]  >>> Epoch 18 starts.
+2026-12-13 16:22:22,046 [MainThread  ] [INFO ]  Epoch 18 | step 1/1032 | loss=0.0000 | 14.81 it/s
+2026-12-13 16:22:26,631 [MainThread  ] [INFO ]  Epoch 18 | step 50/1032 | loss=0.0005 | 10.75 it/s
+2026-12-13 16:22:31,527 [MainThread  ] [INFO ]  Epoch 18 | step 100/1032 | loss=0.0000 | 10.47 it/s
+2026-12-13 16:22:36,270 [MainThread  ] [INFO ]  Epoch 18 | step 150/1032 | loss=0.0026 | 10.50 it/s
+2026-12-13 16:22:41,117 [MainThread  ] [INFO ]  Epoch 18 | step 200/1032 | loss=0.0003 | 10.45 it/s
+2026-12-13 16:22:45,836 [MainThread  ] [INFO ]  Epoch 18 | step 250/1032 | loss=0.0000 | 10.48 it/s
+2026-12-13 16:22:50,611 [MainThread  ] [INFO ]  Epoch 18 | step 300/1032 | loss=0.0001 | 10.48 it/s
+2026-12-13 16:22:55,278 [MainThread  ] [INFO ]  Epoch 18 | step 350/1032 | loss=0.0003 | 10.51 it/s
+2026-12-13 16:23:00,030 [MainThread  ] [INFO ]  Epoch 18 | step 400/1032 | loss=0.0001 | 10.51 it/s
+2026-12-13 16:23:04,843 [MainThread  ] [INFO ]  Epoch 18 | step 450/1032 | loss=0.0000 | 10.50 it/s
+2026-12-13 16:23:09,587 [MainThread  ] [INFO ]  Epoch 18 | step 500/1032 | loss=0.0006 | 10.50 it/s
+2026-12-13 16:23:14,162 [MainThread  ] [INFO ]  Epoch 18 | step 550/1032 | loss=0.0018 | 10.54 it/s
+2026-12-13 16:23:18,979 [MainThread  ] [INFO ]  Epoch 18 | step 600/1032 | loss=0.0039 | 10.53 it/s
+2026-12-13 16:23:23,607 [MainThread  ] [INFO ]  Epoch 18 | step 650/1032 | loss=0.0008 | 10.55 it/s
+2026-12-13 16:23:28,504 [MainThread  ] [INFO ]  Epoch 18 | step 700/1032 | loss=0.0000 | 10.52 it/s
+2026-12-13 16:23:33,145 [MainThread  ] [INFO ]  Epoch 18 | step 750/1032 | loss=0.0000 | 10.54 it/s
+2026-12-13 16:23:37,712 [MainThread  ] [INFO ]  Epoch 18 | step 800/1032 | loss=0.0003 | 10.56 it/s
+2026-12-13 16:23:42,499 [MainThread  ] [INFO ]  Epoch 18 | step 850/1032 | loss=0.0015 | 10.56 it/s
+2026-12-13 16:23:47,235 [MainThread  ] [INFO ]  Epoch 18 | step 900/1032 | loss=0.0000 | 10.56 it/s
+2026-12-13 16:23:51,814 [MainThread  ] [INFO ]  Epoch 18 | step 950/1032 | loss=0.0002 | 10.57 it/s
+2026-12-13 16:23:56,876 [MainThread  ] [INFO ]  Epoch 18 | step 1000/1032 | loss=0.0001 | 10.54 it/s
+2026-12-13 16:24:00,038 [MainThread  ] [INFO ]  Epoch 18 | step 1032/1032 | loss=0.0000 | 10.52 it/s
+2026-12-13 16:24:00,038 [MainThread  ] [INFO ]  >>> current global steps: 19608
+2026-12-13 16:24:00,038 [MainThread  ] [INFO ]  >>> lr of epoch 18: 8.1481e-06
+2026-12-13 16:24:00,038 [MainThread  ] [INFO ]  >>> Average loss of epoch18: ner_0.001822, re_0.003399
+2026-12-13 16:24:00,039 [MainThread  ] [INFO ]  >>> Epoch 19 starts.
+2026-12-13 16:24:00,102 [MainThread  ] [INFO ]  Epoch 19 | step 1/1032 | loss=0.0021 | 15.74 it/s
+2026-12-13 16:24:04,611 [MainThread  ] [INFO ]  Epoch 19 | step 50/1032 | loss=0.0003 | 10.93 it/s
+2026-12-13 16:24:09,450 [MainThread  ] [INFO ]  Epoch 19 | step 100/1032 | loss=0.0001 | 10.63 it/s
+2026-12-13 16:24:14,205 [MainThread  ] [INFO ]  Epoch 19 | step 150/1032 | loss=0.0001 | 10.59 it/s
+2026-12-13 16:24:19,063 [MainThread  ] [INFO ]  Epoch 19 | step 200/1032 | loss=0.0278 | 10.51 it/s
+2026-12-13 16:24:23,783 [MainThread  ] [INFO ]  Epoch 19 | step 250/1032 | loss=0.0000 | 10.53 it/s
+2026-12-13 16:24:28,556 [MainThread  ] [INFO ]  Epoch 19 | step 300/1032 | loss=0.0002 | 10.52 it/s
+2026-12-13 16:24:33,224 [MainThread  ] [INFO ]  Epoch 19 | step 350/1032 | loss=0.0234 | 10.55 it/s
+2026-12-13 16:24:37,980 [MainThread  ] [INFO ]  Epoch 19 | step 400/1032 | loss=0.0034 | 10.54 it/s
+2026-12-13 16:24:42,784 [MainThread  ] [INFO ]  Epoch 19 | step 450/1032 | loss=0.0000 | 10.53 it/s
+2026-12-13 16:24:47,516 [MainThread  ] [INFO ]  Epoch 19 | step 500/1032 | loss=0.0016 | 10.53 it/s
+2026-12-13 16:24:52,094 [MainThread  ] [INFO ]  Epoch 19 | step 550/1032 | loss=0.0000 | 10.57 it/s
+2026-12-13 16:24:56,922 [MainThread  ] [INFO ]  Epoch 19 | step 600/1032 | loss=0.0005 | 10.55 it/s
+2026-12-13 16:25:01,547 [MainThread  ] [INFO ]  Epoch 19 | step 650/1032 | loss=0.0003 | 10.57 it/s
+2026-12-13 16:25:06,449 [MainThread  ] [INFO ]  Epoch 19 | step 700/1032 | loss=0.0000 | 10.54 it/s
+2026-12-13 16:25:11,086 [MainThread  ] [INFO ]  Epoch 19 | step 750/1032 | loss=0.0000 | 10.56 it/s
+2026-12-13 16:25:15,648 [MainThread  ] [INFO ]  Epoch 19 | step 800/1032 | loss=0.0000 | 10.58 it/s
+2026-12-13 16:25:20,437 [MainThread  ] [INFO ]  Epoch 19 | step 850/1032 | loss=0.0011 | 10.57 it/s
+2026-12-13 16:25:25,170 [MainThread  ] [INFO ]  Epoch 19 | step 900/1032 | loss=0.0000 | 10.57 it/s
+2026-12-13 16:25:29,756 [MainThread  ] [INFO ]  Epoch 19 | step 950/1032 | loss=0.0031 | 10.59 it/s
+2026-12-13 16:25:34,836 [MainThread  ] [INFO ]  Epoch 19 | step 1000/1032 | loss=0.0001 | 10.55 it/s
+2026-12-13 16:25:38,000 [MainThread  ] [INFO ]  Epoch 19 | step 1032/1032 | loss=0.0000 | 10.53 it/s
+2026-12-13 16:25:38,000 [MainThread  ] [INFO ]  >>> current global steps: 20640
+2026-12-13 16:25:38,000 [MainThread  ] [INFO ]  >>> lr of epoch 19: 7.4074e-06
+2026-12-13 16:25:38,000 [MainThread  ] [INFO ]  >>> Average loss of epoch19: ner_0.003346, re_0.002965
+2026-12-13 16:25:38,000 [MainThread  ] [INFO ]  >>> Epoch 20 starts.
+2026-12-13 16:25:38,064 [MainThread  ] [INFO ]  Epoch 20 | step 1/1032 | loss=0.0000 | 15.76 it/s
+2026-12-13 16:25:42,573 [MainThread  ] [INFO ]  Epoch 20 | step 50/1032 | loss=0.0000 | 10.93 it/s
+2026-12-13 16:25:47,417 [MainThread  ] [INFO ]  Epoch 20 | step 100/1032 | loss=0.0001 | 10.62 it/s
+2026-12-13 16:25:52,176 [MainThread  ] [INFO ]  Epoch 20 | step 150/1032 | loss=0.0011 | 10.58 it/s
+2026-12-13 16:25:57,037 [MainThread  ] [INFO ]  Epoch 20 | step 200/1032 | loss=0.0072 | 10.51 it/s
+2026-12-13 16:26:01,766 [MainThread  ] [INFO ]  Epoch 20 | step 250/1032 | loss=0.0000 | 10.52 it/s
+2026-12-13 16:26:06,558 [MainThread  ] [INFO ]  Epoch 20 | step 300/1032 | loss=0.0000 | 10.51 it/s
+2026-12-13 16:26:11,236 [MainThread  ] [INFO ]  Epoch 20 | step 350/1032 | loss=0.0028 | 10.53 it/s
+2026-12-13 16:26:15,994 [MainThread  ] [INFO ]  Epoch 20 | step 400/1032 | loss=0.0002 | 10.53 it/s
+2026-12-13 16:26:20,814 [MainThread  ] [INFO ]  Epoch 20 | step 450/1032 | loss=0.0000 | 10.51 it/s
+2026-12-13 16:26:25,558 [MainThread  ] [INFO ]  Epoch 20 | step 500/1032 | loss=0.0000 | 10.51 it/s
+2026-12-13 16:26:30,143 [MainThread  ] [INFO ]  Epoch 20 | step 550/1032 | loss=0.0011 | 10.55 it/s
+2026-12-13 16:26:35,008 [MainThread  ] [INFO ]  Epoch 20 | step 600/1032 | loss=0.0001 | 10.52 it/s
+2026-12-13 16:26:39,633 [MainThread  ] [INFO ]  Epoch 20 | step 650/1032 | loss=0.0001 | 10.55 it/s
+2026-12-13 16:26:44,529 [MainThread  ] [INFO ]  Epoch 20 | step 700/1032 | loss=0.0006 | 10.52 it/s
+2026-12-13 16:26:49,162 [MainThread  ] [INFO ]  Epoch 20 | step 750/1032 | loss=0.0000 | 10.54 it/s
+2026-12-13 16:26:53,727 [MainThread  ] [INFO ]  Epoch 20 | step 800/1032 | loss=0.0004 | 10.56 it/s
+2026-12-13 16:26:58,502 [MainThread  ] [INFO ]  Epoch 20 | step 850/1032 | loss=0.0001 | 10.56 it/s
+2026-12-13 16:27:03,226 [MainThread  ] [INFO ]  Epoch 20 | step 900/1032 | loss=0.0000 | 10.56 it/s
+2026-12-13 16:27:07,809 [MainThread  ] [INFO ]  Epoch 20 | step 950/1032 | loss=0.0057 | 10.58 it/s
+2026-12-13 16:27:12,876 [MainThread  ] [INFO ]  Epoch 20 | step 1000/1032 | loss=0.0001 | 10.54 it/s
+2026-12-13 16:27:16,037 [MainThread  ] [INFO ]  Epoch 20 | step 1032/1032 | loss=0.0000 | 10.53 it/s
+2026-12-13 16:27:16,038 [MainThread  ] [INFO ]  evaluate dev file.
+2026-12-13 16:27:16,038 [MainThread  ] [INFO ]  ***** Running evaluation  *****
+2026-12-13 16:27:16,038 [MainThread  ] [INFO ]    Batch size = 32
+2026-12-13 16:27:16,038 [MainThread  ] [INFO ]  loading from saves/sciner_models/pruner/biafencoder-spanlen12-rank768-hid768-span256-entnum3-18-lr2e-5/scierc-scibert-45/ent_pred_dev.json
+2026-12-13 16:27:16,161 [MainThread  ] [INFO ]  maxR: 108
+2026-12-13 16:27:16,161 [MainThread  ] [INFO ]  maxL: 293
+2026-12-13 16:27:16,161 [MainThread  ] [INFO ]    Num examples = 275
+2026-12-13 16:27:21,114 [MainThread  ] [INFO ]    Evaluation done in total 4.952489 secs (55.527634 example per second)
+2026-12-13 16:27:21,114 [MainThread  ] [INFO ]  Result:ner_p:0.7519, ner_r:0.7509, ner_f1:0.7514; rel_p:0.6237, rel_r:0.5209, rel_f1:0.5677; rel_p+:0.5026, rel_r+:0.4198, rel_f1+:0.4575
+2026-12-13 16:27:21,117 [MainThread  ] [INFO ]  Configuration saved in /tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-21672/config.json
+2026-12-13 16:27:21,274 [MainThread  ] [INFO ]  Model weights saved in /tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-21672/pytorch_model.bin
+2026-12-13 16:27:21,583 [MainThread  ] [INFO ]  Saving model checkpoint to /tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-21672
+2026-12-13 16:27:21,583 [MainThread  ] [INFO ]  Deleting older checkpoint [/tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-12384] due to args.save_total_limit
+2026-12-13 16:27:21,616 [MainThread  ] [INFO ]  >>> current global steps: 21672
+2026-12-13 16:27:21,616 [MainThread  ] [INFO ]  >>> lr of epoch 20: 6.6667e-06
+2026-12-13 16:27:21,616 [MainThread  ] [INFO ]  >>> Average loss of epoch20: ner_0.002805, re_0.002793
+2026-12-13 16:27:21,616 [MainThread  ] [INFO ]  >>> Epoch 21 starts.
+2026-12-13 16:27:21,685 [MainThread  ] [INFO ]  Epoch 21 | step 1/1032 | loss=0.0000 | 14.66 it/s
+2026-12-13 16:27:26,292 [MainThread  ] [INFO ]  Epoch 21 | step 50/1032 | loss=0.0001 | 10.69 it/s
+2026-12-13 16:27:31,238 [MainThread  ] [INFO ]  Epoch 21 | step 100/1032 | loss=0.0000 | 10.39 it/s
+2026-12-13 16:27:36,088 [MainThread  ] [INFO ]  Epoch 21 | step 150/1032 | loss=0.0001 | 10.37 it/s
+2026-12-13 16:27:41,065 [MainThread  ] [INFO ]  Epoch 21 | step 200/1032 | loss=0.0021 | 10.28 it/s
+2026-12-13 16:27:45,901 [MainThread  ] [INFO ]  Epoch 21 | step 250/1032 | loss=0.0000 | 10.29 it/s
+2026-12-13 16:27:50,806 [MainThread  ] [INFO ]  Epoch 21 | step 300/1032 | loss=0.0004 | 10.28 it/s
+2026-12-13 16:27:55,594 [MainThread  ] [INFO ]  Epoch 21 | step 350/1032 | loss=0.0002 | 10.30 it/s
+2026-12-13 16:28:00,479 [MainThread  ] [INFO ]  Epoch 21 | step 400/1032 | loss=0.0133 | 10.29 it/s
+2026-12-13 16:28:05,428 [MainThread  ] [INFO ]  Epoch 21 | step 450/1032 | loss=0.0000 | 10.27 it/s
+2026-12-13 16:28:10,253 [MainThread  ] [INFO ]  Epoch 21 | step 500/1032 | loss=0.0002 | 10.28 it/s
+2026-12-13 16:28:14,898 [MainThread  ] [INFO ]  Epoch 21 | step 550/1032 | loss=0.0000 | 10.32 it/s
+2026-12-13 16:28:19,879 [MainThread  ] [INFO ]  Epoch 21 | step 600/1032 | loss=0.0006 | 10.30 it/s
+2026-12-13 16:28:24,624 [MainThread  ] [INFO ]  Epoch 21 | step 650/1032 | loss=0.0006 | 10.32 it/s
+2026-12-13 16:28:29,696 [MainThread  ] [INFO ]  Epoch 21 | step 700/1032 | loss=0.0000 | 10.28 it/s
+2026-12-13 16:28:34,446 [MainThread  ] [INFO ]  Epoch 21 | step 750/1032 | loss=0.0000 | 10.30 it/s
+2026-12-13 16:28:39,119 [MainThread  ] [INFO ]  Epoch 21 | step 800/1032 | loss=0.0150 | 10.32 it/s
+2026-12-13 16:28:44,050 [MainThread  ] [INFO ]  Epoch 21 | step 850/1032 | loss=0.0043 | 10.31 it/s
+2026-12-13 16:28:48,917 [MainThread  ] [INFO ]  Epoch 21 | step 900/1032 | loss=0.0000 | 10.31 it/s
+2026-12-13 16:28:53,597 [MainThread  ] [INFO ]  Epoch 21 | step 950/1032 | loss=0.0050 | 10.33 it/s
+2026-12-13 16:28:58,698 [MainThread  ] [INFO ]  Epoch 21 | step 1000/1032 | loss=0.0000 | 10.30 it/s
+2026-12-13 16:29:01,927 [MainThread  ] [INFO ]  Epoch 21 | step 1032/1032 | loss=0.0000 | 10.29 it/s
+2026-12-13 16:29:01,927 [MainThread  ] [INFO ]  >>> current global steps: 22704
+2026-12-13 16:29:01,927 [MainThread  ] [INFO ]  >>> lr of epoch 21: 5.9259e-06
+2026-12-13 16:29:01,927 [MainThread  ] [INFO ]  >>> Average loss of epoch21: ner_0.000399, re_0.001816
+2026-12-13 16:29:01,927 [MainThread  ] [INFO ]  >>> Epoch 22 starts.
+2026-12-13 16:29:01,992 [MainThread  ] [INFO ]  Epoch 22 | step 1/1032 | loss=0.0000 | 15.40 it/s
+2026-12-13 16:29:06,595 [MainThread  ] [INFO ]  Epoch 22 | step 50/1032 | loss=0.0001 | 10.71 it/s
+2026-12-13 16:29:11,552 [MainThread  ] [INFO ]  Epoch 22 | step 100/1032 | loss=0.0028 | 10.39 it/s
+2026-12-13 16:29:16,437 [MainThread  ] [INFO ]  Epoch 22 | step 150/1032 | loss=0.0004 | 10.34 it/s
+2026-12-13 16:29:21,393 [MainThread  ] [INFO ]  Epoch 22 | step 200/1032 | loss=0.0009 | 10.27 it/s
+2026-12-13 16:29:26,238 [MainThread  ] [INFO ]  Epoch 22 | step 250/1032 | loss=0.0000 | 10.28 it/s
+2026-12-13 16:29:31,143 [MainThread  ] [INFO ]  Epoch 22 | step 300/1032 | loss=0.0000 | 10.27 it/s
+2026-12-13 16:29:35,926 [MainThread  ] [INFO ]  Epoch 22 | step 350/1032 | loss=0.0000 | 10.29 it/s
+2026-12-13 16:29:40,803 [MainThread  ] [INFO ]  Epoch 22 | step 400/1032 | loss=0.0009 | 10.29 it/s
+2026-12-13 16:29:45,749 [MainThread  ] [INFO ]  Epoch 22 | step 450/1032 | loss=0.0000 | 10.27 it/s
+2026-12-13 16:29:50,617 [MainThread  ] [INFO ]  Epoch 22 | step 500/1032 | loss=0.0006 | 10.27 it/s
+2026-12-13 16:29:55,308 [MainThread  ] [INFO ]  Epoch 22 | step 550/1032 | loss=0.0000 | 10.30 it/s
+2026-12-13 16:30:00,301 [MainThread  ] [INFO ]  Epoch 22 | step 600/1032 | loss=0.0015 | 10.28 it/s
+2026-12-13 16:30:05,039 [MainThread  ] [INFO ]  Epoch 22 | step 650/1032 | loss=0.0001 | 10.30 it/s
+2026-12-13 16:30:10,106 [MainThread  ] [INFO ]  Epoch 22 | step 700/1032 | loss=0.0000 | 10.27 it/s
+2026-12-13 16:30:14,856 [MainThread  ] [INFO ]  Epoch 22 | step 750/1032 | loss=0.0000 | 10.28 it/s
+2026-12-13 16:30:19,534 [MainThread  ] [INFO ]  Epoch 22 | step 800/1032 | loss=0.0000 | 10.31 it/s
+2026-12-13 16:30:24,439 [MainThread  ] [INFO ]  Epoch 22 | step 850/1032 | loss=0.0001 | 10.30 it/s
+2026-12-13 16:30:29,278 [MainThread  ] [INFO ]  Epoch 22 | step 900/1032 | loss=0.0000 | 10.30 it/s
+2026-12-13 16:30:33,970 [MainThread  ] [INFO ]  Epoch 22 | step 950/1032 | loss=0.0001 | 10.32 it/s
+2026-12-13 16:30:39,169 [MainThread  ] [INFO ]  Epoch 22 | step 1000/1032 | loss=0.0000 | 10.28 it/s
+2026-12-13 16:30:42,408 [MainThread  ] [INFO ]  Epoch 22 | step 1032/1032 | loss=0.0000 | 10.27 it/s
+2026-12-13 16:30:42,408 [MainThread  ] [INFO ]  >>> current global steps: 23736
+2026-12-13 16:30:42,408 [MainThread  ] [INFO ]  >>> lr of epoch 22: 5.1852e-06
+2026-12-13 16:30:42,408 [MainThread  ] [INFO ]  >>> Average loss of epoch22: ner_0.001047, re_0.001785
+2026-12-13 16:30:42,408 [MainThread  ] [INFO ]  >>> Epoch 23 starts.
+2026-12-13 16:30:42,474 [MainThread  ] [INFO ]  Epoch 23 | step 1/1032 | loss=0.0000 | 15.36 it/s
+2026-12-13 16:30:47,089 [MainThread  ] [INFO ]  Epoch 23 | step 50/1032 | loss=0.0000 | 10.68 it/s
+2026-12-13 16:30:52,054 [MainThread  ] [INFO ]  Epoch 23 | step 100/1032 | loss=0.0001 | 10.37 it/s
+2026-12-13 16:30:56,933 [MainThread  ] [INFO ]  Epoch 23 | step 150/1032 | loss=0.0011 | 10.33 it/s
+2026-12-13 16:31:01,900 [MainThread  ] [INFO ]  Epoch 23 | step 200/1032 | loss=0.0000 | 10.26 it/s
+2026-12-13 16:31:06,750 [MainThread  ] [INFO ]  Epoch 23 | step 250/1032 | loss=0.0000 | 10.27 it/s
+2026-12-13 16:31:11,649 [MainThread  ] [INFO ]  Epoch 23 | step 300/1032 | loss=0.0000 | 10.26 it/s
+2026-12-13 16:31:16,430 [MainThread  ] [INFO ]  Epoch 23 | step 350/1032 | loss=0.0001 | 10.29 it/s
+2026-12-13 16:31:21,321 [MainThread  ] [INFO ]  Epoch 23 | step 400/1032 | loss=0.0001 | 10.28 it/s
+2026-12-13 16:31:26,260 [MainThread  ] [INFO ]  Epoch 23 | step 450/1032 | loss=0.0000 | 10.26 it/s
+2026-12-13 16:31:31,118 [MainThread  ] [INFO ]  Epoch 23 | step 500/1032 | loss=0.0001 | 10.27 it/s
+2026-12-13 16:31:35,837 [MainThread  ] [INFO ]  Epoch 23 | step 550/1032 | loss=0.0000 | 10.29 it/s
+2026-12-13 16:31:40,828 [MainThread  ] [INFO ]  Epoch 23 | step 600/1032 | loss=0.0001 | 10.27 it/s
+2026-12-13 16:31:45,569 [MainThread  ] [INFO ]  Epoch 23 | step 650/1032 | loss=0.0000 | 10.29 it/s
+2026-12-13 16:31:50,627 [MainThread  ] [INFO ]  Epoch 23 | step 700/1032 | loss=0.0001 | 10.26 it/s
+2026-12-13 16:31:55,389 [MainThread  ] [INFO ]  Epoch 23 | step 750/1032 | loss=0.0000 | 10.28 it/s
+2026-12-13 16:32:00,059 [MainThread  ] [INFO ]  Epoch 23 | step 800/1032 | loss=0.0005 | 10.30 it/s
+2026-12-13 16:32:04,940 [MainThread  ] [INFO ]  Epoch 23 | step 850/1032 | loss=0.0000 | 10.30 it/s
+2026-12-13 16:32:09,755 [MainThread  ] [INFO ]  Epoch 23 | step 900/1032 | loss=0.0000 | 10.30 it/s
+2026-12-13 16:32:14,425 [MainThread  ] [INFO ]  Epoch 23 | step 950/1032 | loss=0.0001 | 10.32 it/s
+2026-12-13 16:32:19,548 [MainThread  ] [INFO ]  Epoch 23 | step 1000/1032 | loss=0.0000 | 10.29 it/s
+2026-12-13 16:32:22,750 [MainThread  ] [INFO ]  Epoch 23 | step 1032/1032 | loss=0.0000 | 10.28 it/s
+2026-12-13 16:32:22,750 [MainThread  ] [INFO ]  evaluate dev file.
+2026-12-13 16:32:22,750 [MainThread  ] [INFO ]  ***** Running evaluation  *****
+2026-12-13 16:32:22,750 [MainThread  ] [INFO ]    Batch size = 32
+2026-12-13 16:32:22,751 [MainThread  ] [INFO ]  loading from saves/sciner_models/pruner/biafencoder-spanlen12-rank768-hid768-span256-entnum3-18-lr2e-5/scierc-scibert-45/ent_pred_dev.json
+2026-12-13 16:32:22,874 [MainThread  ] [INFO ]  maxR: 108
+2026-12-13 16:32:22,874 [MainThread  ] [INFO ]  maxL: 293
+2026-12-13 16:32:22,874 [MainThread  ] [INFO ]    Num examples = 275
+2026-12-13 16:32:27,826 [MainThread  ] [INFO ]    Evaluation done in total 4.951826 secs (55.535074 example per second)
+2026-12-13 16:32:27,826 [MainThread  ] [INFO ]  Result:ner_p:0.7470, ner_r:0.7645, ner_f1:0.7556; rel_p:0.6019, rel_r:0.5451, rel_f1:0.5721; rel_p+:0.5097, rel_r+:0.4615, rel_f1+:0.4844
+2026-12-13 16:32:27,829 [MainThread  ] [INFO ]  Configuration saved in /tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-24768/config.json
+2026-12-13 16:32:27,987 [MainThread  ] [INFO ]  Model weights saved in /tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-24768/pytorch_model.bin
+2026-12-13 16:32:28,300 [MainThread  ] [INFO ]  Saving model checkpoint to /tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-24768
+2026-12-13 16:32:28,301 [MainThread  ] [INFO ]  Deleting older checkpoint [/tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-21672] due to args.save_total_limit
+2026-12-13 16:32:28,334 [MainThread  ] [INFO ]  >>> current global steps: 24768
+2026-12-13 16:32:28,334 [MainThread  ] [INFO ]  >>> lr of epoch 23: 4.4444e-06
+2026-12-13 16:32:28,334 [MainThread  ] [INFO ]  >>> Average loss of epoch23: ner_0.000509, re_0.001332
+2026-12-13 16:32:28,334 [MainThread  ] [INFO ]  >>> Epoch 24 starts.
+2026-12-13 16:32:28,401 [MainThread  ] [INFO ]  Epoch 24 | step 1/1032 | loss=0.0000 | 15.11 it/s
+2026-12-13 16:32:32,975 [MainThread  ] [INFO ]  Epoch 24 | step 50/1032 | loss=0.0000 | 10.77 it/s
+2026-12-13 16:32:37,900 [MainThread  ] [INFO ]  Epoch 24 | step 100/1032 | loss=0.0000 | 10.45 it/s
+2026-12-13 16:32:42,737 [MainThread  ] [INFO ]  Epoch 24 | step 150/1032 | loss=0.0003 | 10.41 it/s
+2026-12-13 16:32:47,693 [MainThread  ] [INFO ]  Epoch 24 | step 200/1032 | loss=0.0000 | 10.33 it/s
+2026-12-13 16:32:52,509 [MainThread  ] [INFO ]  Epoch 24 | step 250/1032 | loss=0.0000 | 10.34 it/s
+2026-12-13 16:32:57,370 [MainThread  ] [INFO ]  Epoch 24 | step 300/1032 | loss=0.0000 | 10.33 it/s
+2026-12-13 16:33:02,131 [MainThread  ] [INFO ]  Epoch 24 | step 350/1032 | loss=0.0000 | 10.36 it/s
+2026-12-13 16:33:06,982 [MainThread  ] [INFO ]  Epoch 24 | step 400/1032 | loss=0.0001 | 10.35 it/s
+2026-12-13 16:33:11,888 [MainThread  ] [INFO ]  Epoch 24 | step 450/1032 | loss=0.0000 | 10.33 it/s
+2026-12-13 16:33:16,729 [MainThread  ] [INFO ]  Epoch 24 | step 500/1032 | loss=0.0001 | 10.33 it/s
+2026-12-13 16:33:21,411 [MainThread  ] [INFO ]  Epoch 24 | step 550/1032 | loss=0.0000 | 10.36 it/s
+2026-12-13 16:33:26,351 [MainThread  ] [INFO ]  Epoch 24 | step 600/1032 | loss=0.0001 | 10.34 it/s
+2026-12-13 16:33:31,078 [MainThread  ] [INFO ]  Epoch 24 | step 650/1032 | loss=0.0001 | 10.36 it/s
+2026-12-13 16:33:36,093 [MainThread  ] [INFO ]  Epoch 24 | step 700/1032 | loss=0.0000 | 10.33 it/s
+2026-12-13 16:33:40,831 [MainThread  ] [INFO ]  Epoch 24 | step 750/1032 | loss=0.0000 | 10.35 it/s
+2026-12-13 16:33:45,490 [MainThread  ] [INFO ]  Epoch 24 | step 800/1032 | loss=0.0000 | 10.37 it/s
+2026-12-13 16:33:50,372 [MainThread  ] [INFO ]  Epoch 24 | step 850/1032 | loss=0.0000 | 10.36 it/s
+2026-12-13 16:33:55,191 [MainThread  ] [INFO ]  Epoch 24 | step 900/1032 | loss=0.0000 | 10.36 it/s
+2026-12-13 16:33:59,860 [MainThread  ] [INFO ]  Epoch 24 | step 950/1032 | loss=0.0001 | 10.38 it/s
+2026-12-13 16:34:05,009 [MainThread  ] [INFO ]  Epoch 24 | step 1000/1032 | loss=0.0000 | 10.34 it/s
+2026-12-13 16:34:08,232 [MainThread  ] [INFO ]  Epoch 24 | step 1032/1032 | loss=0.0000 | 10.33 it/s
+2026-12-13 16:34:08,233 [MainThread  ] [INFO ]  >>> current global steps: 25800
+2026-12-13 16:34:08,233 [MainThread  ] [INFO ]  >>> lr of epoch 24: 3.7037e-06
+2026-12-13 16:34:08,233 [MainThread  ] [INFO ]  >>> Average loss of epoch24: ner_0.000615, re_0.000910
+2026-12-13 16:34:08,233 [MainThread  ] [INFO ]  >>> Epoch 25 starts.
+2026-12-13 16:34:08,298 [MainThread  ] [INFO ]  Epoch 25 | step 1/1032 | loss=0.0000 | 15.31 it/s
+2026-12-13 16:34:12,901 [MainThread  ] [INFO ]  Epoch 25 | step 50/1032 | loss=0.0000 | 10.71 it/s
+2026-12-13 16:34:17,827 [MainThread  ] [INFO ]  Epoch 25 | step 100/1032 | loss=0.0000 | 10.42 it/s
+2026-12-13 16:34:22,663 [MainThread  ] [INFO ]  Epoch 25 | step 150/1032 | loss=0.0000 | 10.39 it/s
+2026-12-13 16:34:27,631 [MainThread  ] [INFO ]  Epoch 25 | step 200/1032 | loss=0.0000 | 10.31 it/s
+2026-12-13 16:34:32,442 [MainThread  ] [INFO ]  Epoch 25 | step 250/1032 | loss=0.0000 | 10.33 it/s
+2026-12-13 16:34:37,311 [MainThread  ] [INFO ]  Epoch 25 | step 300/1032 | loss=0.0000 | 10.32 it/s
+2026-12-13 16:34:42,067 [MainThread  ] [INFO ]  Epoch 25 | step 350/1032 | loss=0.0006 | 10.34 it/s
+2026-12-13 16:34:46,911 [MainThread  ] [INFO ]  Epoch 25 | step 400/1032 | loss=0.0001 | 10.34 it/s
+2026-12-13 16:34:51,814 [MainThread  ] [INFO ]  Epoch 25 | step 450/1032 | loss=0.0000 | 10.33 it/s
+2026-12-13 16:34:56,647 [MainThread  ] [INFO ]  Epoch 25 | step 500/1032 | loss=0.0001 | 10.33 it/s
+2026-12-13 16:35:01,323 [MainThread  ] [INFO ]  Epoch 25 | step 550/1032 | loss=0.0000 | 10.36 it/s
+2026-12-13 16:35:06,252 [MainThread  ] [INFO ]  Epoch 25 | step 600/1032 | loss=0.0000 | 10.34 it/s
+2026-12-13 16:35:10,974 [MainThread  ] [INFO ]  Epoch 25 | step 650/1032 | loss=0.0001 | 10.36 it/s
+2026-12-13 16:35:15,972 [MainThread  ] [INFO ]  Epoch 25 | step 700/1032 | loss=0.0000 | 10.33 it/s
+2026-12-13 16:35:20,700 [MainThread  ] [INFO ]  Epoch 25 | step 750/1032 | loss=0.0000 | 10.35 it/s
+2026-12-13 16:35:25,363 [MainThread  ] [INFO ]  Epoch 25 | step 800/1032 | loss=0.0001 | 10.37 it/s
+2026-12-13 16:35:30,256 [MainThread  ] [INFO ]  Epoch 25 | step 850/1032 | loss=0.0000 | 10.36 it/s
+2026-12-13 16:35:35,078 [MainThread  ] [INFO ]  Epoch 25 | step 900/1032 | loss=0.0000 | 10.36 it/s
+2026-12-13 16:35:39,732 [MainThread  ] [INFO ]  Epoch 25 | step 950/1032 | loss=0.0000 | 10.38 it/s
+2026-12-13 16:35:44,869 [MainThread  ] [INFO ]  Epoch 25 | step 1000/1032 | loss=0.0000 | 10.35 it/s
+2026-12-13 16:35:48,092 [MainThread  ] [INFO ]  Epoch 25 | step 1032/1032 | loss=0.0000 | 10.33 it/s
+2026-12-13 16:35:48,092 [MainThread  ] [INFO ]  >>> current global steps: 26832
+2026-12-13 16:35:48,092 [MainThread  ] [INFO ]  >>> lr of epoch 25: 2.9630e-06
+2026-12-13 16:35:48,092 [MainThread  ] [INFO ]  >>> Average loss of epoch25: ner_0.000146, re_0.000347
+2026-12-13 16:35:48,092 [MainThread  ] [INFO ]  >>> Epoch 26 starts.
+2026-12-13 16:35:48,157 [MainThread  ] [INFO ]  Epoch 26 | step 1/1032 | loss=0.0000 | 15.34 it/s
+2026-12-13 16:35:52,757 [MainThread  ] [INFO ]  Epoch 26 | step 50/1032 | loss=0.0000 | 10.72 it/s
+2026-12-13 16:35:57,676 [MainThread  ] [INFO ]  Epoch 26 | step 100/1032 | loss=0.0001 | 10.43 it/s
+2026-12-13 16:36:02,514 [MainThread  ] [INFO ]  Epoch 26 | step 150/1032 | loss=0.0001 | 10.40 it/s
+2026-12-13 16:36:07,478 [MainThread  ] [INFO ]  Epoch 26 | step 200/1032 | loss=0.0000 | 10.32 it/s
+2026-12-13 16:36:12,294 [MainThread  ] [INFO ]  Epoch 26 | step 250/1032 | loss=0.0000 | 10.33 it/s
+2026-12-13 16:36:17,164 [MainThread  ] [INFO ]  Epoch 26 | step 300/1032 | loss=0.0000 | 10.32 it/s
+2026-12-13 16:36:21,933 [MainThread  ] [INFO ]  Epoch 26 | step 350/1032 | loss=0.0000 | 10.34 it/s
+2026-12-13 16:36:26,788 [MainThread  ] [INFO ]  Epoch 26 | step 400/1032 | loss=0.0001 | 10.34 it/s
+2026-12-13 16:36:31,702 [MainThread  ] [INFO ]  Epoch 26 | step 450/1032 | loss=0.0000 | 10.32 it/s
+2026-12-13 16:36:36,553 [MainThread  ] [INFO ]  Epoch 26 | step 500/1032 | loss=0.0002 | 10.32 it/s
+2026-12-13 16:36:41,244 [MainThread  ] [INFO ]  Epoch 26 | step 550/1032 | loss=0.0000 | 10.35 it/s
+2026-12-13 16:36:46,190 [MainThread  ] [INFO ]  Epoch 26 | step 600/1032 | loss=0.0001 | 10.33 it/s
+2026-12-13 16:36:50,935 [MainThread  ] [INFO ]  Epoch 26 | step 650/1032 | loss=0.0000 | 10.34 it/s
+2026-12-13 16:36:55,942 [MainThread  ] [INFO ]  Epoch 26 | step 700/1032 | loss=0.0000 | 10.32 it/s
+2026-12-13 16:37:00,674 [MainThread  ] [INFO ]  Epoch 26 | step 750/1032 | loss=0.0000 | 10.33 it/s
+2026-12-13 16:37:05,328 [MainThread  ] [INFO ]  Epoch 26 | step 800/1032 | loss=0.0000 | 10.36 it/s
+2026-12-13 16:37:10,229 [MainThread  ] [INFO ]  Epoch 26 | step 850/1032 | loss=0.0000 | 10.35 it/s
+2026-12-13 16:37:15,066 [MainThread  ] [INFO ]  Epoch 26 | step 900/1032 | loss=0.0000 | 10.35 it/s
+2026-12-13 16:37:19,743 [MainThread  ] [INFO ]  Epoch 26 | step 950/1032 | loss=0.0000 | 10.37 it/s
+2026-12-13 16:37:24,903 [MainThread  ] [INFO ]  Epoch 26 | step 1000/1032 | loss=0.0000 | 10.33 it/s
+2026-12-13 16:37:28,135 [MainThread  ] [INFO ]  Epoch 26 | step 1032/1032 | loss=0.0000 | 10.32 it/s
+2026-12-13 16:37:28,135 [MainThread  ] [INFO ]  evaluate dev file.
+2026-12-13 16:37:28,135 [MainThread  ] [INFO ]  ***** Running evaluation  *****
+2026-12-13 16:37:28,135 [MainThread  ] [INFO ]    Batch size = 32
+2026-12-13 16:37:28,136 [MainThread  ] [INFO ]  loading from saves/sciner_models/pruner/biafencoder-spanlen12-rank768-hid768-span256-entnum3-18-lr2e-5/scierc-scibert-45/ent_pred_dev.json
+2026-12-13 16:37:28,259 [MainThread  ] [INFO ]  maxR: 108
+2026-12-13 16:37:28,259 [MainThread  ] [INFO ]  maxL: 293
+2026-12-13 16:37:28,259 [MainThread  ] [INFO ]    Num examples = 275
+2026-12-13 16:37:33,220 [MainThread  ] [INFO ]    Evaluation done in total 4.961232 secs (55.429780 example per second)
+2026-12-13 16:37:33,220 [MainThread  ] [INFO ]  Result:ner_p:0.7509, ner_r:0.7546, ner_f1:0.7528; rel_p:0.6014, rel_r:0.5604, rel_f1:0.5802; rel_p+:0.5024, rel_r+:0.4681, rel_f1+:0.4846
+2026-12-13 16:37:33,223 [MainThread  ] [INFO ]  Configuration saved in /tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-27864/config.json
+2026-12-13 16:37:33,381 [MainThread  ] [INFO ]  Model weights saved in /tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-27864/pytorch_model.bin
+2026-12-13 16:37:33,694 [MainThread  ] [INFO ]  Saving model checkpoint to /tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-27864
+2026-12-13 16:37:33,695 [MainThread  ] [INFO ]  Deleting older checkpoint [/tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-24768] due to args.save_total_limit
+2026-12-13 16:37:33,728 [MainThread  ] [INFO ]  >>> current global steps: 27864
+2026-12-13 16:37:33,728 [MainThread  ] [INFO ]  >>> lr of epoch 26: 2.2222e-06
+2026-12-13 16:37:33,728 [MainThread  ] [INFO ]  >>> Average loss of epoch26: ner_0.000061, re_0.000566
+2026-12-13 16:37:33,728 [MainThread  ] [INFO ]  >>> Epoch 27 starts.
+2026-12-13 16:37:33,796 [MainThread  ] [INFO ]  Epoch 27 | step 1/1032 | loss=0.0000 | 14.60 it/s
+2026-12-13 16:37:38,456 [MainThread  ] [INFO ]  Epoch 27 | step 50/1032 | loss=0.0000 | 10.58 it/s
+2026-12-13 16:37:43,461 [MainThread  ] [INFO ]  Epoch 27 | step 100/1032 | loss=0.0000 | 10.27 it/s
+2026-12-13 16:37:48,385 [MainThread  ] [INFO ]  Epoch 27 | step 150/1032 | loss=0.0046 | 10.23 it/s
+2026-12-13 16:37:53,404 [MainThread  ] [INFO ]  Epoch 27 | step 200/1032 | loss=0.0000 | 10.16 it/s
+2026-12-13 16:37:58,308 [MainThread  ] [INFO ]  Epoch 27 | step 250/1032 | loss=0.0000 | 10.17 it/s
+2026-12-13 16:38:03,256 [MainThread  ] [INFO ]  Epoch 27 | step 300/1032 | loss=0.0000 | 10.16 it/s
+2026-12-13 16:38:08,106 [MainThread  ] [INFO ]  Epoch 27 | step 350/1032 | loss=0.0000 | 10.18 it/s
+2026-12-13 16:38:13,034 [MainThread  ] [INFO ]  Epoch 27 | step 400/1032 | loss=0.0001 | 10.18 it/s
+2026-12-13 16:38:18,026 [MainThread  ] [INFO ]  Epoch 27 | step 450/1032 | loss=0.0000 | 10.16 it/s
+2026-12-13 16:38:22,939 [MainThread  ] [INFO ]  Epoch 27 | step 500/1032 | loss=0.0001 | 10.16 it/s
+2026-12-13 16:38:27,668 [MainThread  ] [INFO ]  Epoch 27 | step 550/1032 | loss=0.0000 | 10.20 it/s
+2026-12-13 16:38:32,715 [MainThread  ] [INFO ]  Epoch 27 | step 600/1032 | loss=0.0000 | 10.17 it/s
+2026-12-13 16:38:37,504 [MainThread  ] [INFO ]  Epoch 27 | step 650/1032 | loss=0.0000 | 10.19 it/s
+2026-12-13 16:38:42,607 [MainThread  ] [INFO ]  Epoch 27 | step 700/1032 | loss=0.0000 | 10.16 it/s
+2026-12-13 16:38:47,395 [MainThread  ] [INFO ]  Epoch 27 | step 750/1032 | loss=0.0000 | 10.18 it/s
+2026-12-13 16:38:52,123 [MainThread  ] [INFO ]  Epoch 27 | step 800/1032 | loss=0.0000 | 10.20 it/s
+2026-12-13 16:38:57,098 [MainThread  ] [INFO ]  Epoch 27 | step 850/1032 | loss=0.0000 | 10.20 it/s
+2026-12-13 16:39:02,004 [MainThread  ] [INFO ]  Epoch 27 | step 900/1032 | loss=0.0000 | 10.20 it/s
+2026-12-13 16:39:06,759 [MainThread  ] [INFO ]  Epoch 27 | step 950/1032 | loss=0.0000 | 10.21 it/s
+2026-12-13 16:39:11,982 [MainThread  ] [INFO ]  Epoch 27 | step 1000/1032 | loss=0.0000 | 10.18 it/s
+2026-12-13 16:39:15,228 [MainThread  ] [INFO ]  Epoch 27 | step 1032/1032 | loss=0.0000 | 10.17 it/s
+2026-12-13 16:39:15,229 [MainThread  ] [INFO ]  >>> current global steps: 28896
+2026-12-13 16:39:15,229 [MainThread  ] [INFO ]  >>> lr of epoch 27: 1.4815e-06
+2026-12-13 16:39:15,229 [MainThread  ] [INFO ]  >>> Average loss of epoch27: ner_0.000069, re_0.000124
+2026-12-13 16:39:15,229 [MainThread  ] [INFO ]  >>> Epoch 28 starts.
+2026-12-13 16:39:15,295 [MainThread  ] [INFO ]  Epoch 28 | step 1/1032 | loss=0.0000 | 15.23 it/s
+2026-12-13 16:39:19,950 [MainThread  ] [INFO ]  Epoch 28 | step 50/1032 | loss=0.0000 | 10.59 it/s
+2026-12-13 16:39:24,951 [MainThread  ] [INFO ]  Epoch 28 | step 100/1032 | loss=0.0000 | 10.29 it/s
+2026-12-13 16:39:29,893 [MainThread  ] [INFO ]  Epoch 28 | step 150/1032 | loss=0.0000 | 10.23 it/s
+2026-12-13 16:39:34,879 [MainThread  ] [INFO ]  Epoch 28 | step 200/1032 | loss=0.0000 | 10.18 it/s
+2026-12-13 16:39:39,787 [MainThread  ] [INFO ]  Epoch 28 | step 250/1032 | loss=0.0000 | 10.18 it/s
+2026-12-13 16:39:44,729 [MainThread  ] [INFO ]  Epoch 28 | step 300/1032 | loss=0.0000 | 10.17 it/s
+2026-12-13 16:39:49,582 [MainThread  ] [INFO ]  Epoch 28 | step 350/1032 | loss=0.0000 | 10.19 it/s
+2026-12-13 16:39:54,529 [MainThread  ] [INFO ]  Epoch 28 | step 400/1032 | loss=0.0000 | 10.18 it/s
+2026-12-13 16:39:59,535 [MainThread  ] [INFO ]  Epoch 28 | step 450/1032 | loss=0.0000 | 10.16 it/s
+2026-12-13 16:40:04,470 [MainThread  ] [INFO ]  Epoch 28 | step 500/1032 | loss=0.0000 | 10.15 it/s
+2026-12-13 16:40:09,215 [MainThread  ] [INFO ]  Epoch 28 | step 550/1032 | loss=0.0000 | 10.19 it/s
+2026-12-13 16:40:14,256 [MainThread  ] [INFO ]  Epoch 28 | step 600/1032 | loss=0.0006 | 10.16 it/s
+2026-12-13 16:40:19,044 [MainThread  ] [INFO ]  Epoch 28 | step 650/1032 | loss=0.0001 | 10.19 it/s
+2026-12-13 16:40:24,154 [MainThread  ] [INFO ]  Epoch 28 | step 700/1032 | loss=0.0000 | 10.16 it/s
+2026-12-13 16:40:28,925 [MainThread  ] [INFO ]  Epoch 28 | step 750/1032 | loss=0.0000 | 10.18 it/s
+2026-12-13 16:40:33,644 [MainThread  ] [INFO ]  Epoch 28 | step 800/1032 | loss=0.0000 | 10.20 it/s
+2026-12-13 16:40:38,628 [MainThread  ] [INFO ]  Epoch 28 | step 850/1032 | loss=0.0000 | 10.19 it/s
+2026-12-13 16:40:43,525 [MainThread  ] [INFO ]  Epoch 28 | step 900/1032 | loss=0.0000 | 10.19 it/s
+2026-12-13 16:40:48,262 [MainThread  ] [INFO ]  Epoch 28 | step 950/1032 | loss=0.0001 | 10.21 it/s
+2026-12-13 16:40:53,470 [MainThread  ] [INFO ]  Epoch 28 | step 1000/1032 | loss=0.0000 | 10.18 it/s
+2026-12-13 16:40:56,731 [MainThread  ] [INFO ]  Epoch 28 | step 1032/1032 | loss=0.0000 | 10.17 it/s
+2026-12-13 16:40:56,731 [MainThread  ] [INFO ]  >>> current global steps: 29928
+2026-12-13 16:40:56,731 [MainThread  ] [INFO ]  >>> lr of epoch 28: 7.4074e-07
+2026-12-13 16:40:56,731 [MainThread  ] [INFO ]  >>> Average loss of epoch28: ner_0.000047, re_0.000166
+2026-12-13 16:40:56,731 [MainThread  ] [INFO ]  >>> Epoch 29 starts.
+2026-12-13 16:40:56,798 [MainThread  ] [INFO ]  Epoch 29 | step 1/1032 | loss=0.0000 | 15.03 it/s
+2026-12-13 16:41:01,461 [MainThread  ] [INFO ]  Epoch 29 | step 50/1032 | loss=0.0001 | 10.57 it/s
+2026-12-13 16:41:06,458 [MainThread  ] [INFO ]  Epoch 29 | step 100/1032 | loss=0.0000 | 10.28 it/s
+2026-12-13 16:41:11,383 [MainThread  ] [INFO ]  Epoch 29 | step 150/1032 | loss=0.0000 | 10.24 it/s
+2026-12-13 16:41:16,391 [MainThread  ] [INFO ]  Epoch 29 | step 200/1032 | loss=0.0000 | 10.17 it/s
+2026-12-13 16:41:21,286 [MainThread  ] [INFO ]  Epoch 29 | step 250/1032 | loss=0.0000 | 10.18 it/s
+2026-12-13 16:41:26,226 [MainThread  ] [INFO ]  Epoch 29 | step 300/1032 | loss=0.0000 | 10.17 it/s
+2026-12-13 16:41:31,057 [MainThread  ] [INFO ]  Epoch 29 | step 350/1032 | loss=0.0000 | 10.20 it/s
+2026-12-13 16:41:35,970 [MainThread  ] [INFO ]  Epoch 29 | step 400/1032 | loss=0.0000 | 10.19 it/s
+2026-12-13 16:41:40,956 [MainThread  ] [INFO ]  Epoch 29 | step 450/1032 | loss=0.0000 | 10.18 it/s
+2026-12-13 16:41:45,858 [MainThread  ] [INFO ]  Epoch 29 | step 500/1032 | loss=0.0000 | 10.18 it/s
+2026-12-13 16:41:50,593 [MainThread  ] [INFO ]  Epoch 29 | step 550/1032 | loss=0.0000 | 10.21 it/s
+2026-12-13 16:41:55,615 [MainThread  ] [INFO ]  Epoch 29 | step 600/1032 | loss=0.0000 | 10.19 it/s
+2026-12-13 16:42:00,384 [MainThread  ] [INFO ]  Epoch 29 | step 650/1032 | loss=0.0000 | 10.21 it/s
+2026-12-13 16:42:05,467 [MainThread  ] [INFO ]  Epoch 29 | step 700/1032 | loss=0.0000 | 10.18 it/s
+2026-12-13 16:42:10,230 [MainThread  ] [INFO ]  Epoch 29 | step 750/1032 | loss=0.0000 | 10.20 it/s
+2026-12-13 16:42:14,934 [MainThread  ] [INFO ]  Epoch 29 | step 800/1032 | loss=0.0000 | 10.23 it/s
+2026-12-13 16:42:19,881 [MainThread  ] [INFO ]  Epoch 29 | step 850/1032 | loss=0.0000 | 10.22 it/s
+2026-12-13 16:42:24,755 [MainThread  ] [INFO ]  Epoch 29 | step 900/1032 | loss=0.0000 | 10.22 it/s
+2026-12-13 16:42:29,493 [MainThread  ] [INFO ]  Epoch 29 | step 950/1032 | loss=0.0000 | 10.24 it/s
+2026-12-13 16:42:34,696 [MainThread  ] [INFO ]  Epoch 29 | step 1000/1032 | loss=0.0000 | 10.21 it/s
+2026-12-13 16:42:37,936 [MainThread  ] [INFO ]  Epoch 29 | step 1032/1032 | loss=0.0000 | 10.20 it/s
+2026-12-13 16:42:37,937 [MainThread  ] [INFO ]  evaluate dev file.
+2026-12-13 16:42:37,937 [MainThread  ] [INFO ]  ***** Running evaluation  *****
+2026-12-13 16:42:37,937 [MainThread  ] [INFO ]    Batch size = 32
+2026-12-13 16:42:37,937 [MainThread  ] [INFO ]  loading from saves/sciner_models/pruner/biafencoder-spanlen12-rank768-hid768-span256-entnum3-18-lr2e-5/scierc-scibert-45/ent_pred_dev.json
+2026-12-13 16:42:38,516 [MainThread  ] [INFO ]  maxR: 108
+2026-12-13 16:42:38,516 [MainThread  ] [INFO ]  maxL: 293
+2026-12-13 16:42:38,516 [MainThread  ] [INFO ]    Num examples = 275
+2026-12-13 16:42:43,566 [MainThread  ] [INFO ]    Evaluation done in total 5.049951 secs (54.455969 example per second)
+2026-12-13 16:42:43,566 [MainThread  ] [INFO ]  Result:ner_p:0.7519, ner_r:0.7509, ner_f1:0.7514; rel_p:0.6096, rel_r:0.5560, rel_f1:0.5816; rel_p+:0.5181, rel_r+:0.4725, rel_f1+:0.4943
+2026-12-13 16:42:43,569 [MainThread  ] [INFO ]  Configuration saved in /tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-30960/config.json
+2026-12-13 16:42:43,729 [MainThread  ] [INFO ]  Model weights saved in /tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-30960/pytorch_model.bin
+2026-12-13 16:42:44,040 [MainThread  ] [INFO ]  Saving model checkpoint to /tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-30960
+2026-12-13 16:42:44,040 [MainThread  ] [INFO ]  Deleting older checkpoint [/tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-27864] due to args.save_total_limit
+2026-12-13 16:42:44,074 [MainThread  ] [INFO ]  >>> current global steps: 30960
+2026-12-13 16:42:44,074 [MainThread  ] [INFO ]  >>> lr of epoch 29: 0.0000e+00
+2026-12-13 16:42:44,074 [MainThread  ] [INFO ]  >>> Average loss of epoch29: ner_0.000012, re_0.000051
+2026-12-13 16:42:44,076 [MainThread  ] [INFO ]   global_step = 30960, average loss = 0.14156327766520893
+2026-12-13 16:42:44,076 [MainThread  ] [INFO ]  ==========Evaluate the following checkpoints: ['/tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-30960']
+2026-12-13 16:42:44,076 [MainThread  ] [INFO ]  loading weights file /tmp/hgere_runs/scierc_scibert/seed_43/checkpoint-30960/pytorch_model.bin
+2026-12-13 16:42:45,050 [MainThread  ] [INFO ]  Evaluate on saves/sciner_models/pruner/biafencoder-spanlen12-rank768-hid768-span256-entnum3-18-lr2e-5/scierc-scibert-45/ent_pred_train.json
+2026-12-13 16:42:45,050 [MainThread  ] [INFO ]  ***** Running evaluation 30960 *****
+2026-12-13 16:42:45,050 [MainThread  ] [INFO ]    Batch size = 32
+2026-12-13 16:42:45,050 [MainThread  ] [INFO ]  loading from saves/sciner_models/pruner/biafencoder-spanlen12-rank768-hid768-span256-entnum3-18-lr2e-5/scierc-scibert-45/ent_pred_train.json
+2026-12-13 16:42:45,939 [MainThread  ] [INFO ]  maxR: 114
+2026-12-13 16:42:45,939 [MainThread  ] [INFO ]  maxL: 391
+2026-12-13 16:42:45,940 [MainThread  ] [INFO ]    Num examples = 1861
+2026-12-13 16:43:21,299 [MainThread  ] [INFO ]    Evaluation done in total 35.358946 secs (52.631660 example per second)
+2026-12-13 16:43:21,299 [MainThread  ] [INFO ]  Result:ner_p:1.0000, ner_r:0.9925, ner_f1:0.9962; rel_p:1.0000, rel_r:0.9866, rel_f1:0.9933; rel_p+:1.0000, rel_r+:0.9866, rel_f1+:0.9933
+2026-12-13 16:43:21,322 [MainThread  ] [INFO ]  Evaluate on saves/sciner_models/pruner/biafencoder-spanlen12-rank768-hid768-span256-entnum3-18-lr2e-5/scierc-scibert-45/ent_pred_test.json
+2026-12-13 16:43:21,322 [MainThread  ] [INFO ]  ***** Running evaluation 30960 *****
+2026-12-13 16:43:21,322 [MainThread  ] [INFO ]    Batch size = 32
+2026-12-13 16:43:21,323 [MainThread  ] [INFO ]  loading from saves/sciner_models/pruner/biafencoder-spanlen12-rank768-hid768-span256-entnum3-18-lr2e-5/scierc-scibert-45/ent_pred_test.json
+2026-12-13 16:43:21,581 [MainThread  ] [INFO ]  maxR: 125
+2026-12-13 16:43:21,581 [MainThread  ] [INFO ]  maxL: 338
+2026-12-13 16:43:21,581 [MainThread  ] [INFO ]    Num examples = 551
+2026-12-13 16:43:31,891 [MainThread  ] [INFO ]    Evaluation done in total 10.309584 secs (53.445414 example per second)
+2026-12-13 16:43:31,891 [MainThread  ] [INFO ]  Result:ner_p:0.7436, ner_r:0.7264, ner_f1:0.7349; rel_p:0.5798, rel_r:0.4959, rel_f1:0.5346; rel_p+:0.4454, rel_r+:0.3809, rel_f1+:0.4106

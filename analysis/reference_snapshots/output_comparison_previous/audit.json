@@ -1,0 +1,620 @@
+{
+  "test": {
+    "docs": 100,
+    "sentences": 551,
+    "entities": 1685,
+    "relations": 974
+  },
+  "rows": [
+    {
+      "seed": 42,
+      "hgere_ent": 73.2975,
+      "hgere_rel": 53.473,
+      "hgere_relplus": 40.4631,
+      "pl_ent": 69.86873508353223,
+      "pl_rel": 51.743929359823404,
+      "pl_relplus": 41.32450331125828,
+      "hgere_pruner_source": "/kaggle/working/hgere_outputs/pruner/scierc/seed_46",
+      "pl_ner_gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "pl_ner_process_s": 1955.023573894,
+      "pl_re_gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "pl_re_process_s": 254.21562476000008,
+      "pl_re_eval_s": 1.6446378050000021,
+      "hg_last_eval_s": 10.455484,
+      "hg_baseline": "firstorder"
+    },
+    {
+      "seed": 43,
+      "hgere_ent": 73.7996,
+      "hgere_rel": 54.3562,
+      "hgere_relplus": 40.0,
+      "pl_ent": 69.98820754716981,
+      "pl_rel": 51.9369944657301,
+      "pl_relplus": 39.84674329501915,
+      "hgere_pruner_source": "/kaggle/working/hgere_outputs/pruner/scierc/seed_46",
+      "pl_ner_gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "pl_ner_process_s": 1925.710198743,
+      "pl_re_gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "pl_re_process_s": 252.6445202370005,
+      "pl_re_eval_s": 1.6483084649999,
+      "hg_last_eval_s": 9.191928,
+      "hg_baseline": "firstorder"
+    },
+    {
+      "seed": 44,
+      "hgere_ent": 73.4572,
+      "hgere_rel": 53.1659,
+      "hgere_relplus": 40.5022,
+      "pl_ent": 70.17751479289942,
+      "pl_rel": 52.401010951979785,
+      "pl_relplus": 42.12299915754002,
+      "hgere_pruner_source": "/kaggle/working/hgere_outputs/pruner/scierc/seed_46",
+      "pl_ner_gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "pl_ner_process_s": 1932.3888109239997,
+      "pl_re_gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "pl_re_process_s": 251.09908316899964,
+      "pl_re_eval_s": 1.672247255000002,
+      "hg_last_eval_s": 9.16513,
+      "hg_baseline": "firstorder"
+    },
+    {
+      "seed": 45,
+      "hgere_ent": 73.6527,
+      "hgere_rel": 55.1206,
+      "hgere_relplus": 42.4665,
+      "pl_ent": 69.22619047619048,
+      "pl_rel": 52.404058226731365,
+      "pl_relplus": 40.4058226731363,
+      "hgere_pruner_source": "/kaggle/working/hgere_outputs/pruner/scierc/seed_46",
+      "pl_ner_gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "pl_ner_process_s": 1941.7127361960002,
+      "pl_re_gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "pl_re_process_s": 251.28166989999954,
+      "pl_re_eval_s": 1.6476679079987662,
+      "hg_last_eval_s": 9.163987,
+      "hg_baseline": "firstorder"
+    },
+    {
+      "seed": 46,
+      "hgere_ent": 73.7534,
+      "hgere_rel": 54.6524,
+      "hgere_relplus": 41.7112,
+      "pl_ent": 70.91898428053206,
+      "pl_rel": 53.728661275831094,
+      "pl_relplus": 41.95867026055706,
+      "hgere_pruner_source": "/kaggle/working/hgere_outputs/pruner/scierc/seed_46",
+      "pl_ner_gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "pl_ner_process_s": 1931.4337355290008,
+      "pl_re_gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "pl_re_process_s": 256.9616116819998,
+      "pl_re_eval_s": 1.619781002000309,
+      "hg_last_eval_s": 9.056071,
+      "hg_baseline": "firstorder"
+    }
+  ],
+  "summary": {
+    "hgere_ent": {
+      "mean": 73.59208,
+      "std_sample": 0.21079223657430954
+    },
+    "hgere_rel": {
+      "mean": 54.153620000000004,
+      "std_sample": 0.816043020924756
+    },
+    "hgere_relplus": {
+      "mean": 41.0286,
+      "std_sample": 1.0232795732349993
+    },
+    "pl_ent": {
+      "mean": 70.0359264360648,
+      "std_sample": 0.6094548352624076
+    },
+    "pl_rel": {
+      "mean": 52.44293085601915,
+      "std_sample": 0.7747492811863098
+    },
+    "pl_relplus": {
+      "mean": 41.13174773950216,
+      "std_sample": 0.9851064110480972
+    }
+  },
+  "prediction_checks": {
+    "42": {
+      "hgere_ner": {
+        "gold": 1685,
+        "pred": 1663,
+        "correct": 1227,
+        "p": 73.78232110643415,
+        "r": 72.81899109792285,
+        "f1": 73.29749103942652
+      },
+      "plmarker_ner": {
+        "gold": 1685,
+        "pred": 1667,
+        "correct": 1171,
+        "p": 70.24595080983804,
+        "r": 69.49554896142433,
+        "f1": 69.86873508353221
+      },
+      "hgere_rel": {
+        "gold": 1135,
+        "pred": 996,
+        "correct": 587,
+        "p": 58.93574297188755,
+        "r": 51.71806167400881,
+        "f1": 55.091506335053964
+      },
+      "hgere_relplus": {
+        "gold": 1135,
+        "pred": 996,
+        "correct": 447,
+        "p": 44.87951807228915,
+        "r": 39.38325991189428,
+        "f1": 41.95213514781793
+      },
+      "hgere_rel_sym_once": {
+        "gold": 974,
+        "pred": 840,
+        "correct": 485,
+        "p": 57.738095238095234,
+        "r": 49.794661190965094,
+        "f1": 53.47298787210585
+      },
+      "hgere_relplus_sym_once": {
+        "gold": 974,
+        "pred": 840,
+        "correct": 367,
+        "p": 43.69047619047619,
+        "r": 37.67967145790554,
+        "f1": 40.463065049614116
+      },
+      "plmarker_rel": {
+        "gold": 1135,
+        "pred": 1130,
+        "correct": 586,
+        "p": 51.85840707964602,
+        "r": 51.629955947136565,
+        "f1": 51.7439293598234
+      },
+      "plmarker_relplus": {
+        "gold": 1135,
+        "pred": 1130,
+        "correct": 468,
+        "p": 41.415929203539825,
+        "r": 41.23348017621145,
+        "f1": 41.324503311258276
+      },
+      "plmarker_rel_sym_once": {
+        "gold": 974,
+        "pred": 955,
+        "correct": 481,
+        "p": 50.36649214659686,
+        "r": 49.38398357289528,
+        "f1": 49.87039917055469
+      },
+      "plmarker_relplus_sym_once": {
+        "gold": 974,
+        "pred": 955,
+        "correct": 378,
+        "p": 39.58115183246073,
+        "r": 38.809034907597535,
+        "f1": 39.19129082426127
+      },
+      "pruner_candidate_boundary": {
+        "gold": 1685,
+        "pred": 4147,
+        "correct": 1664,
+        "p": 40.12539184952978,
+        "r": 98.75370919881306,
+        "f1": 57.06447187928669
+      }
+    },
+    "43": {
+      "hgere_ner": {
+        "gold": 1685,
+        "pred": 1689,
+        "correct": 1245,
+        "p": 73.71225577264654,
+        "r": 73.88724035608308,
+        "f1": 73.79964433906342
+      },
+      "plmarker_ner": {
+        "gold": 1685,
+        "pred": 1707,
+        "correct": 1187,
+        "p": 69.53719976567076,
+        "r": 70.44510385756678,
+        "f1": 69.98820754716981
+      },
+      "hgere_rel": {
+        "gold": 1135,
+        "pred": 1013,
+        "correct": 611,
+        "p": 60.315893385982235,
+        "r": 53.83259911894274,
+        "f1": 56.890130353817504
+      },
+      "hgere_relplus": {
+        "gold": 1135,
+        "pred": 1013,
+        "correct": 460,
+        "p": 45.409674234945705,
+        "r": 40.52863436123348,
+        "f1": 42.83054003724395
+      },
+      "hgere_rel_sym_once": {
+        "gold": 974,
+        "pred": 851,
+        "correct": 496,
+        "p": 58.28437132784959,
+        "r": 50.92402464065708,
+        "f1": 54.35616438356164
+      },
+      "hgere_relplus_sym_once": {
+        "gold": 974,
+        "pred": 851,
+        "correct": 365,
+        "p": 42.890716803760284,
+        "r": 37.474332648870636,
+        "f1": 40.0
+      },
+      "plmarker_rel": {
+        "gold": 1135,
+        "pred": 1214,
+        "correct": 610,
+        "p": 50.24711696869851,
+        "r": 53.74449339207048,
+        "f1": 51.936994465730095
+      },
+      "plmarker_relplus": {
+        "gold": 1135,
+        "pred": 1214,
+        "correct": 468,
+        "p": 38.5502471169687,
+        "r": 41.23348017621145,
+        "f1": 39.84674329501916
+      },
+      "plmarker_rel_sym_once": {
+        "gold": 974,
+        "pred": 1032,
+        "correct": 503,
+        "p": 48.740310077519375,
+        "r": 51.64271047227926,
+        "f1": 50.14955134596212
+      },
+      "plmarker_relplus_sym_once": {
+        "gold": 974,
+        "pred": 1032,
+        "correct": 379,
+        "p": 36.724806201550386,
+        "r": 38.91170431211499,
+        "f1": 37.786640079760716
+      },
+      "pruner_candidate_boundary": {
+        "gold": 1685,
+        "pred": 4314,
+        "correct": 1666,
+        "p": 38.618451553082984,
+        "r": 98.87240356083086,
+        "f1": 55.542590431738624
+      }
+    },
+    "44": {
+      "hgere_ner": {
+        "gold": 1685,
+        "pred": 1653,
+        "correct": 1226,
+        "p": 74.16817906836056,
+        "r": 72.75964391691396,
+        "f1": 73.45715997603355
+      },
+      "plmarker_ner": {
+        "gold": 1685,
+        "pred": 1695,
+        "correct": 1186,
+        "p": 69.97050147492625,
+        "r": 70.38575667655786,
+        "f1": 70.1775147928994
+      },
+      "hgere_rel": {
+        "gold": 1135,
+        "pred": 1019,
+        "correct": 594,
+        "p": 58.292443572129535,
+        "r": 52.33480176211454,
+        "f1": 55.15320334261838
+      },
+      "hgere_relplus": {
+        "gold": 1135,
+        "pred": 1019,
+        "correct": 458,
+        "p": 44.94602551521099,
+        "r": 40.352422907488986,
+        "f1": 42.5255338904364
+      },
+      "hgere_rel_sym_once": {
+        "gold": 974,
+        "pred": 858,
+        "correct": 487,
+        "p": 56.75990675990676,
+        "r": 50.0,
+        "f1": 53.16593886462882
+      },
+      "hgere_relplus_sym_once": {
+        "gold": 974,
+        "pred": 858,
+        "correct": 371,
+        "p": 43.240093240093245,
+        "r": 38.09034907597536,
+        "f1": 40.50218340611354
+      },
+      "plmarker_rel": {
+        "gold": 1135,
+        "pred": 1239,
+        "correct": 622,
+        "p": 50.20177562550444,
+        "r": 54.801762114537446,
+        "f1": 52.40101095197978
+      },
+      "plmarker_relplus": {
+        "gold": 1135,
+        "pred": 1239,
+        "correct": 500,
+        "p": 40.35512510088781,
+        "r": 44.052863436123346,
+        "f1": 42.122999157540015
+      },
+      "plmarker_rel_sym_once": {
+        "gold": 974,
+        "pred": 1073,
+        "correct": 518,
+        "p": 48.275862068965516,
+        "r": 53.182751540041075,
+        "f1": 50.61064973131412
+      },
+      "plmarker_relplus_sym_once": {
+        "gold": 974,
+        "pred": 1073,
+        "correct": 410,
+        "p": 38.210624417520975,
+        "r": 42.09445585215606,
+        "f1": 40.05862237420615
+      },
+      "pruner_candidate_boundary": {
+        "gold": 1685,
+        "pred": 4137,
+        "correct": 1664,
+        "p": 40.22238336959149,
+        "r": 98.75370919881306,
+        "f1": 57.162487117828924
+      }
+    },
+    "45": {
+      "hgere_ner": {
+        "gold": 1685,
+        "pred": 1655,
+        "correct": 1230,
+        "p": 74.32024169184291,
+        "r": 72.99703264094956,
+        "f1": 73.65269461077844
+      },
+      "plmarker_ner": {
+        "gold": 1685,
+        "pred": 1675,
+        "correct": 1163,
+        "p": 69.43283582089552,
+        "r": 69.02077151335313,
+        "f1": 69.22619047619048
+      },
+      "hgere_rel": {
+        "gold": 1135,
+        "pred": 1060,
+        "correct": 628,
+        "p": 59.24528301886792,
+        "r": 55.330396475770925,
+        "f1": 57.22095671981777
+      },
+      "hgere_relplus": {
+        "gold": 1135,
+        "pred": 1060,
+        "correct": 490,
+        "p": 46.22641509433962,
+        "r": 43.17180616740088,
+        "f1": 44.64692482915718
+      },
+      "hgere_rel_sym_once": {
+        "gold": 974,
+        "pred": 891,
+        "correct": 514,
+        "p": 57.68799102132436,
+        "r": 52.772073921971256,
+        "f1": 55.120643431635386
+      },
+      "hgere_relplus_sym_once": {
+        "gold": 974,
+        "pred": 891,
+        "correct": 396,
+        "p": 44.44444444444444,
+        "r": 40.6570841889117,
+        "f1": 42.466487935656836
+      },
+      "plmarker_rel": {
+        "gold": 1135,
+        "pred": 1132,
+        "correct": 594,
+        "p": 52.473498233215544,
+        "r": 52.33480176211454,
+        "f1": 52.404058226731365
+      },
+      "plmarker_relplus": {
+        "gold": 1135,
+        "pred": 1132,
+        "correct": 458,
+        "p": 40.45936395759717,
+        "r": 40.352422907488986,
+        "f1": 40.405822673136306
+      },
+      "plmarker_rel_sym_once": {
+        "gold": 974,
+        "pred": 962,
+        "correct": 491,
+        "p": 51.03950103950103,
+        "r": 50.41067761806981,
+        "f1": 50.72314049586777
+      },
+      "plmarker_relplus_sym_once": {
+        "gold": 974,
+        "pred": 962,
+        "correct": 373,
+        "p": 38.773388773388774,
+        "r": 38.29568788501027,
+        "f1": 38.53305785123967
+      },
+      "pruner_candidate_boundary": {
+        "gold": 1685,
+        "pred": 4401,
+        "correct": 1672,
+        "p": 37.99136559872756,
+        "r": 99.22848664688428,
+        "f1": 54.94577719355899
+      }
+    },
+    "46": {
+      "hgere_ner": {
+        "gold": 1685,
+        "pred": 1664,
+        "correct": 1235,
+        "p": 74.21875,
+        "r": 73.29376854599407,
+        "f1": 73.75335921170499
+      },
+      "plmarker_ner": {
+        "gold": 1685,
+        "pred": 1623,
+        "correct": 1173,
+        "p": 72.2735674676525,
+        "r": 69.61424332344214,
+        "f1": 70.91898428053204
+      },
+      "hgere_rel": {
+        "gold": 1135,
+        "pred": 1057,
+        "correct": 619,
+        "p": 58.56196783349101,
+        "r": 54.53744493392071,
+        "f1": 56.47810218978102
+      },
+      "hgere_relplus": {
+        "gold": 1135,
+        "pred": 1057,
+        "correct": 474,
+        "p": 44.84389782403028,
+        "r": 41.76211453744493,
+        "f1": 43.24817518248175
+      },
+      "hgere_rel_sym_once": {
+        "gold": 974,
+        "pred": 896,
+        "correct": 511,
+        "p": 57.03125,
+        "r": 52.46406570841889,
+        "f1": 54.6524064171123
+      },
+      "hgere_relplus_sym_once": {
+        "gold": 974,
+        "pred": 896,
+        "correct": 390,
+        "p": 43.526785714285715,
+        "r": 40.04106776180698,
+        "f1": 41.711229946524064
+      },
+      "plmarker_rel": {
+        "gold": 1135,
+        "pred": 1091,
+        "correct": 598,
+        "p": 54.81209899175069,
+        "r": 52.68722466960353,
+        "f1": 53.72866127583109
+      },
+      "plmarker_relplus": {
+        "gold": 1135,
+        "pred": 1091,
+        "correct": 467,
+        "p": 42.80476626947755,
+        "r": 41.14537444933921,
+        "f1": 41.95867026055706
+      },
+      "plmarker_rel_sym_once": {
+        "gold": 974,
+        "pred": 928,
+        "correct": 492,
+        "p": 53.01724137931034,
+        "r": 50.513347022587276,
+        "f1": 51.73501577287066
+      },
+      "plmarker_relplus_sym_once": {
+        "gold": 974,
+        "pred": 928,
+        "correct": 379,
+        "p": 40.84051724137931,
+        "r": 38.91170431211499,
+        "f1": 39.8527865404837
+      },
+      "pruner_candidate_boundary": {
+        "gold": 1685,
+        "pred": 4392,
+        "correct": 1663,
+        "p": 37.864298724954466,
+        "r": 98.69436201780415,
+        "f1": 54.73095277274971
+      }
+    }
+  },
+  "hgere_weights": [],
+  "common_scorer_summary": {
+    "hgere": {
+      "ent": {
+        "mean": 73.59206983540139,
+        "std_sample": 0.2108044935841709
+      },
+      "rel_sym_once": {
+        "mean": 54.1536281938088,
+        "std_sample": 0.8160454265685986
+      },
+      "relplus_sym_once": {
+        "mean": 41.02859326758171,
+        "std_sample": 1.0232872922106584
+      },
+      "rel_sym_twice": {
+        "mean": 56.16677978821773,
+        "std_sample": 0.9893175541426095
+      },
+      "relplus_sym_twice": {
+        "mean": 43.04066181742744,
+        "std_sample": 1.014586235079601
+      }
+    },
+    "plmarker": {
+      "ent": {
+        "mean": 70.03592643606478,
+        "std_sample": 0.6094548352624026
+      },
+      "rel_sym_once": {
+        "mean": 50.617751303313874,
+        "std_sample": 0.7136497074142755
+      },
+      "relplus_sym_once": {
+        "mean": 39.084479533990304,
+        "std_sample": 0.9406263474757774
+      },
+      "rel_sym_twice": {
+        "mean": 52.442930856019146,
+        "std_sample": 0.7747492811863097
+      },
+      "relplus_sym_twice": {
+        "mean": 41.13174773950216,
+        "std_sample": 0.9851064110480915
+      }
+    }
+  }
+}
