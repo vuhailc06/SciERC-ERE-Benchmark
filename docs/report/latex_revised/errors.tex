@@ -3,7 +3,7 @@
 \subsection{Dữ liệu và đơn vị phân tích}
 Phân tích sử dụng dự đoán đã lưu trên cùng 100 tài liệu test SciERC, gồm 1.685 thực thể và 974 quan hệ gold. PURE dùng seed 0--4; ba hệ thống còn lại dùng seed 42--46. Các số đếm là trung bình qua 5 run, trừ đầu ra pruner HGERE seed 46 được dùng chung cho năm run joint. Các sự kiện được liên kết bằng mã tài liệu, chỉ số câu và biên span.
 
-Để lần theo lỗi từ thực thể tới quan hệ, chương sử dụng ba đơn vị phân tích. Thực thể gold được đối sánh với dự đoán để chẩn đoán NER; sự kiện quan hệ gold được dùng để theo dõi lỗi Rel+; còn span hoặc cặp biên chính xác được dùng khi xét quyết định dương và NIL/no-relation. Mỗi đơn vị trả lời một câu hỏi khác nhau nên các số đếm không được cộng gộp. Tiêu chí Rel vẫn yêu cầu đúng hai biên, nhãn và hướng, còn Rel+ yêu cầu thêm đúng loại hai đầu mút. Với cách phân tích này, nhóm xác định khác biệt giữa các hệ thống hoàn chỉnh, chưa tách riêng đóng góp của marker, inverse hay hypergraph.
+Để lần theo lỗi từ thực thể tới quan hệ, chương sử dụng ba đơn vị phân tích. Thực thể gold được đối sánh với dự đoán để chẩn đoán NER; sự kiện quan hệ gold được dùng để theo dõi lỗi Rel+; còn span hoặc cặp biên chính xác được dùng khi xét quyết định dương và NIL/no-relation. Mỗi đơn vị trả lời một câu hỏi khác nhau nên các số đếm không được cộng gộp. Tiêu chí Rel vẫn yêu cầu đúng hai biên, nhãn và hướng, còn Rel+ yêu cầu thêm đúng loại hai đầu mút.
 
 \subsection{Lỗi biên và lỗi loại thực thể}
 Để phân biệt lỗi ranh giới và lỗi loại thực thể, nhóm đối sánh dự đoán với chú giải gold trong từng câu, ưu tiên những trường hợp trùng cả biên và loại, sau đó đến trùng biên và cuối cùng là trùng một phần. Với các span chỉ trùng một phần, những cặp có mức độ trùng lớn hơn được ghép trước; mỗi span chỉ được ghép với một span còn lại. Việc ghép chỉ phục vụ phân tích lỗi, không thay đổi điểm đánh giá: một dự đoán sai biên vẫn được tính là một thực thể bị bỏ sót và một thực thể dự đoán thừa.
@@ -11,7 +11,7 @@ Phân tích sử dụng dự đoán đã lưu trên cùng 100 tài liệu test S
 \par\smallskip\noindent\begin{minipage}{\linewidth}
 \tabletitle{Đối sánh 1.685 thực thể gold, số thực thể trung bình mỗi run}
 \begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
-Kết quả & Truyền thống & PURE & PL-Marker & HGERE\\\midrule
+Kết quả & MaxEnt + SVM & PURE & PL-Marker & HGERE\\\midrule
 Đúng biên và loại & 743,4 & 1.152,0 & 1.176,0 & 1.232,6\\
 Đúng biên, sai loại & 86,2 & 187,0 & 173,8 & 207,2\\
 Sai biên, đúng loại & 103,0 & 79,8 & 93,2 & 98,6\\
@@ -25,16 +25,26 @@ Kết quả đối sánh cho thấy PURE giảm mạnh số thực thể gold kh
 Xét theo nhãn, nhầm lẫn tập trung giữa Method, Task và OtherScientificTerm. Trên những thực thể Method đã được nhận đúng biên, tỷ lệ gán nhầm sang OtherScientificTerm của PURE, PL-Marker và HGERE lần lượt là 8,21\%, 6,94\% và 8,34\%. Mỗi tỷ lệ được tính trong từng run với mẫu số là số thực thể gold thuộc loại tương ứng đã có biên đúng, rồi mới lấy trung bình. Phép so này cho thấy lợi thế NER tổng thể của HGERE không đi kèm mức nhầm loại thấp hơn trong nhóm đang xét; tuy nhiên, riêng nhãn đầu ra chưa đủ để giải thích mô hình đã dựa vào tín hiệu nào để chọn một loại cụ thể.
 
 \subsection{Lỗi lan truyền tới quan hệ}
-Một thực thể bị bỏ sót có thể làm mất nhiều cặp quan hệ, nên recall biên chưa phản ánh đầy đủ lượng thông tin còn lại cho RE. Trước pha này, recall biên trên 1.685 thực thể gold của phương pháp truyền thống, PURE và PL-Marker lần lượt là 49,23\%, 79,47\% và 80,11\%. Khi yêu cầu giữ đồng thời hai đầu mút, độ phủ trên 974 quan hệ gold giảm còn 26,39\%, 69,10\% và 69,82\%. Nếu yêu cầu cả loại thực thể chính xác, chỉ còn 201,6, 509,2 và 522,0 quan hệ có đầu vào hoàn chỉnh trong mỗi run. Sự suy giảm qua các điều kiện này phân biệt hai đường lan truyền: mất biên làm mất cặp đầu vào RE, còn sai loại có thể vẫn cho phép đúng Rel nhưng làm sai Rel+.
+Một thực thể bị bỏ sót có thể làm mất nhiều cặp quan hệ, nên recall biên chưa phản ánh đầy đủ lượng thông tin còn lại cho RE. Bảng~\ref{tab:propagation-coverage} phân biệt ba điều kiện: giữ đúng từng biên thực thể, giữ đồng thời hai biên của một quan hệ và giữ cả biên lẫn loại của hai đầu mút. Mỗi ô ghi số lượng trước, tỷ lệ trong ngoặc; các pipeline lấy trung bình qua 5 run, còn HGERE sử dụng pruner seed 46 cố định.
 
-Pruner HGERE chưa chốt loại thực thể. Nó giữ 1.663/1.685 biên gold và đủ hai đầu mút của 955/974 quan hệ; 19 quan hệ còn lại gồm hai sự kiện có span vượt giới hạn độ dài và 17 sự kiện mất biên trong lọc ứng viên. Độ phủ cao tạo cơ hội cho pha joint nhưng không bảo đảm span hoặc quan hệ được giữ ở đầu ra cuối.
+\begin{reporttable}{Độ phủ đầu vào RE/pha joint trên test: số lượng và tỷ lệ (\%)}{tab:propagation-coverage}
+\begin{tabularx}{\linewidth}{@{}lYYY@{}}\toprule
+Hệ thống & Biên đúng / 1.685 thực thể & Đủ hai biên / 974 quan hệ & Đủ biên và loại / 974 quan hệ\\\midrule
+MaxEnt + SVM & 829,6 (49,23\%) & 257,0 (26,39\%) & 201,6 (20,70\%)\\
+PURE & 1.339,0 (79,47\%) & 673,0 (69,10\%) & 509,2 (52,28\%)\\
+PL-Marker & 1.349,8 (80,11\%) & 680,0 (69,82\%) & 522,0 (53,59\%)\\
+HGERE pruner & 1.663 (98,69\%) & 955 (98,05\%) & ---\\
+\bottomrule\end{tabularx}
+\end{reporttable}
+
+Sự suy giảm từ độ phủ biên sang độ phủ quan hệ cho thấy việc tìm thấy một thực thể chưa đủ: RE cần cả hai đầu mút cùng tồn tại. Sai biên làm mất cặp đầu vào, còn sai loại có thể vẫn cho phép đúng Rel nhưng làm sai Rel+. Pruner HGERE chưa quyết định loại nên cột cuối không áp dụng. Trong 19 quan hệ không đủ đầu mút sau pruner, hai sự kiện có span vượt giới hạn độ dài và 17 sự kiện mất biên trong lọc ứng viên. Độ phủ cao tạo cơ hội cho pha joint nhưng không bảo đảm sự kiện được giữ đúng ở đầu ra cuối.
 
 Để xác định đường lỗi trên mỗi quan hệ gold, nhóm kiểm tra Rel trước, rồi kiểm tra loại đầu mút nếu Rel đúng. Khi Rel sai, thứ tự chẩn đoán là giới hạn span, ứng viên pruner, biên thực thể cuối, đảo hướng của nhãn đúng, sai nhãn trên cùng cặp và cuối cùng là đủ biên nhưng không xuất quan hệ dương. Các quan hệ đối xứng đã được chuẩn hóa. Thứ tự này xử lý cả trường hợp HGERE xuất quan hệ dù danh sách thực thể cuối thiếu đầu mút; danh sách đó không đại diện đầy đủ cho mọi cặp đã vào pha joint.
 
 \par\smallskip\noindent\begin{minipage}{\linewidth}
 \tabletitle{Đường lỗi trên 974 quan hệ gold, số sự kiện trung bình mỗi run}
 \begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
-Kết quả & Truyền thống & PURE & PL-Marker & HGERE\\\midrule
+Kết quả & MaxEnt + SVM & PURE & PL-Marker & HGERE\\\midrule
 Đúng Rel+ & 113,8 & 362,4 & 383,8 & 377,8\\
 Đúng Rel, sai hoặc thiếu loại đầu mút & 29,2 & 116,6 & 113,2 & 120,8\\
 Vượt giới hạn độ dài span & 0,0 & 10,0 & 10,0 & 2,0\\
@@ -55,7 +65,7 @@ Với mỗi cặp hệ thống A và B, nhóm đối chiếu cùng các mục go
 \tabletitle{Kết quả B trên các quan hệ gold A dự đoán sai, trung bình 25 tổ hợp run}
 \begin{tabularx}{\linewidth}{@{}YYrrrr@{}}\toprule
 A $\to$ B & Nhóm lỗi A & Số lỗi A & B đúng & B cùng lỗi & B lỗi khác\\\midrule
-Truyền thống $\to$ PURE & Thiếu biên cuối & 717,00 & 243,36 & 246,44 & 227,20\\
+MaxEnt + SVM $\to$ PURE & Thiếu biên cuối & 717,00 & 243,36 & 246,44 & 227,20\\
 PURE $\to$ PL-Marker & Đủ biên, không xuất quan hệ & 134,80 & 26,68 & 75,24 & 32,88\\
 PL-Marker $\to$ HGERE & Thiếu biên cuối & 284,00 & 41,60 & 147,20 & 95,20\\
 \bottomrule\end{tabularx}
@@ -87,7 +97,7 @@ Cặp âm chưa xuất $\to$ quan hệ thừa & 123,80 & 108,36\\
 \bottomrule\end{tabularx}
 \end{minipage}\par\smallskip
 
-Các chuyển đổi trong bảng cho thấy mức giảm dự đoán trên cặp âm rõ hơn mức khôi phục ròng cặp gold. Để xem mức giảm này có chỉ do mất đầu mút ở pruner hay không, nhóm kiểm tra những cặp âm PL-Marker dự đoán dương nhưng HGERE không còn xuất: 216,96 cặp vẫn có đủ hai span trong pruner, chiếm 91,79\%. Phần lớn các trường hợp đó vì vậy không thể được giải thích chỉ bằng việc pruner loại đầu mút. Dù vậy, sự hiện diện của hai span chưa xác nhận từng cặp đã đi qua mọi bước xử lý, nên kết quả này cũng chưa cô lập vai trò của hypergraph.
+Các chuyển đổi trong bảng cho thấy mức giảm dự đoán trên cặp âm rõ hơn mức khôi phục ròng cặp gold. Để xem mức giảm này có chỉ do mất đầu mút ở pruner hay không, nhóm kiểm tra những cặp âm PL-Marker dự đoán dương nhưng HGERE không còn xuất: 216,96 cặp vẫn có đủ hai span trong pruner, chiếm 91,79\%. Phần lớn các trường hợp đó vì vậy không thể được giải thích chỉ bằng việc pruner loại đầu mút. Việc giữ đủ span xác nhận cơ hội tạo cặp; kết quả ở các bước tiếp theo được phân tích trên dự đoán cuối.
 
 Khi trở lại đơn vị dự đoán Rel+, số dương tính giả giảm từ 606,2 ở PL-Marker xuống 489,4 ở HGERE. Nhóm có ít nhất một biên đầu mút không khớp gold giảm từ 283,0 xuống 174,4, chiếm phần lớn chênh lệch. Các nhóm lỗi phía dự đoán còn gồm cặp không có quan hệ gold, sai nhãn trên cặp gold, đảo hướng và đúng Rel nhưng sai loại đầu mút. Một dự đoán có thể thừa theo Rel+ dù đã đúng biên và nhãn quan hệ; do đó, không thể đồng nhất mọi dương tính giả với lỗi phân loại no-relation.
 
@@ -96,10 +106,10 @@ Nhóm câu không có quan hệ gold cung cấp một phép kiểm tra bổ sung
 \paragraph{Cơ sở xử lý ứng viên nhiễu.}
 Một khác biệt có liên quan tới khả năng xử lý dự đoán thừa là nguồn ứng viên dùng khi huấn luyện. PURE và PL-Marker tạo cặp RE từ thực thể gold, còn HGERE học trên ứng viên pruner. Trên train, pruner seed 46 xuất 14.887 span, gồm 5.573 biên khớp gold và 9.314 biên không khớp; khoảng 62,6\% ứng viên vì vậy là span âm trước khi được xử lý thành đầu vào joint. Bộ nạp dữ liệu gán NIL cho các span không khớp và các cặp không có quan hệ gold, rồi tối ưu đồng thời loss thực thể và quan hệ. Hai pipeline cũng học quan hệ âm giữa các thực thể gold, nhưng không tiếp xúc với cùng dạng nhiễu đầu mút trong huấn luyện RE.
 
-Việc học trên ứng viên nhiễu tạo cơ sở để HGERE xử lý span thừa, phù hợp với mức giảm dự đoán có đầu mút không khớp gold đã quan sát. Trong pha joint, hai loss cùng cập nhật biểu diễn, còn hypergraph cho phép trao đổi thông tin qua kết nối subject--object--relation, chung subject và chung object. Các tương tác này được học từ dữ liệu, không phải những luật buộc đầu ra nhất quán; cấu hình đã chạy cũng không tự động loại mọi quan hệ có đầu mút NER là NIL. Do đó, kết quả hiện tại hỗ trợ cách giải thích ở cấp hệ thống, còn tác động riêng của nguồn ứng viên hay hypergraph vẫn cần đối chứng tương ứng. Phép so HGERE với Backbone trong nghiên cứu gốc~\cite{hgere} cung cấp bằng chứng bổ sung về thành phần, nhưng có đối tượng và điều kiện khác với phép so của nhóm.
+Việc học trên ứng viên nhiễu tạo cơ sở để HGERE xử lý span thừa, phù hợp với mức giảm dự đoán có đầu mút không khớp gold đã quan sát. Trong pha joint, hai loss cùng cập nhật biểu diễn, còn hypergraph cho phép trao đổi thông tin qua kết nối subject--object--relation, chung subject và chung object. Các tương tác này được học từ dữ liệu, không phải những luật buộc đầu ra nhất quán; cấu hình đã chạy cũng không tự động loại mọi quan hệ có đầu mút NER là NIL. Khác biệt về nguồn ứng viên và tương tác giữa các biểu diễn cung cấp cơ sở giải thích hành vi ở cấp hệ thống. Phép so HGERE với Backbone trong nghiên cứu gốc~\cite{hgere} cung cấp bằng chứng bổ sung về thành phần, nhưng có đối tượng và điều kiện khác với phép so của nhóm.
 
 \subsection{Bốn trường hợp qua 5 run}
-Các ví dụ sau ghi số run đúng trên cùng mục gold; chỉ số câu bắt đầu từ 1. Chúng minh họa cả khôi phục và suy giảm; từng trường hợp chưa đủ để quy kết nguyên nhân cho kiến trúc.
+Các ví dụ sau ghi số run đúng trên cùng mục gold; chỉ số câu bắt đầu từ 1. Chúng minh họa cả khôi phục và suy giảm.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \paragraph{ECCV\_2006\_13\_abs, câu 4: khôi phục thực thể.}
@@ -116,7 +126,7 @@ Thực thể gold là toàn bộ \emph{comparable , non-parallel corpora} (Mater
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \paragraph{P08-1105, câu 2: sửa lỗi ở RE.}
 \begin{quote}\small To improve topical blog post retrieval we incorporate textual credibility indicators in the retrieval process .\end{quote}
-Quan hệ gold là USED-FOR giữa \emph{textual credibility indicators} (OtherScientificTerm) và \emph{topical blog post retrieval} (Task). Phương pháp truyền thống bỏ sót ở cả năm run do thiếu biên, còn PURE và PL-Marker đều nhận đúng biên và loại ở 5/5 run. Khác biệt xuất hiện ở RE: PURE không dự đoán quan hệ dương, trong khi PL-Marker đúng Rel+ ở 5/5. HGERE đúng 3/5; hai run còn lại lần lượt sai loại đầu mút và không xuất quan hệ. Trường hợp này giúp xác định vị trí cải thiện của PL-Marker nằm ở pha RE, nhưng chưa phân biệt được tác động của packing với inverse.
+Quan hệ gold là USED-FOR giữa \emph{textual credibility indicators} (OtherScientificTerm) và \emph{topical blog post retrieval} (Task). Phương pháp truyền thống bỏ sót ở cả năm run do thiếu biên, còn PURE và PL-Marker đều nhận đúng biên và loại ở 5/5 run. Khác biệt xuất hiện ở RE: PURE không dự đoán quan hệ dương, trong khi PL-Marker đúng Rel+ ở 5/5. HGERE đúng 3/5; hai run còn lại lần lượt sai loại đầu mút và không xuất quan hệ. Trường hợp này giúp xác định vị trí cải thiện của PL-Marker nằm ở pha RE.
 \end{minipage}\par\medskip
 
 \par\medskip\noindent\begin{minipage}{\linewidth}

@@ -1,0 +1,18 @@
+{
+  "report": "docs/report/report.pdf",
+  "pages": 26,
+  "captions_above_table_rules_verified": 24,
+  "decimal_separator": "comma in numeric tables and heatmap",
+  "baseline_display": "MaxEnt + SVM",
+  "demo_status": "completed Streamlit demo, per group confirmation",
+  "chapter_7_sections": [
+    "7.1 Demo ứng dụng",
+    "7.2 Hạn chế và phạm vi diễn giải",
+    "7.3 Kết luận"
+  ],
+  "missing_references": 0,
+  "overfull_boxes": 0,
+  "sha256": "693068d9f310494892cfac97e794f17ad28b24e86ed6cfbbb33fbabf4ed5285e",
+  "report_replacement_pending_file_unlock": false,
+  "old_report_archive": "C:/Users/LENOVO/Desktop/NLP_finals_archive_20261217/before_requested_format_edit"
+}

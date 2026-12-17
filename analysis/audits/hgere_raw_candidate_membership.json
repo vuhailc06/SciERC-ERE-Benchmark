@@ -1,0 +1,159 @@
+{
+  "candidate_source": "ent_pred_test_overlap.json",
+  "pairings": 25,
+  "suppressed_fp_pairs_mean": 236.36,
+  "both_boundaries_mean": 234.96,
+  "both_boundaries_percent": 99.40768319512607,
+  "rows": [
+    {
+      "source_seed": 42,
+      "target_seed": 42,
+      "suppressed_fp_pairs": 221,
+      "both_boundaries_in_raw_pruner": 220
+    },
+    {
+      "source_seed": 42,
+      "target_seed": 43,
+      "suppressed_fp_pairs": 229,
+      "both_boundaries_in_raw_pruner": 228
+    },
+    {
+      "source_seed": 42,
+      "target_seed": 44,
+      "suppressed_fp_pairs": 236,
+      "both_boundaries_in_raw_pruner": 235
+    },
+    {
+      "source_seed": 42,
+      "target_seed": 45,
+      "suppressed_fp_pairs": 220,
+      "both_boundaries_in_raw_pruner": 219
+    },
+    {
+      "source_seed": 42,
+      "target_seed": 46,
+      "suppressed_fp_pairs": 215,
+      "both_boundaries_in_raw_pruner": 214
+    },
+    {
+      "source_seed": 43,
+      "target_seed": 42,
+      "suppressed_fp_pairs": 261,
+      "both_boundaries_in_raw_pruner": 257
+    },
+    {
+      "source_seed": 43,
+      "target_seed": 43,
+      "suppressed_fp_pairs": 268,
+      "both_boundaries_in_raw_pruner": 264
+    },
+    {
+      "source_seed": 43,
+      "target_seed": 44,
+      "suppressed_fp_pairs": 267,
+      "both_boundaries_in_raw_pruner": 263
+    },
+    {
+      "source_seed": 43,
+      "target_seed": 45,
+      "suppressed_fp_pairs": 250,
+      "both_boundaries_in_raw_pruner": 246
+    },
+    {
+      "source_seed": 43,
+      "target_seed": 46,
+      "suppressed_fp_pairs": 243,
+      "both_boundaries_in_raw_pruner": 239
+    },
+    {
+      "source_seed": 44,
+      "target_seed": 42,
+      "suppressed_fp_pairs": 287,
+      "both_boundaries_in_raw_pruner": 287
+    },
+    {
+      "source_seed": 44,
+      "target_seed": 43,
+      "suppressed_fp_pairs": 290,
+      "both_boundaries_in_raw_pruner": 290
+    },
+    {
+      "source_seed": 44,
+      "target_seed": 44,
+      "suppressed_fp_pairs": 289,
+      "both_boundaries_in_raw_pruner": 289
+    },
+    {
+      "source_seed": 44,
+      "target_seed": 45,
+      "suppressed_fp_pairs": 276,
+      "both_boundaries_in_raw_pruner": 276
+    },
+    {
+      "source_seed": 44,
+      "target_seed": 46,
+      "suppressed_fp_pairs": 278,
+      "both_boundaries_in_raw_pruner": 278
+    },
+    {
+      "source_seed": 45,
+      "target_seed": 42,
+      "suppressed_fp_pairs": 220,
+      "both_boundaries_in_raw_pruner": 219
+    },
+    {
+      "source_seed": 45,
+      "target_seed": 43,
+      "suppressed_fp_pairs": 228,
+      "both_boundaries_in_raw_pruner": 227
+    },
+    {
+      "source_seed": 45,
+      "target_seed": 44,
+      "suppressed_fp_pairs": 232,
+      "both_boundaries_in_raw_pruner": 231
+    },
+    {
+      "source_seed": 45,
+      "target_seed": 45,
+      "suppressed_fp_pairs": 221,
+      "both_boundaries_in_raw_pruner": 220
+    },
+    {
+      "source_seed": 45,
+      "target_seed": 46,
+      "suppressed_fp_pairs": 211,
+      "both_boundaries_in_raw_pruner": 210
+    },
+    {
+      "source_seed": 46,
+      "target_seed": 42,
+      "suppressed_fp_pairs": 198,
+      "both_boundaries_in_raw_pruner": 197
+    },
+    {
+      "source_seed": 46,
+      "target_seed": 43,
+      "suppressed_fp_pairs": 201,
+      "both_boundaries_in_raw_pruner": 200
+    },
+    {
+      "source_seed": 46,
+      "target_seed": 44,
+      "suppressed_fp_pairs": 196,
+      "both_boundaries_in_raw_pruner": 195
+    },
+    {
+      "source_seed": 46,
+      "target_seed": 45,
+      "suppressed_fp_pairs": 188,
+      "both_boundaries_in_raw_pruner": 187
+    },
+    {
+      "source_seed": 46,
+      "target_seed": 46,
+      "suppressed_fp_pairs": 184,
+      "both_boundaries_in_raw_pruner": 183
+    }
+  ]
+}

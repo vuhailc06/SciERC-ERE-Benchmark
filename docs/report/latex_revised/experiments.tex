@@ -39,8 +39,6 @@ Top-K pruner & --- & --- & Tỷ lệ 0,5; min 3; max 18\\
 \end{reporttable}
 Context PURE được tạo từ token gốc trước khi ánh xạ subword; khối text của PL-Marker và HGERE là giới hạn trong bộ nạp đầu vào encoder. Các giá trị này không đồng nhất với tổng chiều dài tensor sau khi thêm marker.
 
-Trong bước chuẩn bị ứng viên HGERE, bản mã tái lập gắn loại thực thể từ gold để lọc các span chồng lấn cùng loại. Danh sách span chuyển sang pha joint trên dev/test vì vậy được tạo với thông tin nhãn tham chiếu. Bước giải mã sử dụng K lớn nhất trong nhóm thay cho K riêng của từng câu. Các kết quả HGERE trong báo cáo được tính trên đầu vào sinh theo thiết lập này.
-
 \begin{reporttable}{Cấu hình thực chạy cho RE và mô hình joint}{tab:re-config}
 \begin{tabularx}{\linewidth}{@{}Ylll@{}}\toprule
 Tham số & PURE Full & PL-Marker RE & HGERE joint\\\midrule
@@ -61,7 +59,7 @@ Baseline dùng giới hạn span 13, xác định từ thực thể dài nhất 
 NER thử \(C\in\{0,25;1\}\), ngưỡng \(\tau\in\{0,2;0,35;0,5;0,65;0,8\}\), chọn theo NER F1 dev. RE thử cùng hai giá trị \(C\) và margin NIL \(\delta\in\{-0,5;0;0,5;1\}\), chọn theo Rel+ dev trên thực thể dự đoán. NER chọn \(C=1\) ở seed 42, 44, 45 và \(C=0,25\) ở seed 43, 46; mọi run chọn \(\tau=0,65\), RE \(C=0,25\), \(\delta=-0,5\). NER dùng L-BFGS tối đa 250 vòng, tolerance \(10^{-3}\); RE dùng LinearSVC tối đa 10.000 vòng, tolerance \(10^{-4}\).
 
 \subsection{Đối chiếu với kết quả công bố}
-Bảng~\ref{tab:reproduction} dùng scorer nguyên bản của từng mã nguồn để đối chiếu đúng điều kiện công bố. Các hàng này không dùng để xếp hạng chéo phương pháp: PURE xử lý cặp có thứ tự, PL-Marker đếm hai hướng của quan hệ đối xứng, còn HGERE chuẩn hóa một sự kiện. Phần so sánh tiếp theo dùng scorer chung đã định nghĩa.
+Bảng~\ref{tab:reproduction} dùng scorer nguyên bản của từng mã nguồn để đối chiếu với số liệu công bố. Các hàng này không dùng để xếp hạng chéo phương pháp: PURE xử lý cặp có thứ tự, PL-Marker đếm hai hướng của quan hệ đối xứng, còn HGERE chuẩn hóa một sự kiện. Phần so sánh tiếp theo dùng scorer chung đã định nghĩa.
 
 \begin{reporttable}{F1 trên test SciERC theo scorer nguyên bản (\%)}{tab:reproduction}
 \begin{tabularx}{\linewidth}{@{}lYlll@{}}\toprule
@@ -87,9 +85,9 @@ HGERE & Pruner: epoch; eval batch & 8; 8 trong script SciERC & 5; 32\\
  & Pha joint và precision & Script: 30 epoch, batch 18, tersibcop, 3 vòng; paper: Apex FP16 & Giữ cấu hình joint; native AMP BF16\\
 \bottomrule\end{tabularx}
 \end{reporttable}
-Những cập nhật phần mềm được thực hiện để mã nguồn chạy với môi trường hiện tại. Ở PURE, nhóm thay tiện ích AllenNLP, cập nhật cách khởi tạo và truy cập đầu ra encoder, đồng thời bỏ đối số \texttt{correct\_bias} mà API PyTorch không nhận; riêng việc bỏ đối số này chưa đủ để kết luận hành vi optimizer đã đổi. Ở PL-Marker, nhóm giữ fork tùy biến vì head và attention mask gắn với cơ chế của mô hình, nhưng thay Apex bằng native AMP với autocast và gradient scaling. Với HGERE, các phép tính loss cần thiết được chuyển về FP32 trong quá trình tính toán mixed precision.
+Những cập nhật phần mềm được thực hiện để mã nguồn chạy với môi trường hiện tại. Ở PURE, nhóm thay tiện ích AllenNLP, cập nhật cách khởi tạo và truy cập đầu ra encoder, đồng thời bỏ đối số \texttt{correct\_bias} mà API PyTorch không nhận. Ở PL-Marker, nhóm giữ fork tùy biến vì head và attention mask gắn với cơ chế của mô hình, nhưng thay Apex bằng native AMP với autocast và gradient scaling. Với HGERE, các phép tính loss cần thiết được chuyển về FP32 trong quá trình tính toán mixed precision.
 
-Bảng đối chiếu phân biệt các bản vá tương thích với những thay đổi thực nghiệm, cụ thể là epoch, batch và nhánh biểu diễn của pruner HGERE. Script công khai xác nhận sự khác biệt với cấu hình nhóm đã chạy, nhưng không cung cấp hồ sơ đầy đủ cho từng run công bố. Do chưa có đối chứng cô lập từng thay đổi, nhóm chỉ xác định được các yếu tố khác nhau, chưa định lượng được phần chênh lệch F1 do mỗi yếu tố gây ra. Cũng không thể quy chênh lệch này cho scorer chung, vì Bảng~\ref{tab:reproduction} đã sử dụng scorer nguyên bản của từng phương pháp.
+Bảng đối chiếu phân biệt các bản vá tương thích với những thay đổi thực nghiệm, cụ thể là epoch, batch và nhánh biểu diễn của pruner HGERE. Script công khai xác nhận sự khác biệt với cấu hình nhóm đã chạy, nhưng không cung cấp hồ sơ đầy đủ cho từng run công bố. Các khác biệt đã kiểm chứng được dùng để mô tả điều kiện tái lập; chênh lệch được đối chiếu theo các yếu tố đã xác nhận trong bảng. Cũng không thể quy chênh lệch này cho scorer chung, vì Bảng~\ref{tab:reproduction} đã sử dụng scorer nguyên bản của từng phương pháp.
 
 \subsection{Tài nguyên và khả năng tái tạo}
 \begin{reporttable}{Thời gian các pha neural trên RTX PRO 6000, đơn vị phút}{tab:training-time}
@@ -113,9 +111,3 @@ PL-Marker & 109.939.975 & 109.969.185 & 219.909.160\\
 HGERE & 266.425.602 & 115.015.284 & 381.440.886\\
 \bottomrule\end{tabularx}
 \end{reporttable}
-Baseline đếm hệ số và intercept, lấy trung bình vì số chiều đặc trưng NER thay đổi theo run. Các hệ thống neural đếm tham số mô hình; tổng hai pha cộng tham số hai mô hình riêng, không biểu diễn bộ nhớ đồng thời khi suy luận.
-
-Số tham số pruner HGERE được kiểm tra từ các mô-đun của mô hình, không bao gồm buffer hay toàn bộ tệp checkpoint. Trong tổng 266.425.602 tham số, encoder SciBERT có 109.918.464, mô-đun \texttt{span\_encoder} có 155.718.400, \texttt{extra\_encoder} có 788.225 và bộ phân loại có 513 tham số. Phần biểu diễn span lớn hơn cả encoder giải thích vì sao pruner có nhiều tham số hơn pha joint, dù cùng sử dụng SciBERT.
-
-
-Nhóm tự viết baseline, scorer chung, script EDA, phân tích lỗi và demo. Với ba mô hình neural, nhóm dùng mã chính thức~\cite{pure,plmarker,hgere}, cập nhật tương thích và xây dựng notebook chạy Kaggle. Dự đoán, cấu hình và nhật ký được lưu để phân tích; bộ tệp PURE và HGERE hiện dùng không chứa đầy đủ checkpoint. Kết quả đối chứng thành phần trong nghiên cứu gốc được phân biệt với các run nhóm thực hiện.

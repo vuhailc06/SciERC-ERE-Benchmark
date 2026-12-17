@@ -25,7 +25,7 @@
 \renewcommand{\arraystretch}{1.15}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \newcommand{\chaptertitle}[1]{\section{#1}}
-\newcommand{\tabletitle}[1]{\par\smallskip\captionof{table}{#1}\nobreak}
+\newcommand{\tabletitle}[1]{\par\smallskip\refstepcounter{table}{\centering\small\tablename~\thetable: #1\par}\nobreak\vspace{3pt}\nobreak}
 \newenvironment{reporttable}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}\tabletitle{#1}\label{#2}\small}{\end{minipage}\par\medskip}
 \makeatletter
 \renewcommand\normalsize{\@setfontsize\normalsize{11pt}{14pt}}

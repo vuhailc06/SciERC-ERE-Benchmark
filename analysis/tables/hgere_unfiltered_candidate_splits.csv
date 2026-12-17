@@ -1,0 +1,4 @@
+split,documents,sentences,spans,directed_pairs,gold_entities,retained_gold_entities,gold_relations,covered_gold_relations,boundary_recall_percent,relation_coverage_percent
+train,350,1861,31821,516516,5598,5597,3215,3214,99.98213647731333,99.96889580093313
+dev,50,275,4806,79448,811,807,455,450,99.50678175092479,98.9010989010989
+test,100,551,9474,154568,1685,1666,974,955,98.87240356083086,98.04928131416838

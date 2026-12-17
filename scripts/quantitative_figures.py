@@ -14,7 +14,7 @@ from quantitative import MODELS, SPLITS, TABLES
 FIGS=ROOT/"analysis/figures"
 NAVY="#193654"
 PALETTE=("#617489","#26788A","#97743F","#963F58")
-DISPLAY={"Traditional":"Truyền thống","PURE":"PURE","PL-Marker":"PL-Marker","HGERE":"HGERE"}
+DISPLAY={"Traditional":"MaxEnt + SVM","PURE":"PURE","PL-Marker":"PL-Marker","HGERE":"HGERE"}
 plt.rcParams.update({"font.family":"DejaVu Sans","font.size":9,"axes.labelcolor":NAVY,
     "axes.titlecolor":NAVY,"text.color":NAVY,"xtick.color":NAVY,"ytick.color":NAVY,
     "axes.spines.right":False,"axes.spines.top":False,"pdf.fonttype":42})
@@ -59,7 +59,7 @@ def heatmaps():
         ax.set_xticklabels([DISPLAY[m] for m in MODELS],rotation=28,ha="right")
         ax.set_title(title,loc="left",fontweight="bold")
         for i,j in np.ndindex(arr.shape):
-            ax.text(j,i,f"{arr[i,j]:.1f}",ha="center",va="center",fontsize=8,color="white" if arr[i,j]>=42 else "#102C40")
+            ax.text(j,i,f"{arr[i,j]:.1f}".replace(".",","),ha="center",va="center",fontsize=8,color="white" if arr[i,j]>=42 else "#102C40")
         ax.tick_params(axis="both",length=0)
     store(fig,"quant_label_f1")
 

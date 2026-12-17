@@ -1,0 +1,22 @@
+{
+  "candidate_summary": {
+    "tokens": 13401,
+    "all_spans": 124521,
+    "spans": 9474,
+    "directed_pairs": 154568,
+    "gold_entities": 1685,
+    "retained_gold_entities": 1666,
+    "gold_relations": 974,
+    "covered_gold_relations": 955,
+    "documents": 100,
+    "sentences": 551,
+    "source_file": "finals/outputs/hgere_5seeds_outputs/pruner/scierc/seed_46/ent_pred_test_overlap.json",
+    "pruner_seed": 46,
+    "overlap_filter": false,
+    "boundary_recall_percent": 98.87240356083086,
+    "relation_coverage_percent": 98.04928131416838,
+    "boundary_precision_percent": 17.584969389909226
+  },
+  "joint_predictions_regenerated": false,
+  "reason": "Saved joint run arguments reference ent_pred_test.json, not ent_pred_test_overlap.json. Candidate statistics alone do not determine joint outputs."
+}

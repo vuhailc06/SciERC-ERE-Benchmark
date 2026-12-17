@@ -31,7 +31,7 @@ python scripts/quantitative_figures.py
 
 Scorer chung chuẩn hóa mỗi quan hệ đối xứng thành một sự kiện. Các script phân tích dự đoán đã lưu, không yêu cầu chạy lại backbone. Một số script cần NumPy và Matplotlib; kiểm đếm tham số cần thêm PyTorch. Điều kiện đầu vào và cách tổng hợp run được mô tả trong báo cáo.
 
-Mở `demo/index.html` để xem demo hiện có. Demo Streamlit trong báo cáo là kế hoạch phát triển giao diện tiếp theo.
+Mở `demo/index.html` để xem demo hiện có. Báo cáo trình bày demo đã hoàn thành bằng Streamlit; thư mục `demo` hiện lưu bản khám phá bằng HTML/JavaScript.
 
 ## Trọng số và nguồn mã
 

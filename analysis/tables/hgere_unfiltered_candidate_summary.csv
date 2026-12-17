@@ -1,0 +1,2 @@
+tokens,all_spans,spans,directed_pairs,gold_entities,retained_gold_entities,gold_relations,covered_gold_relations,documents,sentences,source_file,pruner_seed,overlap_filter,boundary_recall_percent,relation_coverage_percent,boundary_precision_percent
+13401,124521,9474,154568,1685,1666,974,955,100,551,finals/outputs/hgere_5seeds_outputs/pruner/scierc/seed_46/ent_pred_test_overlap.json,46,False,98.87240356083086,98.04928131416838,17.584969389909226
